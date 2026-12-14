@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tPANvhSt8XzBAh8NmBIuoxFvZAOgZCBrZPNORXOE1eM=' 'sha256-mlrTOs3u38WCUj7jMouz7bTpKATJz8zyckGd8CbOw80=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM='; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pide tu llamada con Biel Torner</title>
+<meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2B5CFF">
+<link rel="icon" href="/form/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/form/apple-touch-icon.png">
+<link rel="preload" href="/form/assets/bricolage-grotesque-latin.a79fdb52.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/form/assets/dm-sans-opsz-latin.ca72d2bc.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:600 800;font-display:swap;src:url(/form/assets/bricolage-grotesque-latin.a79fdb52.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400 700;font-display:swap;src:url(/form/assets/dm-sans-opsz-latin.ca72d2bc.woff2) format("woff2")}
+:root{
+  --azul:#2B5CFF;--azul-osc:#1E45E6;--azul-cl:#5B82FF;--azul-fondo:#F3F6FF;--azul-linea:#DCE4FF;
+  --tinta:#0A0E1A;--tinta2:#454F67;--tinta3:#5A6280;--linea:#E5EAF4;--gris:#F6F7FA;--blanco:#fff;--error:#B3261E;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--blanco);color:var(--tinta2);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--display);color:var(--tinta);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.col{max-width:1040px;margin:0 auto;padding-left:20px;padding-right:20px}
+.az{color:var(--azul)}
+
+
+
+.tope{display:flex;justify-content:center;padding:14px 16px;background:#fff;border-bottom:1px solid var(--linea)}
+.banda{background:var(--azul);color:#fff;font-size:14px;line-height:1.4;text-align:center;padding:10px 16px}
+.banda b{font-weight:600}
+
+
+.portada{position:relative;padding:44px 0 56px;background:linear-gradient(180deg,var(--azul-fondo) 0%,#fff 520px)}
+.cabeza{text-align:center;max-width:46rem;margin:0 auto}
+.logo{display:inline-flex;align-items:center;gap:10px;font:700 18px/1 var(--display);color:var(--tinta);text-decoration:none;letter-spacing:-.01em}
+.logo img{width:30px;height:30px}
+h1{margin-top:0;font-size:clamp(2rem,7.4vw,3.6rem);line-height:1.04}
+h1 span{display:block}
+.sub{max-width:36rem;margin:16px auto 0;font-size:17px;line-height:1.55;color:var(--tinta2);text-wrap:pretty}
+
+.test{max-width:600px;margin:32px auto 0;background:#fff;border:1px solid var(--linea);border-radius:12px;box-shadow:0 1px 2px rgba(10,14,26,.04),0 18px 48px -24px rgba(30,69,230,.22);padding:22px 18px 18px}
+.barra{display:flex;align-items:center;gap:10px}
+.trozos{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.trozos i{height:4px;border-radius:2px;background:var(--linea);transition:background-color .25s ease}
+.trozos i.on{background:var(--azul)}
+.cuenta{font:600 14px/1 var(--sans);color:var(--tinta2);min-width:3.4em;text-align:right}
+.atras{border:0;background:none;font:500 14px/1 var(--sans);color:var(--tinta2);cursor:pointer;min-height:44px;padding:0 6px 0 0}
+.atras:hover{color:var(--tinta)}
+.paso{animation:entra .28s cubic-bezier(.2,.75,.25,1)}
+.paso h2{margin:18px 0 16px;font-size:clamp(1.45rem,5.6vw,1.9rem);line-height:1.15;text-align:center}
+.ops{display:grid;gap:10px}
+.op{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:58px;padding:12px 16px;border:1px solid var(--linea);border-radius:10px;background:#fff;
+  font:500 16px/1.35 var(--sans);color:var(--tinta);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:border-color .15s ease,background-color .15s ease,transform .12s ease}
+.op::after{content:"";flex:none;width:20px;height:20px;border:1.5px solid #B9C0D3;border-radius:50%;transition:border-color .15s ease,box-shadow .15s ease}
+@media (hover:hover){.op:hover{border-color:var(--azul-cl);background:var(--azul-fondo)}}
+.op:active{transform:scale(.99)}
+.op:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.op[aria-pressed=true]{border-color:var(--azul);background:var(--azul-fondo)}
+.op[aria-pressed=true]::after{border-color:var(--azul);box-shadow:inset 0 0 0 5px var(--azul)}
+.otro-sector{display:grid;gap:12px;margin-top:14px}
+.otro-sector .btn{width:100%}
+.pista{margin-top:14px;font-size:14px;color:var(--tinta3);text-align:center}
+.ops-monta .op{min-height:50px;padding:10px 14px;font-size:15px;line-height:1.3;text-align:left}
+.ops-monta .op::after{border-radius:5px}
+.ops-monta .op[aria-pressed=true]::after{box-shadow:inset 0 0 0 4px var(--azul);background:#fff}
+.monta-no{margin-top:10px}
+.monta-seguir{width:100%;margin-top:14px}
+.op-mapa{min-height:72px;border-color:var(--azul-linea);background:var(--azul-fondo)}
+.op-mapa span{display:grid;gap:3px;font-weight:600}
+.op-mapa small{font-size:14px;font-weight:400;color:var(--tinta2)}
+.op-web{min-height:72px}
+.op-web span{display:grid;gap:3px}
+.op-web small{font-size:14px;color:var(--tinta2)}
+
+.veredicto{margin:18px auto 22px;max-width:30rem;text-align:center}
+.veredicto h2{margin:0;font-size:clamp(1.45rem,5.6vw,1.9rem);line-height:1.15;text-align:center;text-wrap:balance}
+.veredicto p:last-child{margin-top:10px;font-size:16px;line-height:1.5;color:var(--tinta2);text-wrap:pretty}
+.form-t{margin:0 0 12px;font:600 16px/1.3 var(--sans);color:var(--tinta)}
+
+.form{display:grid;gap:12px}
+.fila-2{display:grid;gap:12px}
+.campo{display:grid;gap:6px}
+.campo label{font:600 15px/1.3 var(--sans);color:var(--tinta)}
+.campo label small{font-weight:400;color:var(--tinta3);font-size:14px}
+.campo input{width:100%;height:50px;padding:0 14px;border:1px solid #CDD4E4;border-radius:10px;background:#fff;color:var(--tinta);font:400 16px/1 var(--sans);transition:border-color .15s ease,box-shadow .15s ease}
+.campo input::placeholder{color:#8A91A8}
+.campo input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px rgba(43,92,255,.14)}
+.campo input[aria-invalid=true]{border-color:var(--error)}
+.consent{position:relative;display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer;font-size:15px;line-height:1.45;color:var(--tinta2)}
+.consent input{position:absolute;left:0;top:0;width:24px;height:24px;margin:0;opacity:0;cursor:pointer}
+.caja{flex:none;position:relative;width:22px;height:22px;margin-top:1px;border:1.5px solid #9AA2B8;border-radius:6px;background:#fff;transition:background-color .12s ease,border-color .12s ease}
+.caja::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(.6);opacity:0;transition:opacity .12s ease,transform .12s ease}
+.consent input:checked+.caja{background:var(--azul);border-color:var(--azul)}
+.consent input:checked+.caja::after{opacity:1;transform:rotate(45deg) scale(1)}
+.consent input:focus-visible+.caja{outline:2px solid var(--tinta);outline-offset:2px}
+.consent[aria-invalid=true] .caja{border-color:var(--error)}
+.err{font-size:15px;line-height:1.4;color:var(--error)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:10px;background:var(--azul);color:#fff;
+  font:600 17px/1.1 var(--sans);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .15s ease,transform .12s ease}
+.btn:hover{background:var(--azul-osc)}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.btn[aria-busy=true]{cursor:progress;background:var(--azul-osc)}
+.form .btn{width:100%}
+.legal-f{font-size:13.5px;line-height:1.45;color:var(--tinta3);text-align:center}
+.legal-f a{color:var(--tinta2);text-underline-offset:2px}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.debajo{max-width:600px;margin:14px auto 0;font-size:14.5px;color:var(--tinta2);text-align:center}
+
+
+.hecho{text-align:center}
+.hecho:focus{outline:none}
+.hecho h2{margin:6px 0 0;font-size:clamp(1.5rem,5.8vw,2rem);line-height:1.12}
+.hecho p{margin-top:8px;font-size:16px;text-wrap:pretty}
+.agenda{margin-top:18px;border:1px solid var(--linea);border-radius:10px;overflow:hidden;background:#fff}
+.agenda iframe{display:block;width:100%;height:640px;border:0}
+
+.cal{margin-top:18px;text-align:left}
+.cal-t{margin-top:18px;font:600 15px/1.3 var(--sans);color:var(--tinta)}
+.cal-t:first-child{margin-top:0}
+.cal-dias{display:flex;gap:8px;margin:8px -2px 0;padding:2px 2px 8px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.cal-dia{flex:none;display:grid;place-items:center;align-content:center;gap:4px;width:64px;min-height:68px;border:1px solid var(--linea);border-radius:10px;background:#fff;
+  font:500 13px/1 var(--sans);color:var(--tinta2);cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:border-color .12s ease,background-color .12s ease}
+.cal-dia b{font:700 21px/1 var(--display);color:var(--tinta)}
+.cal-dia[aria-pressed=true]{border-color:var(--azul);background:var(--azul-fondo)}
+.cal-horas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.cal-hora{min-height:48px;border:1px solid var(--linea);border-radius:10px;background:#fff;font:600 16px/1 var(--sans);color:var(--tinta);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:border-color .12s ease,background-color .12s ease,color .12s ease}
+.cal-hora[aria-pressed=true]{border-color:var(--azul);background:var(--azul);color:#fff}
+@media (hover:hover){.cal-dia:hover,.cal-hora:hover{border-color:var(--azul-cl)}}
+.cal-dia:focus-visible,.cal-hora:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.cal .cal-zona{margin-top:8px;font-size:14px;color:var(--tinta3);text-align:left}
+.cal .campo{margin-top:16px}
+.cal .err{margin-top:12px;text-align:left}
+.cal .btn{width:100%;margin-top:16px}
+.cal .cal-vacio{margin-top:0;text-align:left}
+.cal-hecho{margin-top:18px;padding:18px 16px;border:1px solid var(--azul-linea);border-radius:12px;background:var(--azul-fondo);text-align:left}
+.cal-hecho b{display:block;font:700 19px/1.25 var(--display);color:var(--tinta)}
+.cal-hecho p{margin-top:6px;font-size:16px}
+.otras{display:grid;gap:4px;margin-top:14px;font-size:15px}
+.mapa-video{margin-top:28px;padding-top:24px;border-top:1px solid var(--linea)}
+.mapa-video h3{font:600 clamp(1.15rem,4.4vw,1.35rem)/1.2 var(--display);letter-spacing:-.015em;color:var(--tinta);text-align:center}
+.otras a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--azul-osc);font-weight:600;text-underline-offset:3px}
+.otras a.btn{color:#fff;text-decoration:none;margin-top:6px}
+
+.regalo{margin:-4px 0 18px;padding:12px 14px;border:1px solid var(--azul-linea);border-radius:10px;background:var(--azul-fondo);text-align:left}
+.regalo p{font-size:15px;line-height:1.45}
+.regalo b{display:block;color:var(--tinta);font-weight:600;font-size:16px}
+.rec{text-align:left;margin-top:16px}
+.rec h3{font-size:clamp(1.25rem,4.6vw,1.5rem);line-height:1.15;text-align:center}
+.rec p{text-align:center}
+.rec-txt{margin-top:14px;max-height:260px;overflow:auto;padding:14px;border:1px solid var(--linea);border-radius:10px;background:var(--gris);color:var(--tinta);font:400 14px/1.55 var(--sans);white-space:pre-wrap;word-break:break-word}
+.rec .btn{width:100%;margin-top:12px}
+.rec .btn-sec{background:#fff;color:var(--azul-osc);border:1px solid var(--azul-linea)}
+.rec .btn-sec:hover{background:var(--azul-fondo)}
+.rec-video{margin-top:14px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--tinta)}
+.rec-video iframe{display:block;width:100%;height:100%;border:0}
+.rec-mas{display:flex;justify-content:center;margin-top:10px;font-size:15px}
+.rec-mas a{display:inline-flex;align-items:center;min-height:44px;color:var(--azul-osc);font-weight:600;text-underline-offset:3px}
+.rec:not([hidden])+h2{margin-top:36px;padding-top:28px;border-top:1px solid var(--linea)}
+
+.rec .rec-izq{text-align:left;margin-top:8px;font-size:16px;line-height:1.5}
+.rec-pasos{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:28px}
+.rec-pasos li{text-align:left}
+.rec .rec-n{text-align:left;font:700 14px/1 var(--sans);color:var(--azul-osc)}
+.rec h4{margin-top:6px;font:700 clamp(1.15rem,4.4vw,1.35rem)/1.2 var(--display);color:var(--tinta);letter-spacing:-.01em}
+.rec .rec-entero{max-height:none}
+.rec .rec-sub{margin-top:40px;padding-top:28px;border-top:1px solid var(--linea)}
+.rec .rec-nota{margin-top:14px;padding:12px 14px;border-left:3px solid var(--azul);background:var(--azul-fondo);text-align:left;font-size:15px;line-height:1.5}
+.rec-punto{margin-top:14px;padding:16px;border:1px solid var(--linea);border-radius:10px;background:#fff}
+.rec .rec-punto-t{text-align:left;font:600 16px/1.3 var(--sans);color:var(--tinta)}
+.rec-punto-t span{color:var(--azul-osc);margin-right:8px}
+.rec-lista{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.rec-lista li{display:grid;grid-template-columns:28px 1fr;gap:4px;padding-bottom:12px;border-bottom:1px solid var(--linea);text-align:left;font-size:16px;line-height:1.4}
+.rec-lista li:last-child{border-bottom:0;padding-bottom:0}
+.rec-lista-n{font-weight:700;color:var(--azul-osc)}
+.rec-lista b{display:block;font-weight:600;color:var(--tinta)}
+.rec-lista-d{display:block;margin-top:2px;color:var(--tinta2);font-size:15px}
+.rec-punto .rec-txt{max-height:none;margin-top:8px;padding:0;border:0;background:none;color:var(--tinta2)}
+
+.rec .rec-punto-por{margin-top:8px;text-align:left;font-size:15px;line-height:1.5;color:var(--tinta2)}
+.rec .rec-punto-nec{margin-top:8px;text-align:left;font-size:15px;line-height:1.5;color:var(--tinta2)}
+.rec-punto-nec b{font-weight:600;color:var(--tinta)}
+.rec-ver{margin-top:6px;text-align:left}
+.rec-ver summary{display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer;color:var(--azul-osc);font-weight:600;font-size:15px;list-style:none}
+.rec-ver summary::-webkit-details-marker{display:none}
+.rec-ver .rec-txt{margin-top:4px}
+.rec-punto .rec-ver .rec-txt{padding:14px;border:1px solid var(--linea);background:var(--gris)}
+
+.cat-grupo{margin-top:32px}
+.rec .cat-grupo h4{display:flex;align-items:baseline;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--linea)}
+.cat-grupo h4 span{font:500 15px/1 var(--sans);color:var(--tinta3)}
+.rejilla{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;margin:14px 0 0;padding:0}
+.ed{display:flex;flex-direction:column;min-width:0}
+.ed-v{aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--gris)}
+.ed-v video{display:block;width:100%;height:100%;object-fit:cover}
+.rec .ed-n{margin-top:10px;text-align:left;font:600 14px/1.25 var(--sans);color:var(--azul-osc);overflow-wrap:anywhere}
+.rec .ed-t{margin-top:2px;text-align:left;font:700 17px/1.15 var(--display);color:var(--tinta)}
+.rec .ed-q{margin-top:6px;text-align:left;font-size:14px;line-height:1.4;color:var(--tinta2)}
+.rec .ed-c{margin-top:6px;text-align:left;font-size:13.5px;line-height:1.4;color:var(--tinta3)}
+.ed-b{display:block;margin-top:auto;padding:10px 0 0;background:none;border:0;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ed-b span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--azul-linea);border-radius:10px;background:#fff;font:600 14.5px/1 var(--sans);color:var(--azul-osc)}
+@media (hover:hover){.ed-b:hover span{background:var(--azul-fondo)}}
+.ed-b[aria-pressed=true] span{background:var(--azul);border-color:var(--azul);color:#fff}
+.ed-b:focus-visible{outline:none}
+.ed-b:focus-visible span{outline:2px solid var(--azul);outline-offset:2px}
+.ed-b.ed-copia{margin-top:0;padding-top:6px}
+.ed-copia span{border-color:transparent;background:var(--gris)}
+.cat-barra{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linea);box-shadow:0 -8px 24px -16px rgba(10,14,26,.25);transform:translateY(110%);transition:transform .25s ease}
+.cat-barra.ver{transform:none}
+.cat-barra-in{display:flex;align-items:center;gap:14px;max-width:600px;margin:0 auto}
+.cat-barra p{flex:1;min-width:0;font-size:16px;color:var(--tinta2)}
+.cat-barra b{font:700 20px/1 var(--display);color:var(--azul-osc)}
+.cat-barra .btn{width:auto;min-height:48px;padding:0 18px;font-size:16px}
+@media (min-width:700px){.rejilla{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+.seccion{padding:72px 0;content-visibility:auto;contain-intrinsic-size:auto 900px}
+.seccion h2{font-size:clamp(1.9rem,6.4vw,3rem);line-height:1.06;max-width:16em}
+.intro{max-width:38rem;margin-top:18px}
+.intro p+p{margin-top:12px}
+.intro .fuerte{color:var(--tinta)}
+.cifras{display:flex;flex-wrap:wrap;gap:20px 40px;margin-top:18px}
+.cifra b{display:block;font:700 clamp(2.2rem,8vw,3rem)/1 var(--display);color:var(--azul);letter-spacing:-.03em}
+.cifra span{display:block;margin-top:6px;font-size:15px;line-height:1.35;color:var(--tinta2);max-width:13em}
+.cita{margin-top:16px;padding-left:14px;border-left:2px solid var(--azul)}
+.cita q{display:block;font:600 18px/1.4 var(--display);color:var(--tinta);quotes:"“" "”"}
+.cita span{display:block;margin-top:6px;font-size:14.5px;color:var(--tinta3)}
+
+.jordi{text-align:center}
+.jordi h2{margin:0 auto;max-width:none}
+.jordi h2 .az{display:block}
+.jordi .video{margin:28px auto 0;width:min(100%,340px,33.75vh);aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--tinta);border:1px solid var(--linea)}
+.jordi video{display:block;width:100%;height:100%;object-fit:cover}
+.jordi .cita{margin:26px auto 0;max-width:34rem;padding-left:0;border-left:0}
+.jordi .cifras{justify-content:center;margin-top:24px}
+.jordi .cifra span{margin-left:auto;margin-right:auto}
+.medio{display:flex;flex-direction:column;align-items:center;gap:10px;margin:36px 0 0;text-align:center}
+.medio p{font-size:15px;color:var(--tinta2)}
+
+
+.como{padding-top:24px}
+.como-cab{text-align:center}
+.como h2{margin:0 auto;max-width:none}
+.como h2 .az{display:block}
+.como .intro{margin:16px auto 0}
+.crm-pasos{display:flex;justify-content:center;gap:4px;max-width:640px;margin:30px auto 0;border-bottom:1px solid var(--linea)}
+.crm-paso{position:relative;flex:1;min-height:48px;padding:0 4px 10px;border:0;background:none;font:500 15px/1.2 var(--sans);letter-spacing:-.01em;
+  color:var(--tinta3);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .15s ease}
+.crm-paso small{display:block;margin-bottom:3px;font-size:12px;font-variant-numeric:tabular-nums}
+.crm-paso[aria-pressed=true]{color:var(--tinta)}
+.crm-paso:focus-visible{outline:2px solid var(--azul);outline-offset:2px;border-radius:6px}
+.crm-paso i{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--azul);transform:scaleX(0);transform-origin:left}
+.crm-paso[aria-pressed=true] i{transform:none}
+.crm-anda .crm-paso[aria-pressed=true] i{transform:scaleX(0);animation:crm-barra var(--crm-t,6500ms) linear forwards}
+@keyframes crm-barra{to{transform:none}}
+.crm-frase{white-space:pre-line;max-width:36rem;min-height:3.2em;margin:16px auto 0;font-size:17px;color:var(--tinta);text-align:center;text-wrap:pretty}
+
+.app{--l:#E6E9F0;--f2:#F7F8FB;--t1:#0A0E1A;--t2:#454F67;--t3:#5E6A7E;
+  display:grid;margin:22px auto 0;max-width:1000px;border:1px solid var(--l);border-radius:12px;background:#fff;overflow:hidden;text-align:left;
+  font:500 14px/1.4 var(--sans);letter-spacing:-.01em;color:var(--t2)}
+.app-lado{display:none}
+.app-main{min-width:0}
+.app-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--l)}
+.app-barra h3{font:600 17px/1.2 var(--display);letter-spacing:-.015em;color:var(--t1)}
+.app-vistas{display:flex;gap:4px}
+.app-vistas span{padding:5px 10px;border:1px solid transparent;border-radius:6px;font-size:13px;color:var(--t3)}
+.app-vistas span:first-child{border-color:var(--l);color:var(--t1);background:#fff}
+.app-auto{font-size:13px;color:#12794A;white-space:nowrap}
+.tablero{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(208px,1fr);gap:10px;padding:12px;background:var(--f2);overflow-x:auto;
+  scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.tablero::-webkit-scrollbar{display:none}
+.columna{display:flex;flex-direction:column;gap:8px;min-height:236px}
+.columna-cab{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 4px 4px;font-size:13px;color:var(--t1)}
+.columna-cab span{color:var(--t3);font-variant-numeric:tabular-nums}
+.tarjeta{padding:10px 12px;border:1px solid var(--l);border-radius:10px;background:#fff;transition:border-color .3s ease,background-color .3s ease}
+.tarjeta b{display:block;font-weight:500;color:var(--t1)}
+.tarjeta span{display:block;font-size:13px;color:var(--t2)}
+.tarjeta em{display:block;margin-top:6px;font-style:normal;font-size:12px;color:var(--t3);font-variant-numeric:tabular-nums}
+.tarjeta.viva{border-color:var(--azul);background:#F5F8FF}
+.tarjeta.viva em{color:var(--azul)}
+.tarjeta.fria em{color:#A15C00}
+.tarjeta.ok em{color:#12794A}
+.tarjeta.entra{animation:entra .35s cubic-bezier(.2,.75,.25,1) both}
+.actividad{border-top:1px solid var(--l);padding:12px 16px 14px;min-height:150px}
+.actividad-t{font-size:13px;color:var(--t3);margin-bottom:8px}
+.evento{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:6px 0}
+.evento time{font-size:12px;color:var(--t3);font-variant-numeric:tabular-nums;padding-top:1px}
+.evento p{color:var(--t1)}
+.evento q{display:block;margin-top:6px;padding:8px 10px;border:1px solid var(--l);border-radius:6px;background:#fff;font-size:13.5px;color:var(--t2);quotes:none}
+.evento.entra{animation:entra .3s cubic-bezier(.2,.75,.25,1) both}
+.crm-aviso{max-width:1000px;margin:10px auto 0;font-size:13px;color:var(--tinta3);text-align:center}
+@media (min-width:700px){.app-barra,.actividad{padding-left:20px;padding-right:20px}.tablero{padding:14px 16px}}
+@media (min-width:1080px){
+  .app{grid-template-columns:168px minmax(0,1fr)}
+  .app-lado{display:block;padding:14px 10px;border-right:1px solid var(--l);background:var(--f2)}
+  .app-lado b{display:block;padding:4px 8px 12px;font-weight:500;color:var(--t1)}
+  .app-lado span{display:block;padding:6px 8px;border-radius:6px;font-size:13.5px;color:var(--t3)}
+  .app-lado span.si{background:#fff;border:1px solid var(--l);color:var(--t1)}
+  .tablero{grid-auto-columns:minmax(0,1fr);overflow:visible}
+}
+
+
+.cierre{background:var(--azul-fondo);border-top:1px solid var(--azul-linea);text-align:center}
+.cierre h2{margin:0 auto}
+.cierre .intro{margin:16px auto 0}
+.yo{display:inline-flex;align-items:center;gap:12px;margin-top:22px;text-align:left}
+.yo img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.yo b{display:block;color:var(--tinta);font-weight:600}
+.yo span{font-size:14.5px;color:var(--tinta3)}
+.cierre .btn{margin-top:24px}
+
+.pie{border-top:1px solid var(--linea);padding:28px 0 calc(36px + env(safe-area-inset-bottom));font-size:14px;color:var(--tinta3)}
+.pie .col{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.pie nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.pie a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:2px}
+
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (min-width:700px){
+  .portada{padding:64px 0 80px}
+  .sub{font-size:19px}
+  .test{padding:28px 32px 24px}
+  .fila-2{grid-template-columns:1fr 1fr}
+  .seccion{padding:104px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="tope"><a class="logo" href="https://digitalbiel.com/" aria-label="DigitalBiel"><img src="/form/assets/logo.3d739433.webp" width="30" height="30" alt="">DigitalBiel</a></header>
+<p class="banda"><b>Abiertas las plazas de diciembre.</b> Reviso cada solicitud yo mismo.</p>
+<main>
+  <section class="portada" aria-labelledby="t-hero" id="pedir">
+    <div class="col">
+      <div class="cabeza">
+        <h1 id="t-hero"><span>Más clientes,</span> <span class="az">sin perseguirlos tú.</span></h1>
+        <p class="sub">Uso la IA para que te lleguen más clientes<span data-tambien-web> y para quitarte el trabajo que repites cada semana</span>.</p>
+      </div>
+
+      <div class="test" data-test>
+        <div class="regalo" data-regalo hidden><p><b data-regalo-t></b>Contesta unas preguntas rápidas y te lo enseño aquí mismo, al momento.</p></div>
+        <div class="barra">
+          <button class="atras" type="button" data-atras hidden>Atrás</button>
+          <div class="trozos" aria-hidden="true" data-trozos></div>
+          <p class="cuenta" data-cuenta></p>
+        </div>
+
+        <div class="paso" data-paso="sector">
+          <h2>¿A qué se dedica tu negocio?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="industria">Industria o fabricación</button>
+            <button class="op" type="button" data-v="distribucion">Distribución o venta al por mayor</button>
+            <button class="op" type="button" data-v="construccion">Construcción, reformas o instalaciones</button>
+            <button class="op" type="button" data-v="consultoria">Consultoría o asesoría</button>
+            <button class="op" type="button" data-v="agencia">Agencia o servicios a empresas</button>
+            <button class="op" type="button" data-v="software">Software o tecnología</button>
+            <button class="op" type="button" data-v="otro">Otro</button>
+            <button class="op" type="button" data-v="sinnegocio" hidden data-sin-negocio>No tengo negocio</button>
+          </div>
+          <div class="otro-sector" data-sector-otro hidden>
+            <div class="campo"><label for="f-sector-otro">¿A qué se dedica?</label><input id="f-sector-otro" type="text" maxlength="80" placeholder="Por ejemplo, alquiler de maquinaria a empresas"></div>
+            <button class="btn" type="button" data-sector-seguir>Seguir</button>
+          </div>
+          <p class="pista">Toca una respuesta para seguir</p>
+        </div>
+        <div class="paso" data-paso="camino" hidden>
+          <h2>¿Qué necesitas?</h2>
+          <div class="ops">
+            <button class="op op-mapa" type="button" data-v="mapa"><span>Que me lleguen más clientes<small>Captación con IA, el Método MAPA</small></span></button>
+            <button class="op op-web" type="button" data-v="web"><span>Una web que me traiga clientes<small>Que te encuentren en Google y te pidan cita sin llamarte</small></span></button>
+            <button class="op op-web" type="button" data-v="auto"><span>Automatizar procesos<small>Que el trabajo que repites cada semana se haga solo</small></span></button>
+          </div>
+        </div>
+        <div class="paso" data-paso="preocupa" hidden>
+          <h2>¿Qué te preocupa más?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="nuevos">Conseguir clientes nuevos</button>
+            <button class="op" type="button" data-v="repetir">Que los que tengo repitan</button>
+            <button class="op" type="button" data-v="presupuestos">Recuperar presupuestos que no cerraron</button>
+            <button class="op" type="button" data-v="todo">Las tres cosas</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="contactos" hidden>
+          <h2>¿Cuántos clientes o contactos tenéis guardados sin trabajar?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="menos50">Menos de 50</button>
+            <button class="op" type="button" data-v="de50a300">De 50 a 300</button>
+            <button class="op" type="button" data-v="mas300">Más de 300</button>
+            <button class="op" type="button" data-v="nose">Ni idea</button>
+          </div>
+          <p class="pista">Clientes antiguos y presupuestos que no cerraron</p>
+        </div>
+        <div class="paso" data-paso="captais" hidden>
+          <h2>¿Cómo captáis clientes ahora mismo?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="referidos">Recomendaciones</button>
+            <button class="op" type="button" data-v="publicidad">Publicidad</button>
+            <button class="op" type="button" data-v="linkedin">LinkedIn</button>
+            <button class="op" type="button" data-v="correo">Correos en frío</button>
+            <button class="op" type="button" data-v="llamadas">Llamadas en frío</button>
+            <button class="op" type="button" data-v="otros">Otros</button>
+          </div>
+          <p class="pista">Elige la que más clientes os trae</p>
+        </div>
+        <div class="paso" data-paso="factura" hidden>
+          <h2>¿Cuánto factura tu negocio al mes?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="menos10">Menos de 10.000 €</button>
+            <button class="op" type="button" data-v="de10a30">De 10.000 a 30.000 €</button>
+            <button class="op" type="button" data-v="de30a100">De 30.000 a 100.000 €</button>
+            <button class="op" type="button" data-v="mas100">Más de 100.000 €</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="tieneweb" hidden>
+          <h2>¿Tienes web ahora?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="no">No tengo web</button>
+            <button class="op" type="button" data-v="vieja">Sí, pero está vieja</button>
+            <button class="op" type="button" data-v="nada">Sí, pero no me trae clientes</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="quiere" hidden>
+          <h2>¿Qué quieres que haga tu web?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="google">Que me encuentren en Google y en las IA</button>
+            <button class="op" type="button" data-v="citas">Que me pidan cita o presupuesto solos</button>
+            <button class="op" type="button" data-v="las2">Las dos cosas</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="tambien" hidden>
+          <h2>¿Te interesa también que la IA te consiga clientes?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="si">Sí, cuéntamelo</button>
+            <button class="op" type="button" data-v="no">No, solo la web</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="urgencia" hidden>
+          <h2>¿Cómo de urgente es resolverlo?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="prioridad">Es nuestra prioridad número 1</button>
+            <button class="op" type="button" data-v="semanas">Quiero verlo en 2 a 4 semanas</button>
+            <button class="op" type="button" data-v="meses">En unos meses</button>
+            <button class="op" type="button" data-v="nose">Aún no sé cuándo</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="decide" hidden>
+          <h2>¿Hay alguien más que deba estar para decidir?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="yo">No, decido yo</button>
+            <button class="op" type="button" data-v="socios">Sí, con uno o varios socios</button>
+            <button class="op" type="button" data-v="direccion">Sí, lo consulto con dirección o junta</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="procesos" hidden>
+          <h2>¿Qué te gustaría automatizar?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="papeleo">Facturas y papeleo</button>
+            <button class="op" type="button" data-v="contestar">Contestar a clientes por WhatsApp o correo</button>
+            <button class="op" type="button" data-v="seguimiento">Presupuestos y seguimientos</button>
+            <button class="op" type="button" data-v="informes">Informes y números del negocio</button>
+            <button class="op" type="button" data-v="todo">Un poco de todo</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="tiempo" hidden>
+          <h2>¿Cuántas horas a la semana se os van en eso?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="menos5">Menos de 5</button>
+            <button class="op" type="button" data-v="de5a15">De 5 a 15</button>
+            <button class="op" type="button" data-v="mas15">Más de 15</button>
+            <button class="op" type="button" data-v="nose">Ni idea</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="aprende" hidden>
+          <h2>¿Te gustaría aprender a hacer cosas con inteligencia artificial o es más por curiosidad?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="aprender">Me gustaría aprender</button>
+            <button class="op" type="button" data-v="curiosidad">Es por curiosidad</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="monta" hidden>
+          <h2>¿Quieres que te monte alguna de estas?</h2>
+          <div class="ops ops-monta" role="group" aria-label="Lo que te puedo montar" data-monta-ops></div>
+          <button class="op monta-no" type="button" data-monta-no>Ninguna, solo quiero los prompts</button>
+          <button class="btn monta-seguir" type="button" data-monta-seguir hidden>Seguir</button>
+          <p class="pista">Marca las que quieras. Es opcional.</p>
+        </div>
+        <div class="paso" data-paso="datos" hidden>
+          <div class="veredicto" data-veredicto hidden>
+            <h2 data-v-t></h2>
+            <p data-v-p></p>
+          </div>
+          <div class="mapa-video" data-v-video hidden><h3>Mientras tanto, mira cómo funciona</h3></div>
+          <h2 data-datos-t>¿Dónde te llamo?</h2>
+          <form class="form" data-form novalidate>
+            <div class="fila-2">
+              <div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" required placeholder="Tu nombre"></div>
+              <div class="campo"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="600 000 000"></div>
+            </div>
+            <div class="fila-2">
+              <div class="campo"><label for="f-negocio">Negocio <small>(si tienes)</small></label><input id="f-negocio" name="negocio" type="text" autocomplete="organization" maxlength="100" placeholder="Nombre del negocio"></div>
+              <div class="campo"><label for="f-email">Email <small>(opcional)</small></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="190" placeholder="Tu email"></div>
+            </div>
+            <label class="consent" data-consent><input type="checkbox" name="consentimiento" required><span class="caja" aria-hidden="true"></span><span>Acepto la política de privacidad.</span></label>
+            <p class="err" role="alert" hidden></p>
+            <button class="btn" type="submit">Ver horas libres</button>
+            <p class="legal-f">Responsable: Biel Torner. Uso tus datos solo para darte lo que pides y preparar la llamada. No se los paso a nadie. <a href="https://digitalbiel.com/politica-privacidad/" target="_blank" rel="noopener">Política de privacidad</a></p>
+            <input class="trampa" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </form>
+        </div>
+
+        <div class="hecho" tabindex="-1" data-hecho hidden>
+          <div class="rec" data-rec hidden></div>
+          <h2 data-hecho-t>Recibido<span data-quien></span>. <span data-con-agenda>Ahora elige hora.</span><span data-sin-agenda>Te escribo hoy.</span></h2>
+          <p data-con-agenda>Es una videollamada de 30 minutos conmigo. Te digo qué haría en tu caso y cuánto costaría.</p>
+          <p data-sin-agenda>Te escribo por WhatsApp para cerrar el día y la hora de la llamada. Son 30 minutos conmigo y te digo qué haría en tu caso y cuánto costaría.</p>
+          <div class="agenda" data-agenda data-con-agenda></div>
+          <div class="cal" data-cal hidden>
+            <p class="cal-t">Elige día</p>
+            <div class="cal-dias" data-cal-dias role="group" aria-label="Días con horas libres"></div>
+            <p class="cal-t" data-cal-horas-t hidden>Elige hora</p>
+            <div class="cal-horas" data-cal-horas role="group" aria-label="Horas libres"></div>
+            <p class="cal-zona" data-cal-zona hidden>Hora de España peninsular.</p>
+            <div class="campo" data-cal-email hidden><label for="c-email">Tu email, para mandarte la invitación</label><input id="c-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="190" placeholder="Tu email"></div>
+            <p class="err" data-cal-err role="alert" hidden></p>
+            <button class="btn" type="button" data-cal-ok hidden>Reservar</button>
+          </div>
+          <div class="cal-hecho" data-cal-hecho tabindex="-1" hidden><b>Llamada reservada</b><p data-cal-cuando></p></div>
+          <div class="otras">
+            <a href="#" target="_blank" rel="noopener" data-agenda-fuera data-con-agenda>Abrir la agenda en otra pestaña</a>
+            <a class="btn" href="https://wa.me/34684408856" target="_blank" rel="noopener" data-whatsapp data-sin-agenda>Escribirme ya por WhatsApp</a>
+            <a href="https://wa.me/34684408856" target="_blank" rel="noopener" data-whatsapp data-con-agenda>Prefiero que me escribas por WhatsApp</a>
+          </div>
+          <div class="mapa-video" data-mapa-video hidden><h3></h3></div>
+        </div>
+      </div>
+      <p class="debajo">Menos de un minuto. Casi todo es tocar una respuesta.</p>
+    </div>
+  </section>
+
+  <section class="seccion como" aria-labelledby="t-como">
+    <div class="col">
+      <div class="como-cab">
+        <h2 id="t-como">Así funciona <span class="az">el Método MAPA</span></h2>
+        <div class="intro"><p>Tus contactos se mueven solos.<br>Tú entras cuando alguien contesta.</p></div>
+      </div>
+      <div class="crm-pasos" role="group" aria-label="Pasos del Método MAPA" data-crm-pasos>
+        <button class="crm-paso" type="button" aria-pressed="true"><small>1</small>Captar<i></i></button>
+        <button class="crm-paso" type="button" aria-pressed="false"><small>2</small>Se enfría<i></i></button>
+        <button class="crm-paso" type="button" aria-pressed="false"><small>3</small>Reactivar<i></i></button>
+        <button class="crm-paso" type="button" aria-pressed="false"><small>4</small>Retener<i></i></button>
+      </div>
+      <p class="crm-frase" aria-live="polite" data-crm-frase></p>
+      <div class="app" data-crm>
+        <div class="app-lado" aria-hidden="true"><b>Tu empresa</b><span>Contactos</span><span class="si">Oportunidades</span><span>Tareas</span><span>Automatizaciones</span></div>
+        <div class="app-main">
+          <div class="app-barra"><h3>Oportunidades</h3><span class="app-auto">Automatización activa</span></div>
+          <div class="tablero" data-crm-tablero></div>
+          <div class="actividad"><p class="actividad-t">Actividad de hoy</p><div data-crm-actividad></div></div>
+        </div>
+      </div>
+      <p class="crm-aviso">Empresas de ejemplo para enseñarte cómo se mueve.</p>
+    </div>
+  </section>
+
+  <section class="seccion jordi" aria-labelledby="t-jordi">
+    <div class="col">
+      <h2 id="t-jordi">Esto es lo que dice <span class="az">el dueño de Bar Ángel:</span></h2>
+      <div class="video">
+        <video controls playsinline preload="none" data-poster="/form/assets/jordi.39b13bb8.webp" width="680" height="1209" data-jordi aria-label="Jordi Colomer habla de su experiencia con DigitalBiel">
+          <source src="https://digitalbiel.com/assets/testimonio-jordi-colomer.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="cita"><q>Hemos doblado la gente que teníamos antes.</q><span>Jordi Colomer, dueño de Casa Bar Ángel</span></div>
+      <div class="cifras">
+        <p class="cifra"><b>23</b><span>reservas por la web el primer mes, sin anuncios</span></p>
+        <p class="cifra"><b>7 de 10</b><span>visitas llegan desde Google</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion cierre" aria-labelledby="t-cierre">
+    <div class="col">
+      <h2 id="t-cierre">¿Lo vemos en tu negocio?</h2>
+      <div class="intro">
+        <p>Seis preguntas y te digo al momento si se puede montar en tu empresa.<br>Si encaja, eliges hora ahí mismo.</p>
+      </div>
+      <div class="yo"><img src="/form/assets/biel.4bac78d0.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><div><b>Te atiendo yo, Biel Torner</b><span>Fundador de DigitalBiel</span></div></div>
+      <div><a class="btn" href="#pedir" data-cta="cierre">Ver si encaja en mi empresa</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="col">
+    <p>DigitalBiel. Para borrar tus datos, escribe a <!--email_off-->info@digitalbiel.com<!--/email_off-->.</p>
+    <nav aria-label="Legal"><a href="https://digitalbiel.com/" target="_blank" rel="noopener">digitalbiel.com</a><a href="https://digitalbiel.com/aviso-legal/" target="_blank" rel="noopener">Aviso legal</a><a href="https://digitalbiel.com/politica-privacidad/" target="_blank" rel="noopener">Privacidad</a></nav>
+  </div>
+</footer>
+
+<script>window.dbApi = (function () {
+  var DIRECTO = "https://digitalbiel.com/form/api/", RELEVO = "https://script.google.com/macros/s/PENDIENTE-de-crear/exec";
+  var modo = null;
+  try { modo = sessionStorage.getItem("db-api"); } catch (e) {}
+  function apuntar(m) { modo = m; try { sessionStorage.setItem("db-api", m); } catch (e) {} }
+  function relevo(ruta, op) {
+    var cuerpo = op.body != null ? String(op.body) : null;
+    return fetch(RELEVO, { method: "POST", body: JSON.stringify({ ruta: ruta, cuerpo: cuerpo }), signal: op.signal, cache: "no-store", credentials: "omit" })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (d) { return new Response(d.body, { status: d.status, headers: { "Content-Type": "application/json" } }); });
+  }
+  function directo(ruta, op, ms) {
+    var o = {}, k;
+    for (k in op) o[k] = op[k];
+    o.credentials = "omit"; o.mode = "cors";
+    var corte = new AbortController(), reloj = setTimeout(function () { corte.abort(); }, ms);
+    if (op.signal) op.signal.addEventListener("abort", function () { corte.abort(); });
+    o.signal = corte.signal;
+    return fetch(DIRECTO + ruta, o).then(function (r) { clearTimeout(reloj); return r; }, function (e) { clearTimeout(reloj); throw e; });
+  }
+  return function (ruta, op) {
+    op = op || {};
+    if (modo === "relevo") return relevo(ruta, op);
+    var envio = (op.method || "GET") === "POST";
+    // Un envío con el camino ya comprobado no se repite por el relevo (el reto es de un solo uso)
+    if (modo === "directo" && envio) return directo(ruta, op, 60000);
+    return directo(ruta, op, 5000).then(function (r) { apuntar("directo"); return r; }, function (e) {
+      if (op.signal && op.signal.aborted) throw e;
+      apuntar("relevo");
+      return relevo(ruta, op);
+    });
+  };
+})();</script><script>
+  function telBueno(tel) {
+    var n = tel.replace(/[\s().-]/g, "");
+    if (!/^\+?\d{9,15}$/.test(n)) return false;
+    var d = n.charAt(0) === "+" ? n.slice(1) : n.slice(0, 2) === "00" ? n.slice(2) : /^[6789]\d{8}$/.test(n) ? "34" + n : "";
+    if (!d) return false;
+    if (d.slice(0, 2) === "34" && !/^34[6789]\d{8}$/.test(d)) return false;
+    var nac = d.slice(0, 2) === "34" ? d.slice(2) : d;
+    return !/(\d)\1{6}/.test(nac) && !/^(123456789|987654321|012345678)/.test(nac);
+  }
+  
+(function () {
+  var ANALITICA = "https://digitalbiel.com/ingest/e/";
+  var CLAVE = "phc_mjShhZyEtD4ggebEsF9RuURZobbNoDjP6vsD7MjMpc6H";
+  var CONSENTIMIENTO = "Acepto la política de privacidad.";
+  var AGENDA = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2gEnjcmQjhsMsmXHDOpSoyB_KPQdLDgT91ObW_d20F8S0zGpajlhEu-yjluBV5zlEgY6rr68ry?gv=true";
+  var CAMINOS = {
+    mapa: ["preocupa", "contactos", "captais", "factura", "urgencia", "decide"],
+    web: ["tieneweb", "quiere", "tambien", "urgencia", "decide"],
+    auto: ["procesos", "tiempo", "urgencia", "decide"],
+    nada: ["aprende"]
+  };
+  var PREG = ["sector", "camino", "preocupa", "contactos", "captais", "factura", "tieneweb", "quiere", "tambien", "urgencia", "decide", "procesos", "tiempo", "aprende"];
+  var ORDEN = ["sector", "camino"].concat(CAMINOS.mapa, ["datos"]);
+  var RECURSOS = {
+    apify: ["Te paso el prompt para sacar clientes con Apify.", "Aquí tienes el prompt de Apify.", "Copiar el prompt"],
+    copiaweb: ["Te paso el prompt para que Claude copie cualquier web.", "Aquí tienes el prompt para copiar una web.", "Copiar el prompt"],
+    lanzarweb: ["Te paso los 20 prompts para revisar tu web antes de lanzarla.", "Aquí tienes los 20 prompts.", "Copiar los 20 prompts"],
+    crearweb: ["Te paso los 10 prompts para crear tu web con IA.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
+    chatgpt: ["Te paso los 10 prompts para que ChatGPT recomiende tu negocio.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
+    rapida: ["Te paso los 10 prompts para que tu web cargue rápido.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
+    tareas: ["Te paso los 10 prompts para que la IA te haga las tareas de oficina.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
+    automatiza: ["Te paso los 10 prompts para automatizar tu negocio.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
+    seguridad: ["Te paso los 10 prompts para dejar tu web segura.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
+    claude: ["Te paso el vídeo de cómo hago una web con Claude Code.", "Aquí tienes el vídeo.", ""],
+    skills: ["Te paso el pack de 15 skills para Claude Code.", "Aquí tienes el pack de skills.", "Copiar el mensaje"],
+    serie: ["Te paso la serie entera de Claude Code desde 0.", "Aquí tienes la serie.", ""],
+    catalogo: ["Te paso el catálogo de ediciones para que Claude Code te edite los vídeos.", "Aquí tienes el catálogo.", "Copiar el prompt"],
+    cuaderno: ["Te paso el Cuaderno de Claude Code.", "Aquí tienes tu cuaderno.", ""],
+    video: ["Te paso el vídeo del Método MAPA.", "Aquí tienes el vídeo del Método MAPA.", ""]
+  };
+  var MONTA = {"chatgpt": ["Abre el robots.txt a GPTBot, ClaudeBot y PerplexityBot", "Revisa el firewall de Cloudflare o de tu hosting", "Que el contenido esté en el HTML y no dependa de JavaScript", "Da de alta tu web en Bing Webmaster Tools", "Activa IndexNow", "Añade el esquema LocalBusiness con nombre, dirección, teléfono y redes", "Pon un llms.txt en la raíz con un resumen de quién eres y tus páginas clave", "Preguntas clave contestadas en la primera frase, con su esquema FAQPage", "Una página sobre mí con tu nombre real, a qué te dedicas y dónde trabajas", "El mismo nombre, dirección y teléfono en tu web, en Google y en los directorios"], "rapida": ["Imágenes en AVIF o WebP, a varios tamaños con srcset", "Precarga la imagen principal con fetchpriority high", "Carga diferida en todo lo que no se ve al entrar", "Pon ancho y alto en cada imagen", "Las fuentes en tu propio servidor, solo los pesos que uses y con font-display swap", "El CSS crítico dentro del HTML y el resto después", "El JavaScript con defer y fuera el que no uses", "Fuera los scripts de terceros que no aportan nada", "Caché larga en las cabeceras y sírvela desde un CDN", "Mídelo en PageSpeed en móvil, no en escritorio"], "tareas": ["Las facturas que te llegan a Gmail se guardan solas en Drive", "La IA lee cada factura en PDF y la apunta en un Excel", "Le haces una foto a un ticket y la IA lo apunta en tu hoja de gastos", "Rellenas cuatro datos en un formulario y sale el presupuesto en PDF con tu logo", "Cada presupuesto aceptado crea solo la tarea en tu gestor de tareas", "Los papeles de cada cliente nuevo se ordenan solos en su carpeta de Drive", "Te llega un aviso cuando una factura tuya lleva 30 días sin cobrar", "La IA transcribe tus reuniones y te deja un resumen con las tareas de cada uno", "Cada lunes te llega al móvil un informe con las ventas de la semana", "A fin de mes, las facturas se juntan en una carpeta y a tu gestoría le llega un correo con todo"], "automatiza": ["Un webhook del formulario de tu web a un bot de Telegram", "Cada contacto nuevo, directo a Google Sheets con Apps Script", "Un agente de IA en la API de WhatsApp Business", "Recordatorios de citas por WhatsApp, 24 horas antes", "Seguimiento a los 3 días si el presupuesto no tiene respuesta", "Petición de reseña al día siguiente del servicio", "Reactivación del cliente que lleva dos meses sin volver", "La IA lee tu Gmail y le pone etiqueta a cada correo", "Borradores de respuestas hechos con IA en Gmail", "Un informe cada lunes en el móvil"], "seguridad": ["Certificado SSL y redirección 301 de http a https, con HSTS activado", "Cabeceras de seguridad: Content Security Policy y X-Frame-Options", "Rate limiting y honeypot en el formulario", "Valida y sanea todo lo que entra por el formulario, en el servidor", "Las API keys, en variables de entorno y nunca en el código", "Quita los comentarios del código antes de hacer el deploy", "Dependencias y plugins siempre actualizados", "Backups automáticos diarios, guardados fuera de tu servidor", "Monitorización de caída y de cambios, con aviso al móvil", "Busca “site:” seguido de tu dominio en Google"]};
+  var slug = location.pathname.replace(/^\/(form\/?)?|\/$/g, "");
+  var recurso = Object.prototype.hasOwnProperty.call(RECURSOS, slug) ? slug : null;
+  var fijo = Object.prototype.hasOwnProperty.call(CAMINOS, slug) ? slug : null;
+  if (recurso === "video") { fijo = "mapa"; var tw = document.querySelector("[data-tambien-web]"); if (tw) tw.hidden = true; }
+  if (recurso && Object.prototype.hasOwnProperty.call(MONTA, recurso)) { var sn = document.querySelector("[data-sin-negocio]"); if (sn) sn.hidden = false; }
+  var montaOn = !!recurso && Object.prototype.hasOwnProperty.call(MONTA, recurso);
+  var BOTON_REC = recurso === "video" ? "Ver el vídeo" : "Ver mi recurso";
+
+  var q = new URLSearchParams(location.search);
+  var o = (q.get("o") || q.get("src") || q.get("utm_source") || "").toLowerCase();
+  var ref = document.referrer || "";
+  var canal = /^(li|linkedin)$/.test(o) || /linkedin\.com|lnkd\.in/.test(ref) ? "li"
+    : /^(yt|youtube)$/.test(o) || /youtube\.com|youtu\.be/.test(ref) ? "yt"
+    : /^(ig|instagram)$/.test(o) || /instagram\.com/.test(ref) ? "ig"
+    : /^lm$/.test(o) || /\.digitalbiel\.com/.test(ref) ? "lm"
+    : recurso ? "ig" : "web";
+  var id = null;
+  try { id = localStorage.getItem("fr_id"); } catch (e) {}
+  if (!id) { id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now(); try { localStorage.setItem("fr_id", id); } catch (e) {} }
+
+  function evento(nombre, extra) {
+    var props = { $process_person_profile: false, $current_url: location.href, $host: location.host, $pathname: location.pathname, $referrer: ref || "$direct", canal: canal, pagina: "form", recurso: recurso || "ninguno" };
+    for (var k in extra) props[k] = extra[k];
+    var cuerpo = JSON.stringify({ api_key: CLAVE, event: nombre, distinct_id: id, properties: props, timestamp: new Date().toISOString() });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(ANALITICA, cuerpo)) return; } catch (e) {}
+    try { fetch(ANALITICA, { method: "POST", body: cuerpo, keepalive: true, mode: "no-cors" }); } catch (e) {}
+  }
+  addEventListener("load", function () { setTimeout(function () { evento("$pageview", {}); }, 0); });
+
+  var test = document.querySelector("[data-test]");
+  if (recurso) {
+    test.querySelector("[data-regalo-t]").textContent = RECURSOS[recurso][0];
+    test.querySelector("[data-regalo]").hidden = false;
+    test.querySelector("[data-datos-t]").textContent = "Último paso";
+    test.querySelector("[data-form] button[type=submit]").textContent = BOTON_REC;
+  }
+  if (recurso === "cuaderno") {
+    CONSENTIMIENTO = "Acepto la política de privacidad y recibir por email el cuaderno y mis próximos vídeos.";
+    test.querySelector("label[for=f-email] small").textContent = "(te mando el cuaderno aquí)";
+    test.querySelector("#f-email").required = true;
+    var cons = test.querySelector("[data-consent]").lastElementChild;
+    cons.textContent = CONSENTIMIENTO;
+  }
+  var correoEnviado = "";
+  var pasos = {}, resp = {}, actual = 0;
+  PREG.concat(["monta", "datos"]).forEach(function (k) { pasos[k] = test.querySelector("[data-paso=" + k + "]"); });
+  var trozosEl = test.querySelector("[data-trozos]"), cuenta = test.querySelector("[data-cuenta]"), atras = test.querySelector("[data-atras]");
+  function ponerCamino(c) {
+    resp.camino = c;
+    ORDEN = ["sector"].concat(fijo ? [] : ["camino"], CAMINOS[c], montaOn ? ["monta"] : [], ["datos"]);
+    trozosEl.textContent = "";
+    for (var i = 0; i < ORDEN.length; i++) trozosEl.appendChild(document.createElement("i"));
+  }
+  ponerCamino(fijo || "mapa");
+  if (!fijo) delete resp.camino;
+  pasos[ORDEN[0]].hidden = false;
+  function barra(n) {
+    var trozos = trozosEl.children;
+    for (var i = 0; i < trozos.length; i++) trozos[i].classList.toggle("on", i <= n);
+    cuenta.textContent = (n + 1) + " de " + ORDEN.length;
+    atras.hidden = n === 0;
+  }
+  barra(0);
+
+  function ir(n, enfocar) {
+    PREG.concat(["monta", "datos"]).forEach(function (k) { pasos[k].hidden = true; });
+    actual = n;
+    var p = pasos[ORDEN[n]];
+    if (ORDEN[n] === "datos") veredicto();
+    p.hidden = false;
+    barra(n);
+    if (enfocar) {
+      var foco = p.querySelector("[aria-pressed=true]") || p.querySelector(".op, input");
+      if (foco) foco.focus({ preventScroll: true });
+    }
+    var caja = test.getBoundingClientRect();
+    if (caja.top < 0 || caja.top > innerHeight * .4) test.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+  PREG.forEach(function (k) {
+    pasos[k].querySelectorAll(".op").forEach(function (b) {
+      b.addEventListener("click", function () {
+        pasos[k].querySelectorAll(".op").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        if (k === "sector" && b.getAttribute("data-v") === "otro") {
+          pasos.sector.querySelector("[data-sector-otro]").hidden = false;
+          pasos.sector.querySelector("#f-sector-otro").focus();
+          return;
+        }
+        if (k === "sector") { pasos.sector.querySelector("[data-sector-otro]").hidden = true; delete resp.sector_otro; }
+        if (k === "sector" && b.getAttribute("data-v") === "sinnegocio") {
+          resp.sector = "sinnegocio"; resp.camino = "nada";
+          ORDEN = ["sector", "aprende", "datos"];
+          trozosEl.textContent = "";
+          for (var j = 0; j < ORDEN.length; j++) trozosEl.appendChild(document.createElement("i"));
+          evento("form_paso", { paso: 1, pregunta: "sector", respuesta: "sinnegocio", camino: "nada" });
+          empezar().catch(function () {});
+          setTimeout(function () { ir(1, true); }, 220);
+          return;
+        }
+        if (k === "sector" && resp.camino === "nada") { ponerCamino(fijo || "mapa"); if (!fijo) delete resp.camino; }
+        if (k === "camino") ponerCamino(b.getAttribute("data-v"));
+        else resp[k] = b.getAttribute("data-v");
+        var n = ORDEN.indexOf(k);
+        evento("form_paso", { paso: n + 1, pregunta: k, respuesta: resp[k], camino: resp.camino || "" });
+        if (n === 0) empezar().catch(function () {});
+        setTimeout(function () { ir(n + 1, true); }, 220);
+      });
+    });
+  });
+  pasos.sector.querySelector("[data-sector-seguir]").addEventListener("click", function () {
+    var campo = pasos.sector.querySelector("#f-sector-otro"), texto = campo.value.trim();
+    if (texto.length < 2) { campo.setAttribute("aria-invalid", "true"); campo.focus(); return; }
+    campo.removeAttribute("aria-invalid");
+    if (resp.camino === "nada") { ponerCamino(fijo || "mapa"); if (!fijo) delete resp.camino; }
+    resp.sector = "otro"; resp.sector_otro = texto.slice(0, 80);
+    evento("form_paso", { paso: 1, pregunta: "sector", respuesta: "otro", camino: resp.camino || "" });
+    empezar().catch(function () {});
+    ir(1, true);
+  });
+  pasos.sector.querySelector("#f-sector-otro").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); pasos.sector.querySelector("[data-sector-seguir]").click(); }
+  });
+  atras.addEventListener("click", function () { if (actual > 0) ir(actual - 1, true); });
+
+  
+  if (montaOn) {
+    var montaOps = pasos.monta.querySelector("[data-monta-ops]"), montaSeguir = pasos.monta.querySelector("[data-monta-seguir]");
+    MONTA[recurso].forEach(function (t, i) {
+      var b = document.createElement("button");
+      b.className = "op"; b.type = "button"; b.setAttribute("aria-pressed", "false"); b.setAttribute("data-i", String(i));
+      b.textContent = t;
+      b.addEventListener("click", function () {
+        b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        montaSeguir.hidden = !montaOps.querySelector("[aria-pressed=true]");
+      });
+      montaOps.appendChild(b);
+    });
+    var montaFin = function (lista) {
+      resp.monta = lista;
+      var n = ORDEN.indexOf("monta");
+      evento("form_paso", { paso: n + 1, pregunta: "monta", respuesta: lista.length ? lista.join(",") : "ninguna", camino: resp.camino || "" });
+      setTimeout(function () { ir(n + 1, true); }, 220);
+    };
+    pasos.monta.querySelector("[data-monta-no]").addEventListener("click", function () {
+      montaOps.querySelectorAll(".op").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      montaSeguir.hidden = true;
+      montaFin([]);
+    });
+    montaSeguir.addEventListener("click", function () {
+      var lista = [];
+      montaOps.querySelectorAll("[aria-pressed=true]").forEach(function (x) { lista.push(Number(x.getAttribute("data-i"))); });
+      montaFin(lista);
+    });
+  }
+  function parteDe(r) {
+    if (r.camino !== "mapa" || r.factura !== "menos10") return null;
+    if (r.preocupa === "repetir" || r.preocupa === "presupuestos") return "reactivar";
+    if (r.preocupa === "nuevos") return "captar";
+    return r.contactos === "de50a300" || r.contactos === "mas300" ? "reactivar" : "captar";
+  }
+  var datosT = test.querySelector("[data-datos-t]"), DATOS_T = datosT.textContent;
+  function veredicto() {
+    var v = test.querySelector("[data-veredicto]"), f = form;
+    var esMapa = resp.camino === "mapa";
+    v.hidden = !esMapa;
+    datosT.hidden = esMapa;
+    datosT.textContent = DATOS_T;
+    datosT.className = "";
+    f.hidden = false;
+    var vv = test.querySelector("[data-v-video]");
+    vv.hidden = true;
+    document.querySelector(".debajo").hidden = false;
+    if (!esMapa) { boton.textContent = BOTON = recurso ? BOTON_REC : "Ver horas libres"; return; }
+    var si = resp.factura !== "menos10", parte = parteDe(resp);
+    v.querySelector("[data-v-t]").textContent = si ? "Sí, encaja en tu empresa."
+      : parte ? "Sí, podemos empezar por una parte." : "Ahora mismo no encaja en tu empresa.";
+    v.querySelector("[data-v-p]").textContent = si
+      ? "Déjame tus datos, elige hora y te enseño cómo quedaría en tu negocio."
+      : parte ? "Déjame tus datos, elige hora y te enseño cuál encaja con tu negocio."
+      : "Está pensado para negocios con más volumen de clientes. Cuando llegues ahí, vuelve a hacer el test y lo vemos.";
+    if (si || parte) { boton.textContent = BOTON = recurso ? BOTON_REC : "Ver horas libres"; }
+    else if (recurso) { boton.textContent = BOTON = BOTON_REC; datosT.hidden = false; datosT.textContent = recurso === "video" ? "El vídeo te lo paso igual:" : "Tu recurso te lo paso igual:"; datosT.className = "form-t"; }
+    else {
+      f.hidden = true;
+      if (!vv.querySelector("iframe")) video(vv, "https://www.youtube-nocookie.com/embed/7Bp5oje2Pj0?rel=0&playsinline=1", "Cómo conseguir más clientes con IA en automático (Método MAPA)");
+      vv.hidden = false;
+    }
+    document.querySelector(".debajo").hidden = f.hidden;
+    evento("mapa_veredicto", { encaja: si, parte: parte || "", factura: resp.factura });
+  }
+  var jordi = document.querySelector("[data-jordi]");
+  if (jordi) jordi.addEventListener("play", function () { evento("video_jordi"); }, { once: true });
+  if (jordi) {
+    if ("IntersectionObserver" in window) {
+      var cercaJordi = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { jordi.poster = jordi.dataset.poster; cercaJordi.disconnect(); }
+      }, { rootMargin: "600px 0px" });
+      cercaJordi.observe(jordi);
+    } else { jordi.poster = jordi.dataset.poster; }
+  }
+  document.querySelectorAll("[data-cta]").forEach(function (a) {
+    a.addEventListener("click", function () { evento("cta_click", { donde: a.getAttribute("data-cta") }); });
+  });
+
+  
+  var reto = null, resolviendo = null;
+  function ceros(buf) {
+    var a = new Uint8Array(buf), n = 0;
+    for (var i = 0; i < a.length; i++) { if (a[i] === 0) { n += 8; continue; } n += Math.clz32(a[i]) - 24; break; }
+    return n;
+  }
+  function resolver() {
+    return dbApi("reto", { credentials: "same-origin", cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw r.status;
+      return r.json();
+    }).then(function (d) {
+      var cod = new TextEncoder(), n = 0, pedido = Date.now();
+      function lote() {
+        var hs = [];
+        for (var k = 0; k < 256; k++) hs.push(crypto.subtle.digest("SHA-256", cod.encode(d.sal + ":" + (n + k))));
+        return Promise.all(hs).then(function (res) {
+          for (var k = 0; k < res.length; k++) if (ceros(res[k]) >= d.bits) return { reto: d.reto, nonce: String(n + k), t: pedido };
+          n += 256;
+          if (n > 4000000) throw "reto";
+          return lote();
+        });
+      }
+      return lote();
+    });
+  }
+  function empezar() {
+    if (reto) return Promise.resolve(reto);
+    if (!resolviendo) resolviendo = resolver().then(function (r) { reto = r; return r; }).catch(function (e) { resolviendo = null; throw e; });
+    return resolviendo;
+  }
+
+  var form = test.querySelector("[data-form]");
+  var err = form.querySelector(".err"), boton = form.querySelector("button[type=submit]");
+  var BOTON = boton.textContent;
+  var enviando = false;
+  function avisoForm(motivo, texto, campo) {
+    evento("form_error", { motivo: motivo, paso: "datos", camino: resp.camino || "" });
+    return aviso(texto, campo);
+  }
+  function aviso(texto, campo) {
+    err.textContent = texto;
+    err.hidden = false;
+    if (campo) {
+      campo.setAttribute("aria-invalid", "true");
+      (campo.matches("label") ? campo.querySelector("input") : campo).focus();
+    }
+  }
+  var quita = function (e) {
+    var c = e.target.closest("label.consent");
+    if (c) c.removeAttribute("aria-invalid");
+    e.target.removeAttribute("aria-invalid");
+    err.hidden = true;
+  };
+  form.addEventListener("input", quita);
+  form.addEventListener("change", quita);
+  form.addEventListener("focusin", function () { empezar().catch(function () {}); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (enviando) return;
+    var nombre = form.elements.nombre.value.trim(), tel = form.elements.telefono.value.trim(), correo = form.elements.email.value.trim();
+    if (!nombre) return avisoForm("falta_nombre", "Escribe tu nombre.", form.elements.nombre);
+    if (!telBueno(tel)) return avisoForm("telefono_mal", "Revisa el teléfono, pon uno en el que te pueda escribir.", form.elements.telefono);
+    if (recurso === "cuaderno" && !correo) return avisoForm("falta_email", "Escribe tu email: el cuaderno te llega ahí.", form.elements.email);
+    if (correo && !/^[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}$/.test(correo)) return avisoForm("email_mal", recurso === "cuaderno" ? "Revisa el email." : "Revisa el email, o déjalo en blanco.", form.elements.email);
+    correoEnviado = correo;
+    if (!form.elements.consentimiento.checked) return avisoForm("sin_casilla", "Marca la casilla para poder enviarlo.", form.querySelector("[data-consent]"));
+    if (!resp.camino) return ir(ORDEN.indexOf("camino"), true);
+    for (var i = 0; i < ORDEN.length - 1; i++) if (ORDEN[i] !== "camino" && !resp[ORDEN[i]]) return ir(i, true);
+    var datos = { nombre: nombre, telefono: tel, email: correo, negocio: form.elements.negocio.value.trim(), sector: resp.sector, sector_otro: resp.sector_otro || "", canal: canal,
+      consentimiento: true, consentimiento_texto: CONSENTIMIENTO, website: form.elements.website.value, camino: resp.camino };
+    CAMINOS[resp.camino].forEach(function (k) { datos[k] = resp[k]; });
+    if (recurso) datos.recurso = recurso;
+    if (montaOn && resp.camino !== "nada" && resp.monta && resp.monta.length) datos.monta = resp.monta;
+
+    enviando = true;
+    err.hidden = true;
+    boton.setAttribute("aria-busy", "true");
+    boton.textContent = "Enviando…";
+    var reintentos = 0;
+    var enviar = function () {
+      var corte = new AbortController();
+      var reloj = setTimeout(function () { corte.abort(); }, 15000);
+      return empezar().then(function (r) {
+        var falta = 1700 - (Date.now() - r.t);
+        return falta > 0 ? new Promise(function (ok) { setTimeout(function () { ok(r); }, falta); }) : r;
+      }).then(function (r) {
+        reto = null; resolviendo = null;
+        datos.reto = r.reto; datos.nonce = r.nonce;
+        return dbApi("alta", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos), signal: corte.signal });
+      }).then(function (r) {
+        clearTimeout(reloj);
+        if (r.status === 400) return r.json().then(function (d) { throw (d && d.error) || 400; });
+        if (r.status === 422) return r.json().then(function (d) { throw "422:" + ((d && d.error) || "datos"); }, function () { throw "422:datos"; });
+        if (!r.ok) throw r.status;
+        return r.json();
+      }, function (x) { clearTimeout(reloj); throw x; });
+    };
+    var fallo = function (x) {
+      if (["rapido", "caducado", "repetido", "reto"].indexOf(x) !== -1 && reintentos < 2) {
+        reintentos++;
+        return new Promise(function (ok) { setTimeout(ok, 1600); }).then(enviar).then(listo, fallo);
+      }
+      enviando = false;
+      boton.removeAttribute("aria-busy");
+      boton.textContent = BOTON;
+      evento("form_error", { motivo: String(x && x.name ? x.name : x).slice(0, 60), paso: "enviar", camino: resp.camino || "" });
+      if (x === "422:nombre") return aviso("Revisa tu nombre.", form.elements.nombre);
+      if (x === "422:telefono") return aviso("Revisa el teléfono, pon uno en el que te pueda escribir.", form.elements.telefono);
+      if (x === "422:email") return aviso("Revisa el email, o déjalo en blanco.", form.elements.email);
+      if (x === "422:consentimiento") return aviso("Marca la casilla para poder enviarlo.", form.querySelector("[data-consent]"));
+      if (x === 422 || String(x).indexOf("422:") === 0) return aviso("Revisa tu nombre y tu teléfono.", form.elements.nombre);
+      aviso(x === 429 ? "Ahora mismo entra mucha gente a la vez. Pulsa otra vez en un minuto." : "No ha llegado a enviarse. Pulsa otra vez el botón.");
+    };
+    var listo = function (r) {
+      if (!r || r.ok !== true) return fallo(500);
+      var hecho = test.querySelector("[data-hecho]");
+      hecho.querySelector("[data-quien]").textContent = ", " + nombre.split(" ")[0];
+      var sirve = r.encaja !== false || !!r.parte;
+      var conRec = recurso && r.recurso && pintarRecurso(hecho.querySelector("[data-rec]"), r.recurso);
+      if (conRec) {
+        test.querySelector("[data-regalo]").hidden = true;
+        hecho.querySelector("[data-hecho-t]").textContent = AGENDA ? "Y si quieres que te lo monte yo, elige hora." : "Y si quieres que te lo monte yo, te escribo hoy.";
+      }
+      if (!sirve) {
+        hecho.querySelectorAll("[data-con-agenda], [data-sin-agenda], [data-whatsapp]").forEach(function (x) { x.hidden = true; });
+        hecho.querySelector("[data-hecho-t]").textContent = "Gracias, " + nombre.split(" ")[0] + ".";
+      } else {
+        hecho.querySelectorAll(AGENDA || r.agenda ? "[data-sin-agenda]" : "[data-con-agenda]").forEach(function (x) { x.hidden = true; });
+        if (r.agenda && typeof r.agenda.vale === "string") agendaPropia(hecho, r.agenda, nombre);
+        else if (AGENDA) googleAgenda(hecho);
+      }
+      hecho.querySelectorAll("[data-whatsapp]").forEach(function (a) {
+        a.href = "https://wa.me/34684408856?text=" + encodeURIComponent("Hola Biel, soy " + nombre + ". Acabo de pedir una llamada en tu web.");
+        a.addEventListener("click", function () { evento("form_whatsapp", {}); });
+      });
+      if (resp.camino === "mapa" && !conRec) {
+        var mv = hecho.querySelector("[data-mapa-video]");
+        mv.querySelector("h3").textContent = sirve ? "Antes de la llamada, mira cómo funciona" : "Mientras tanto, mira cómo funciona";
+        video(mv, "https://www.youtube-nocookie.com/embed/7Bp5oje2Pj0?rel=0&playsinline=1", "Cómo conseguir más clientes con IA en automático (Método MAPA)");
+        mv.hidden = false;
+      }
+      pasos.datos.hidden = true;
+
+      test.querySelector(".barra").hidden = true;
+      document.querySelector(".debajo").hidden = true;
+      hecho.hidden = false;
+      var props = { camino: resp.camino, encaja: r.encaja !== false, parte: r.parte || "" };
+      CAMINOS[resp.camino].forEach(function (k) { props[k] = resp[k]; });
+      evento("form_enviado", props);
+      test.scrollIntoView({ block: "start", behavior: "auto" });
+      hecho.focus({ preventScroll: true });
+    };
+    enviar().then(listo, fallo);
+  });
+
+  
+  function googleAgenda(hecho) {
+    var caja = hecho.querySelector("[data-agenda]");
+    caja.hidden = false;
+    if (!caja.firstChild) {
+      var f = document.createElement("iframe");
+      f.src = AGENDA; f.title = "Agenda de Biel Torner"; f.loading = "eager";
+      caja.appendChild(f);
+    }
+    var fuera = hecho.querySelector("[data-agenda-fuera]");
+    fuera.hidden = false;
+    fuera.href = AGENDA.replace("?gv=true", "");
+    fuera.addEventListener("click", function () { evento("agenda_fuera", {}); });
+  }
+
+  
+  function agendaPropia(hecho, ag, nombre) {
+    var caja = hecho.querySelector("[data-cal]");
+    var diasEl = caja.querySelector("[data-cal-dias]"), horasEl = caja.querySelector("[data-cal-horas]");
+    var horasT = caja.querySelector("[data-cal-horas-t]"), zona = caja.querySelector("[data-cal-zona]");
+    var emailCaja = caja.querySelector("[data-cal-email]"), emailIn = caja.querySelector("#c-email");
+    var errEl = caja.querySelector("[data-cal-err]"), ok = caja.querySelector("[data-cal-ok]");
+    var fuera = hecho.querySelector("[data-agenda-fuera]");
+    var Z = "Europe/Madrid", elegida = null, reservando = false;
+    var fDia = new Intl.DateTimeFormat("es-ES", { weekday: "short", timeZone: "UTC" });
+    var fNum = new Intl.DateTimeFormat("es-ES", { day: "numeric", timeZone: "UTC" });
+    var fHora = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: Z });
+    var fLargo = new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", timeZone: Z });
+    hecho.querySelector("[data-agenda]").hidden = true;
+    if (fuera && /^https:\/\/cal\.com\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+$/.test(ag.enlace || "")) {
+      fuera.href = ag.enlace;
+      fuera.addEventListener("click", function () { evento("agenda_fuera", { via: "cal" }); });
+    } else if (fuera) fuera.hidden = true;
+    var mal = function (texto) { errEl.textContent = texto; errEl.hidden = false; };
+    var marcar = function (lista, boton) {
+      lista.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === boton ? "true" : "false"); });
+    };
+    var pintarHoras = function (horas) {
+      horasEl.textContent = ""; elegida = null; ok.hidden = true; emailCaja.hidden = true; errEl.hidden = true;
+      horas.forEach(function (iso) {
+        var b = nodo("button", "cal-hora", fHora.format(new Date(iso)));
+        b.type = "button"; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          elegida = iso; marcar(horasEl, b); errEl.hidden = true;
+          ok.textContent = "Reservar el " + fLargo.format(new Date(iso)) + " a las " + fHora.format(new Date(iso));
+          ok.hidden = false;
+          emailCaja.hidden = !!ag.email;
+          evento("agenda_hora", {});
+        });
+        horasEl.appendChild(b);
+      });
+      horasT.hidden = false; zona.hidden = false;
+    };
+    var cargar = function () {
+      diasEl.textContent = ""; horasEl.textContent = ""; horasT.hidden = true; zona.hidden = true; ok.hidden = true;
+      return dbApi("huecos", { credentials: "same-origin" }).then(function (r) {
+        if (!r.ok) throw r.status;
+        return r.json();
+      }).then(function (d) {
+        var fechas = Object.keys((d && d.dias) || {}).filter(function (f) { return /^\d{4}-\d{2}-\d{2}$/.test(f) && Array.isArray(d.dias[f]); }).sort();
+        if (!fechas.length) {
+          caja.textContent = "";
+          caja.appendChild(nodo("p", "cal-vacio", "No me quedan horas libres estos días. Escríbeme por WhatsApp y buscamos un hueco."));
+          caja.hidden = false;
+          hecho.querySelectorAll("[data-whatsapp]").forEach(function (a) { a.className = "btn"; a.textContent = "Escribirme por WhatsApp"; });
+          if (fuera) fuera.hidden = true;
+          evento("agenda_vacia", {});
+          return;
+        }
+        fechas.forEach(function (f, i) {
+          var dia = new Date(f + "T12:00:00Z");
+          var b = nodo("button", "cal-dia"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+          b.appendChild(nodo("span", "", fDia.format(dia).replace(".", "")));
+          b.appendChild(nodo("b", "", fNum.format(dia)));
+          b.addEventListener("click", function () { marcar(diasEl, b); pintarHoras(d.dias[f].filter(function (s) { return typeof s === "string" && !isNaN(Date.parse(s)); })); evento("agenda_dia", {}); });
+          diasEl.appendChild(b);
+          if (i === 0) b.click();
+        });
+        caja.hidden = false;
+      });
+    };
+    ok.addEventListener("click", function () {
+      if (!elegida || reservando) return;
+      var correo = emailIn.value.trim();
+      if (!ag.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) { mal("Pon tu email para mandarte la invitación."); emailIn.focus(); return; }
+      reservando = true; errEl.hidden = true;
+      var texto = ok.textContent; ok.textContent = "Reservando…"; ok.setAttribute("aria-busy", "true");
+      var cuerpo = { vale: ag.vale, inicio: elegida };
+      if (!ag.email) cuerpo.email = correo;
+      dbApi("reservar", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { s: r.status, d: d }; }); })
+        .then(function (x) {
+          reservando = false; ok.removeAttribute("aria-busy"); ok.textContent = texto;
+          if (x.s === 200 && x.d.ok && typeof x.d.cuando === "string") {
+            caja.hidden = true;
+            if (fuera) fuera.hidden = true;
+            var listo = hecho.querySelector("[data-cal-hecho]");
+            listo.querySelector("[data-cal-cuando]").textContent = "Nos vemos el " + x.d.cuando + ". Te llega la invitación por email con el enlace de Google Meet.";
+            listo.hidden = false;
+            hecho.querySelector("[data-hecho-t]").textContent = "Hecho, " + nombre.split(" ")[0] + ".";
+            hecho.querySelectorAll("[data-con-agenda]").forEach(function (el) { if (el.tagName === "P") el.hidden = true; });
+            evento("agenda_reservada", {});
+            listo.focus({ preventScroll: true });
+            return;
+          }
+          evento("agenda_error", { error: String(x.d.error || x.s) });
+          if (x.d.error === "ocupado") { mal("Esa hora se acaba de ocupar. Elige otra."); return cargar(); }
+          if (x.d.error === "email") { mal("Revisa tu email."); emailCaja.hidden = false; emailIn.focus(); return; }
+          if (x.s === 429) return mal("Demasiados intentos seguidos. Espera un minuto y pulsa otra vez.");
+          mal("No ha llegado a reservarse. Pulsa otra vez o escríbeme por WhatsApp.");
+        }, function () {
+          reservando = false; ok.removeAttribute("aria-busy"); ok.textContent = texto;
+          mal("No ha llegado a reservarse. Pulsa otra vez o escríbeme por WhatsApp.");
+        });
+    });
+    cargar().catch(function () { caja.hidden = true; evento("agenda_error", { error: "huecos" }); if (AGENDA) googleAgenda(hecho); });
+  }
+
+  
+  function nodo(tag, clase, texto) {
+    var n = document.createElement(tag);
+    if (clase) n.className = clase;
+    if (texto) n.textContent = texto;
+    return n;
+  }
+  function copiable(caja, texto, etiqueta, plegado) {
+    var t = nodo("div", "rec-txt", texto);
+    if (!plegado) caja.appendChild(t);
+    var b = nodo("button", "btn", etiqueta);
+    b.type = "button";
+    b.addEventListener("click", function () {
+      var hecha = function () { b.textContent = "Copiado"; setTimeout(function () { b.textContent = etiqueta; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(texto).then(hecha, function () {});
+      evento("recurso_copiar", {});
+    });
+    caja.appendChild(b);
+    if (plegado) {
+      
+      var ver = nodo("details", "rec-ver"), s = nodo("summary", "", "Ver el prompt");
+      ver.appendChild(s); ver.appendChild(t);
+      ver.addEventListener("toggle", function () { s.textContent = ver.open ? "Ocultar el prompt" : "Ver el prompt"; });
+      caja.appendChild(ver);
+    }
+    return b;
+  }
+  function video(caja, src, titulo) {
+    var v = nodo("div", "rec-video"), f = document.createElement("iframe");
+    f.src = src; f.title = titulo; f.loading = "eager";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    v.appendChild(f); caja.appendChild(v);
+  }
+  function enlace(caja, href, texto) {
+    var m = nodo("p", "rec-mas"), a = nodo("a", "", texto);
+    a.href = href; a.target = "_blank"; a.rel = "noopener";
+    m.appendChild(a); caja.appendChild(m);
+  }
+  function izq(caja, texto) { caja.appendChild(nodo("p", "rec-izq", texto)); }
+  function lanzar(caja, d) {
+    var bien = Array.isArray(d.puntos) && d.puntos.length > 0 && d.puntos.length <= 30 && (d.simple || (typeof d.todos === "string" && typeof d.nota === "string")) &&
+      d.puntos.every(function (x) { return x && typeof x.t === "string" && typeof x.p === "string" &&
+        (x.por === undefined || corto(x.por, 600)) && (x.necesitas === undefined || corto(x.necesitas, 600)); });
+    if (!bien) return false;
+    var n = d.puntos.length;
+    if (d.simple) {
+      d.puntos.forEach(function (x, i) {
+        var c = nodo("div", "rec-punto"), e = nodo("p", "rec-punto-t");
+        e.appendChild(nodo("span", "", String(i + 1)));
+        e.appendChild(document.createTextNode(x.t));
+        c.appendChild(e);
+        copiable(c, x.p, "Copiar el prompt", true);
+        caja.appendChild(c);
+      });
+      return true;
+    }
+    izq(caja, "Son dos pasos. Le das un navegador a Claude Code y luego le pegas el prompt de los " + n + " de golpe.");
+    var pasos = nodo("ol", "rec-pasos");
+    var p1 = nodo("li");
+    p1.appendChild(nodo("p", "rec-n", "Paso 1"));
+    p1.appendChild(nodo("h4", "", "Dale un navegador"));
+    izq(p1, "Pégale esto en Claude Code. Así puede abrir tu web, mirarla en el móvil y medir la velocidad. Solo se hace una vez.");
+    copiable(p1, "Instala Playwright como servidor MCP para que puedas usar el navegador.", "Copiar el mensaje").className = "btn btn-sec";
+    var p2 = nodo("li");
+    p2.appendChild(nodo("p", "rec-n", "Paso 2"));
+    p2.appendChild(nodo("h4", "", "Pega los " + n + " de golpe"));
+    izq(p2, "Abre Claude Code en la carpeta de tu web. Primero te dice qué hay y qué falta, te pregunta lo que no sabe y luego lo hace.");
+    copiable(p2, d.todos, "Copiar el de los " + n + " de golpe", true);
+    p2.querySelector(".rec-txt").className = "rec-txt rec-entero";
+    pasos.appendChild(p1); pasos.appendChild(p2); caja.appendChild(pasos);
+    caja.appendChild(nodo("h3", "rec-sub", "O solo el punto que te falte"));
+    caja.appendChild(nodo("p", "rec-nota", d.nota));
+    d.puntos.forEach(function (x, i) {
+      var c = nodo("div", "rec-punto"), e = nodo("p", "rec-punto-t");
+      e.appendChild(nodo("span", "", String(i + 1)));
+      e.appendChild(document.createTextNode(x.t));
+      c.appendChild(e);
+      if (x.por) c.appendChild(nodo("p", "rec-punto-por", x.por));
+      if (x.necesitas) {
+        var ten = nodo("p", "rec-punto-nec");
+        ten.appendChild(nodo("b", "", "Ten a mano. "));
+        ten.appendChild(document.createTextNode(x.necesitas));
+        c.appendChild(ten);
+      }
+      copiable(c, x.p, "Copiar este prompt", true).className = "btn btn-sec";
+      caja.appendChild(c);
+    });
+    return true;
+  }
+  function corto(x, max) { return typeof x === "string" && x.length > 0 && x.length <= max; }
+  function zip(caja, archivo) {
+    var z = nodo("a", "btn", "Descargar el pack");
+    z.href = archivo; z.setAttribute("download", "");
+    z.addEventListener("click", function () { evento("recurso_descarga", {}); });
+    caja.appendChild(z);
+  }
+  
+  function pasosRec(caja, d) {
+    var arr = d.pasos;
+    if (!Array.isArray(arr) || arr.length < 1 || arr.length > 6 || !arr.every(function (x) {
+      return x && corto(x.t, 80) && corto(x.d, 400) && (x.c === undefined || corto(x.c, 400));
+    })) return false;
+    var ol = nodo("ol", "rec-pasos");
+    arr.forEach(function (x, i) {
+      var li = nodo("li");
+      li.appendChild(nodo("p", "rec-n", "Paso " + (i + 1)));
+      li.appendChild(nodo("h4", "", x.t));
+      izq(li, x.d);
+      if (x.zip) zip(li, d.archivo);
+      if (x.c) copiable(li, x.c, "Copiar el mensaje").className = "btn btn-sec";
+      if (x.principal) {
+        var b = copiable(li, d.texto, RECURSOS[recurso][2]);
+        if (d.tipo === "descarga") b.className = "btn btn-sec";
+        else li.querySelector(".rec-txt").className = "rec-txt rec-entero";
+      }
+      ol.appendChild(li);
+    });
+    caja.appendChild(ol);
+    return true;
+  }
+  
+  function listado(caja, l) {
+    if (!l || !corto(l.t, 80) || (l.d !== undefined && !corto(l.d, 300)) || !Array.isArray(l.items) || l.items.length < 1 || l.items.length > 20 ||
+      !l.items.every(function (x) { return x && corto(x.t, 120) && (x.d === undefined || corto(x.d, 200)); })) return;
+    caja.appendChild(nodo("h3", "rec-sub", l.t));
+    if (l.d) izq(caja, l.d);
+    var ol = nodo("ol", "rec-lista");
+    l.items.forEach(function (x, i) {
+      var li = nodo("li");
+      li.appendChild(nodo("span", "rec-lista-n", String(i + 1)));
+      var s = nodo("span");
+      s.appendChild(nodo("b", "", x.t));
+      if (x.d) s.appendChild(nodo("span", "rec-lista-d", x.d));
+      li.appendChild(s);
+      ol.appendChild(li);
+    });
+    caja.appendChild(ol);
+  }
+  
+  function catalogo(caja, d) {
+    var M = /^\/catalogo\/m\/[A-Za-z0-9._-]+\.(mp4|webp)$/;
+    var bien = typeof d.prompt === "string" && d.prompt.length > 200 && d.prompt.length < 100000 && typeof d.base === "string" && d.base.length < 20000 &&
+      Array.isArray(d.catalogo) && d.catalogo.length > 0 && d.catalogo.length <= 20 && d.catalogo.every(function (g) {
+        return g && corto(g.t, 80) && Array.isArray(g.e) && g.e.length > 0 && g.e.length <= 40 && g.e.every(function (e) {
+          return e && corto(e.n, 60) && corto(e.t, 80) && corto(e.q, 600) && corto(e.c, 600) && corto(e.r, 4000) && M.test(e.v || "") && M.test(e.p || "");
+        });
+      });
+    if (!bien) return false;
+    var elegidas = [], EJEMPLO = ["caja", "punch", "trazo-circulo", "whip"], total = 0;
+    d.catalogo.forEach(function (g) { total += g.e.length; });
+    var lista = function (n) { return n.length < 2 ? n.join("") : n.slice(0, -1).join(", ") + " y " + n[n.length - 1]; };
+    var mensaje = function () { return "Tienes mi vídeo en esta carpeta. Utiliza estas ediciones del catálogo: " + lista(elegidas.length ? elegidas : EJEMPLO) + "."; };
+    var copiarTexto = function (b, texto, etiqueta, ev, extra) {
+      var hecha = function () { b.textContent = "Copiado"; setTimeout(function () { b.textContent = etiqueta; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(texto).then(hecha, function () {});
+      evento(ev, extra || {});
+    };
+
+    izq(caja, "Son dos pasos. Pegas el prompt en Claude Code, dentro de la carpeta de tu vídeo, y luego le pides las ediciones que quieras.");
+    var pasos = nodo("ol", "rec-pasos");
+    var p1 = nodo("li");
+    p1.appendChild(nodo("p", "rec-n", "Paso 1"));
+    p1.appendChild(nodo("h4", "", "Pega el prompt"));
+    izq(p1, "Lleva cómo se hace cada una de las " + total + " ediciones: tiempos, tamaños, colores y letras.");
+    copiable(p1, d.prompt, "Copiar el prompt", true);
+    var p2 = nodo("li");
+    p2.appendChild(nodo("p", "rec-n", "Paso 2"));
+    p2.appendChild(nodo("h4", "", "Pídele las ediciones"));
+    izq(p2, "Toca Añadir en las que quieras de abajo y este mensaje se escribe solo.");
+    var msg = nodo("div", "rec-txt", mensaje());
+    p2.appendChild(msg);
+    var bm = nodo("button", "btn btn-sec", "Copiar el mensaje");
+    bm.type = "button";
+    bm.addEventListener("click", function () { copiarTexto(bm, mensaje(), "Copiar el mensaje", "catalogo_copiar_mensaje"); });
+    p2.appendChild(bm);
+    pasos.appendChild(p1); pasos.appendChild(p2); caja.appendChild(pasos);
+
+    caja.appendChild(nodo("h3", "rec-sub", "Las " + total + " ediciones"));
+    izq(caja, "O copia el prompt de una sola y pégaselo a Claude tal cual.");
+    var barra = nodo("div", "cat-barra"), bIn = nodo("div", "cat-barra-in"), bT = nodo("p"), bN = nodo("b", "", "0");
+    barra.setAttribute("aria-live", "polite");
+    bT.appendChild(bN); bT.appendChild(document.createTextNode(" elegidas"));
+    var bB = nodo("button", "btn", "Copiar el mensaje");
+    bB.type = "button";
+    bB.addEventListener("click", function () { copiarTexto(bB, mensaje(), "Copiar el mensaje", "catalogo_copiar_mensaje"); });
+    bIn.appendChild(bT); bIn.appendChild(bB); barra.appendChild(bIn); document.body.appendChild(barra);
+    var pinta = function () {
+      msg.textContent = mensaje();
+      bN.textContent = elegidas.length;
+      barra.classList.toggle("ver", elegidas.length > 0);
+    };
+
+    d.catalogo.forEach(function (g) {
+      var sec = nodo("section", "cat-grupo"), h = nodo("h4", "", g.t + " ");
+      h.appendChild(nodo("span", "", String(g.e.length)));
+      var ul = nodo("ul", "rejilla");
+      g.e.forEach(function (e) {
+        var li = nodo("li", "ed"), v = document.createElement("video"), vc = nodo("div", "ed-v");
+        v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+        v.setAttribute("aria-label", "Muestra de " + e.t);
+        v.dataset.src = e.v; v.dataset.poster = e.p;
+        vc.appendChild(v);
+        var b = nodo("button", "ed-b"), bs = nodo("span", "", "Añadir");
+        b.type = "button"; b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", "Añadir " + e.t + " al mensaje");
+        b.appendChild(bs);
+        b.addEventListener("click", function () {
+          var i = elegidas.indexOf(e.n), sale = i !== -1;
+          if (sale) elegidas.splice(i, 1); else elegidas.push(e.n);
+          b.setAttribute("aria-pressed", sale ? "false" : "true");
+          bs.textContent = sale ? "Añadir" : "Añadida";
+          if (!sale) evento("catalogo_anadir", { edicion: e.n });
+          pinta();
+        });
+        var b2 = nodo("button", "ed-b ed-copia"), bs2 = nodo("span", "", "Copiar su prompt");
+        b2.type = "button"; b2.setAttribute("aria-label", "Copiar el prompt de " + e.t);
+        b2.appendChild(bs2);
+        b2.addEventListener("click", function () {
+          copiarTexto(bs2, d.base + "\n\nPonle a mi vídeo esta edición. " + e.t + " (" + e.n + "). " + e.r, "Copiar su prompt", "catalogo_copiar_receta", { edicion: e.n });
+        });
+        li.appendChild(vc);
+        li.appendChild(nodo("p", "ed-n", e.n));
+        li.appendChild(nodo("p", "ed-t", e.t));
+        li.appendChild(nodo("p", "ed-q", e.q));
+        li.appendChild(nodo("p", "ed-c", e.c));
+        li.appendChild(b); li.appendChild(b2);
+        ul.appendChild(li);
+      });
+      sec.appendChild(h); sec.appendChild(ul); caja.appendChild(sec);
+    });
+
+    
+    var videos = caja.querySelectorAll(".ed-v video");
+    var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!("IntersectionObserver" in window)) {
+      videos.forEach(function (v) { v.poster = v.dataset.poster; v.src = v.dataset.src; v.controls = true; });
+      return true;
+    }
+    var cerca = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting && !x.target.poster) { x.target.poster = x.target.dataset.poster; cerca.unobserve(x.target); } });
+    }, { rootMargin: "900px 0px" });
+    var visto = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        var v = x.target;
+        if (x.isIntersecting) {
+          if (!v.getAttribute("src")) v.src = v.dataset.src;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) v.pause();
+      });
+    }, { threshold: 0.45 });
+    videos.forEach(function (v) {
+      cerca.observe(v);
+      if (quieto) {
+        v.controls = true;
+        v.addEventListener("play", function () { if (!v.getAttribute("src")) v.src = v.dataset.src; }, { once: true });
+      } else visto.observe(v);
+    });
+    return true;
+  }
+  
+  function cuadernoRec(caja, d) {
+    var ID = /^[A-Za-z0-9_-]{11}$/;
+    var boton = function (href, texto) {
+      var a = nodo("a", "btn", texto);
+      a.href = href; a.target = "_blank"; a.rel = "noopener";
+      a.addEventListener("click", function () { evento("cuaderno_abrir", {}); });
+      caja.appendChild(a);
+    };
+    if (d.fallo) izq(caja, "El correo no ha salido ahora mismo. Te lo mando yo hoy a " + correoEnviado + ".");
+    else if (/^https:\/\/digitalbiel\.com\/cuaderno\/c\/[A-Za-z0-9_-]{24}$/.test(d.cuaderno || "")) {
+      izq(caja, "Los prompts de los siete episodios para copiar y los 10 proyectos para ir marcando. Guarda el enlace para abrirlo en el ordenador.");
+      boton(d.cuaderno, "Abrir mi cuaderno");
+    }
+    else if (d.enviado) {
+      var p = nodo("p", "rec-izq", "Va de camino a ");
+      p.appendChild(nodo("b", "", correoEnviado));
+      p.appendChild(document.createTextNode(". Si en un par de minutos no lo ves, mira en Promociones o en Spam."));
+      caja.appendChild(p);
+    }
+    else if (/^https:\/\/digitalbiel\.com\/cuaderno\/descarga\/[0-9a-f]{6,40}\/$/.test(d.descarga || "")) {
+      izq(caja, "Ya lo tenías: está en el enlace de tu correo, o descárgalo desde aquí.");
+      boton(d.descarga, "Descargar el cuaderno");
+    }
+    else return false;
+    if (ID.test(d.video || "")) {
+      caja.appendChild(nodo("h3", "rec-sub", "Empieza por el episodio 1"));
+      video(caja, "https://www.youtube-nocookie.com/embed/" + d.video + "?rel=0&playsinline=1", "Claude Code desde 0, episodio 1");
+    }
+    return true;
+  }
+  function pintarRecurso(caja, d) {
+    var ID = /^[A-Za-z0-9_-]{11}$/, txt = typeof d.texto === "string" && d.texto.length < 20000;
+    caja.appendChild(nodo("h3", "", RECURSOS[recurso][1]));
+    if (d.tipo === "prompt" && txt && pasosRec(caja, d)) {}
+    else if (d.tipo === "prompt" && txt) copiable(caja, d.texto, RECURSOS[recurso][2]);
+    else if (d.tipo === "lanzar" && lanzar(caja, d)) {}
+    else if (d.tipo === "catalogo" && catalogo(caja, d)) {}
+    else if (d.tipo === "cuaderno" && cuadernoRec(caja, d)) {}
+    else if (d.tipo === "descarga" && txt && /^\/form\/recursos\/[A-Za-z0-9._-]+\.zip$/.test(d.archivo || "") && pasosRec(caja, d)) {}
+    else if (d.tipo === "descarga" && txt && /^\/form\/recursos\/[A-Za-z0-9._-]+\.zip$/.test(d.archivo || "")) {
+      zip(caja, d.archivo);
+      caja.appendChild(nodo("p", "", "Después abre Claude Code y pégale este mensaje. Lo instala él solo."));
+      copiable(caja, d.texto, RECURSOS[recurso][2]).className = "btn btn-sec";
+    }
+    else if (d.tipo === "video" && ID.test(d.video || "")) {
+      video(caja, "https://www.youtube-nocookie.com/embed/" + d.video + "?rel=0&playsinline=1", recurso === "video" ? "Cómo conseguir más clientes con IA (Método MAPA)" : "Cómo hago una web con Claude Code");
+      enlace(caja, "https://www.youtube.com/watch?v=" + d.video, "Verlo en YouTube");
+    }
+    else if (d.tipo === "lista" && /^PL[A-Za-z0-9_-]{8,40}$/.test(d.lista || "") && ID.test(d.video || "")) {
+      video(caja, "https://www.youtube-nocookie.com/embed/videoseries?list=" + d.lista + "&rel=0&playsinline=1", "Claude Code desde 0, la serie entera");
+      enlace(caja, "https://www.youtube.com/playlist?list=" + d.lista, "Abrir la lista en YouTube");
+      enlace(caja, "https://www.youtube.com/watch?v=" + d.video, "Y el vídeo extra de editar vídeos con Claude Code");
+    }
+    else { caja.textContent = ""; return false; }
+    listado(caja, d.listado);
+    caja.hidden = false;
+    evento("recurso_entregado", {});
+    return true;
+  }
+})();
+</script>
+<script>
+(function () {
+  
+  var app = document.querySelector("[data-crm]");
+  if (!app) return;
+  var pasosEl = document.querySelector("[data-crm-pasos]");
+  var botones = [].slice.call(pasosEl.querySelectorAll(".crm-paso"));
+  var frase = document.querySelector("[data-crm-frase]");
+  var tablero = app.querySelector("[data-crm-tablero]"), actividad = app.querySelector("[data-crm-actividad]");
+  var COLUMNAS = [["nuevos", "Nuevos"], ["presu", "Presupuesto enviado"], ["frio", "Frío"], ["reunion", "Reunión"], ["clientes", "Clientes"]];
+  var BASE = {
+    vidal: ["presu", "Vidal Reformas", "Óscar Vidal", "Presupuesto enviado hace 12 días", ""],
+    molina: ["presu", "Talleres Molina", "Ana Molina", "Presupuesto enviado hace 3 días", ""],
+    ferrer: ["frio", "Grupo Ferrer", "Pau Ferrer", "Sin respuesta desde octubre", "fria"],
+    llorens: ["reunion", "Estudio Llorens", "Clara Llorens", "Reunión el martes", "ok"],
+    sanz: ["clientes", "Distribuciones Sanz", "Nuria Sanz", "Última compra hace 55 días", ""],
+    gomez: ["clientes", "Gestoría Gómez", "Laura Gómez", "Última compra hace 9 días", ""]
+  };
+  var NUEVOS = {
+    ruiz: ["nuevos", "Clínica Ruiz", "Marta Ruiz", "Primer mensaje listo", "viva"],
+    puig: ["nuevos", "Puig Arquitectes", "Jordi Puig", "Primer mensaje listo", "viva"]
+  };
+  var ORDEN = ["ruiz", "puig", "vidal", "molina", "ferrer", "llorens", "sanz", "gomez"];
+  var PASOS = [
+    { frase: "Cada semana encuentra empresas nuevas que encajan contigo.\nCada una entra con su primer mensaje preparado.",
+      foco: "nuevos", cambia: {},
+      eventos: [["08:00", "Se han añadido 2 empresas nuevas", ""],
+                ["08:01", "Primer mensaje preparado para Marta Ruiz", "Hola Marta! he leído que la clínica abre un segundo centro, te puedo hacer una pregunta sobre eso?"]] },
+    { frase: "Un presupuesto lleva 15 días sin respuesta.\nEl sistema lo detecta y lo pasa a frío.",
+      foco: "frio", cambia: { ruiz: { c: "", x: "Primer mensaje enviado" }, puig: { c: "", x: "Primer mensaje enviado" }, vidal: { col: "frio", x: "15 días sin respuesta", c: "fria" } },
+      eventos: [["08:00", "Vidal Reformas pasa a frío sin que nadie lo mire", ""]] },
+    { frase: "Le escribe por WhatsApp con su nombre y su presupuesto.\nContesta y pasa a reunión.",
+      foco: "reunion", cambia: { ruiz: { c: "", x: "Primer mensaje enviado" }, puig: { c: "", x: "Primer mensaje enviado" }, vidal: { col: "reunion", x: "Reunión el jueves", c: "ok" } },
+      eventos: [["09:30", "WhatsApp enviado a Óscar Vidal", "Hola Óscar, has podido ver el presupuesto de la reforma de la oficina?"],
+                ["11:12", "Óscar Vidal ha contestado", "Sí, perdona, se me ha pasado. Lo hablamos el jueves?"]] },
+    { frase: "Un cliente que compraba cada mes lleva 60 días sin volver.\nLe llega su mensaje para que repita.",
+      foco: "clientes", cambia: { ruiz: { c: "", x: "Primer mensaje enviado" }, puig: { c: "", x: "Primer mensaje enviado" }, vidal: { col: "reunion", x: "Reunión el jueves", c: "ok" }, sanz: { x: "60 días sin comprar, mensaje enviado", c: "viva" } },
+      eventos: [["10:00", "WhatsApp enviado a Nuria Sanz", "Hola Nuria, hace dos meses que no nos pedís material. Os preparo el pedido de siempre?"]] }
+  ];
+  var T = 6500, actual = -1, reloj = null, visible = false, tocado = false;
+  var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cols = {}, tarjetas = {};
+  COLUMNAS.forEach(function (c) {
+    var col = document.createElement("div"); col.className = "columna";
+    var cab = document.createElement("div"); cab.className = "columna-cab";
+    var t = document.createElement("b"); t.style.fontWeight = "500"; t.textContent = c[1];
+    var n = document.createElement("span");
+    cab.appendChild(t); cab.appendChild(n); col.appendChild(cab);
+    tablero.appendChild(col);
+    cols[c[0]] = { el: col, n: n };
+  });
+  function tarjeta(id, d) {
+    var el = document.createElement("div");
+    var b = document.createElement("b"); b.textContent = d[1];
+    var s = document.createElement("span"); s.textContent = d[2];
+    var e = document.createElement("em");
+    el.appendChild(b); el.appendChild(s); el.appendChild(e);
+    tarjetas[id] = { el: el, em: e };
+    return el;
+  }
+  ORDEN.forEach(function (id) { tarjeta(id, BASE[id] || NUEVOS[id]); });
+  function estado(n) {
+    var p = PASOS[n], r = {};
+    ORDEN.forEach(function (id) {
+      var d = BASE[id] || NUEVOS[id], c = p.cambia[id] || {};
+      r[id] = { col: c.col || d[0], x: c.x || d[3], c: c.c !== undefined ? c.c : d[4] };
+    });
+    return r;
+  }
+  function colocar(n, animar) {
+    var est = estado(n), antes = {};
+    if (animar) ORDEN.forEach(function (id) { var el = tarjetas[id].el; if (el.isConnected) antes[id] = el.getBoundingClientRect(); });
+    ORDEN.forEach(function (id) {
+      var t = tarjetas[id], e = est[id];
+      t.el.className = "tarjeta" + (e.c ? " " + e.c : "");
+      t.em.textContent = e.x;
+      cols[e.col].el.appendChild(t.el);
+    });
+    COLUMNAS.forEach(function (c) { cols[c[0]].n.textContent = cols[c[0]].el.querySelectorAll(".tarjeta").length; });
+    if (!animar) return;
+    ORDEN.forEach(function (id) {
+      var el = tarjetas[id].el, a = antes[id];
+      if (!a) { el.classList.add("entra"); return; }
+      var b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+      if (!dx && !dy) return;
+      el.style.transition = "none";
+      el.style.transform = "translate(" + dx + "px," + dy + "px)";
+      el.style.position = "relative"; el.style.zIndex = "2";
+      void el.offsetWidth;
+      el.style.transition = "transform .55s cubic-bezier(.2,.75,.25,1),border-color .3s ease,background-color .3s ease";
+      el.style.transform = "";
+      setTimeout(function () { el.style.zIndex = ""; el.style.position = ""; el.style.transition = ""; }, 600);
+    });
+  }
+  function pintarActividad(n) {
+    actividad.textContent = "";
+    PASOS[n].eventos.forEach(function (ev, i) {
+      var f = document.createElement("div"); f.className = "evento" + (quieto ? "" : " entra");
+      f.style.animationDelay = (i * 0.35) + "s";
+      var t = document.createElement("time"); t.textContent = ev[0];
+      var c = document.createElement("div");
+      var p = document.createElement("p"); p.textContent = ev[1]; c.appendChild(p);
+      if (ev[2]) { var q = document.createElement("q"); q.textContent = ev[2]; c.appendChild(q); }
+      f.appendChild(t); f.appendChild(c);
+      actividad.appendChild(f);
+    });
+  }
+  function mirar(col) {
+    if (tablero.scrollWidth <= tablero.clientWidth + 2) return 0;
+    var el = cols[col].el, x = el.offsetLeft - tablero.offsetLeft - 12;
+    if (Math.abs(tablero.scrollLeft - x) < 4) return 0;
+    tablero.scrollTo({ left: x, behavior: quieto ? "auto" : "smooth" });
+    return quieto ? 0 : 420;
+  }
+  function ir(n, animar) {
+    actual = n;
+    frase.textContent = PASOS[n].frase;
+    botones.forEach(function (b, i) { b.setAttribute("aria-pressed", i === n ? "true" : "false"); });
+    var i = botones[n].querySelector("i"); i.style.animation = "none"; void i.offsetWidth; i.style.animation = "";
+    var origen = n === 2 ? "frio" : n === 1 ? "presu" : PASOS[n].foco;
+    var espera = animar ? mirar(origen) : 0;
+    setTimeout(function () {
+      if (n === 0) { colocar(0, false); if (animar && !quieto) ["ruiz", "puig"].forEach(function (id) { tarjetas[id].el.classList.add("entra"); }); }
+      else colocar(n, animar && !quieto);
+      pintarActividad(n);
+      if (animar && origen !== PASOS[n].foco) setTimeout(function () { mirar(PASOS[n].foco); }, 380);
+    }, espera);
+    programar();
+  }
+  function programar() {
+    clearTimeout(reloj);
+    if (quieto || tocado || !visible) return;
+    reloj = setTimeout(function () { ir((actual + 1) % PASOS.length, true); }, T);
+  }
+  document.documentElement.style.setProperty("--crm-t", T + "ms");
+  if (!quieto) pasosEl.classList.add("crm-anda");
+  botones.forEach(function (b, i) {
+    b.addEventListener("click", function () { tocado = true; pasosEl.classList.remove("crm-anda"); ir(i, true); });
+  });
+  ir(0, false);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      var antes = visible;
+      visible = es[0].isIntersecting;
+      if (visible && !antes && !tocado) ir(actual, true); else programar();
+    }, { threshold: 0.3 }).observe(app);
+  } else { visible = true; programar(); }
+})();
+</script>
+</body>
+</html>

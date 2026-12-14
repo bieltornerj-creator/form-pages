@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tPANvhSt8XzBAh8NmBIuoxFvZAOgZCBrZPNORXOE1eM=' 'sha256-3a2Z6XynghlQoKvU06G9sl8bzNSpcpMYty4y+xwtRtk='; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automatizaciones para inmobiliarias de Sant Cugat</title>
+<meta name="description" content="Me decís en qué perdéis más horas y os monto una automatización para eso, el primer mes gratis. Biel Torner, de Sant Cugat.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2B5CFF">
+<link rel="icon" href="/form/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/form/apple-touch-icon.png">
+<link rel="preload" href="/form/assets/bricolage-grotesque-latin.a79fdb52.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/form/assets/dm-sans-opsz-latin.ca72d2bc.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:600 800;font-display:swap;src:url(/form/assets/bricolage-grotesque-latin.a79fdb52.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400 700;font-display:swap;src:url(/form/assets/dm-sans-opsz-latin.ca72d2bc.woff2) format("woff2")}
+:root{
+  --azul:#2B5CFF;--azul-osc:#1E45E6;--azul-cl:#5B82FF;--azul-fondo:#F3F6FF;--azul-linea:#DCE4FF;
+  --tinta:#0A0E1A;--tinta2:#454F67;--tinta3:#6B7390;--linea:#E5EAF4;--gris:#F6F7FA;--blanco:#fff;--error:#B3261E;--verde:#12794A;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--blanco);color:var(--tinta2);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--display);color:var(--tinta);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.col{max-width:1040px;margin:0 auto;padding-left:20px;padding-right:20px}
+.az{color:var(--azul)}
+
+.tope{display:flex;justify-content:center;padding:14px 16px;background:#fff;border-bottom:1px solid var(--linea)}
+.logo{display:inline-flex;align-items:center;gap:10px;font:700 18px/1 var(--display);color:var(--tinta);text-decoration:none;letter-spacing:-.01em}
+.logo img{width:30px;height:30px}
+
+.portada{padding:44px 0 56px;background:linear-gradient(180deg,var(--azul-fondo) 0%,#fff 520px)}
+.cabeza{text-align:center;max-width:46rem;margin:0 auto}
+h1{font-size:clamp(1.5rem,7.6vw,3.4rem);line-height:1.05}
+h1 span{display:block;white-space:nowrap}
+.sub{max-width:35rem;margin:16px auto 0;font-size:17px;line-height:1.55;text-wrap:pretty}
+.sub b{font-weight:600;color:var(--tinta)}
+
+.test{max-width:600px;margin:32px auto 0;background:#fff;border:1px solid var(--linea);border-radius:12px;box-shadow:0 1px 2px rgba(10,14,26,.04),0 18px 48px -24px rgba(30,69,230,.22);padding:22px 18px 18px}
+.barra{display:flex;align-items:center;gap:10px}
+.trozos{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.trozos i{height:4px;border-radius:2px;background:var(--linea);transition:background-color .25s ease}
+.trozos i.on{background:var(--azul)}
+.cuenta{font:600 14px/1 var(--sans);color:var(--tinta2);min-width:3.4em;text-align:right}
+.atras{border:0;background:none;font:500 14px/1 var(--sans);color:var(--tinta2);cursor:pointer;min-height:44px;padding:0 6px 0 0}
+.atras:hover{color:var(--tinta)}
+.paso{animation:entra .28s cubic-bezier(.2,.75,.25,1)}
+.paso h2{margin:18px 0 16px;font-size:clamp(1.45rem,5.6vw,1.9rem);line-height:1.15;text-align:center}
+.ops{display:grid;gap:10px}
+.op{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:58px;padding:12px 16px;border:1px solid var(--linea);border-radius:10px;background:#fff;
+  font:500 16px/1.35 var(--sans);color:var(--tinta);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:border-color .15s ease,background-color .15s ease,transform .12s ease}
+.op::after{content:"";flex:none;width:20px;height:20px;border:1.5px solid #B9C0D3;border-radius:50%;transition:border-color .15s ease,box-shadow .15s ease}
+@media (hover:hover){.op:hover{border-color:var(--azul-cl);background:var(--azul-fondo)}}
+.op:active{transform:scale(.99)}
+.op:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.op[aria-pressed=true]{border-color:var(--azul);background:var(--azul-fondo)}
+.op[aria-pressed=true]::after{border-color:var(--azul);box-shadow:inset 0 0 0 5px var(--azul)}
+.pista{margin-top:14px;font-size:14px;color:var(--tinta3);text-align:center}
+.otro{display:grid;gap:8px;margin-top:18px;padding-top:18px;border-top:1px solid var(--linea)}
+.otro label{font:600 15px/1.3 var(--sans);color:var(--tinta)}
+.otro-fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.otro input{width:100%;height:50px;padding:0 14px;border:1px solid #CDD4E4;border-radius:10px;background:#fff;color:var(--tinta);font:400 16px/1 var(--sans);transition:border-color .15s ease,box-shadow .15s ease}
+.otro input::placeholder{color:#8A91A8}
+.otro input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px rgba(43,92,255,.14)}
+.otro input[aria-invalid=true]{border-color:var(--error)}
+.otro .btn{min-height:50px;padding:0 22px}
+
+.form{display:grid;gap:12px}
+.fila-2{display:grid;gap:12px}
+.campo{display:grid;gap:6px}
+.campo label{font:600 15px/1.3 var(--sans);color:var(--tinta)}
+.campo label small{font-weight:400;color:var(--tinta3);font-size:14px}
+.campo input{width:100%;height:50px;padding:0 14px;border:1px solid #CDD4E4;border-radius:10px;background:#fff;color:var(--tinta);font:400 16px/1 var(--sans);transition:border-color .15s ease,box-shadow .15s ease}
+.campo input::placeholder{color:#8A91A8}
+.campo input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px rgba(43,92,255,.14)}
+.campo input[aria-invalid=true]{border-color:var(--error)}
+.consent{position:relative;display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer;font-size:15px;line-height:1.45;color:var(--tinta2)}
+.consent input{position:absolute;left:0;top:0;width:24px;height:24px;margin:0;opacity:0;cursor:pointer}
+.caja{flex:none;position:relative;width:22px;height:22px;margin-top:1px;border:1.5px solid #9AA2B8;border-radius:6px;background:#fff;transition:background-color .12s ease,border-color .12s ease}
+.caja::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(.6);opacity:0;transition:opacity .12s ease,transform .12s ease}
+.consent input:checked+.caja{background:var(--azul);border-color:var(--azul)}
+.consent input:checked+.caja::after{opacity:1;transform:rotate(45deg) scale(1)}
+.consent input:focus-visible+.caja{outline:2px solid var(--tinta);outline-offset:2px}
+.consent[aria-invalid=true] .caja{border-color:var(--error)}
+.err{font-size:15px;line-height:1.4;color:var(--error)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:10px;background:var(--azul);color:#fff;
+  font:600 17px/1.1 var(--sans);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .15s ease,transform .12s ease}
+.btn:hover{background:var(--azul-osc)}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.btn[aria-busy=true]{cursor:progress;background:var(--azul-osc)}
+.form .btn{width:100%}
+.legal-f{font-size:13.5px;line-height:1.45;color:var(--tinta3);text-align:center}
+.legal-f a{color:var(--tinta2);text-underline-offset:2px}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.debajo{max-width:600px;margin:14px auto 0;font-size:14.5px;color:var(--tinta2);text-align:center}
+
+.hecho{text-align:center;padding:6px 0 4px}
+.hecho:focus{outline:none}
+.hecho h2{margin:6px 0 0;font-size:clamp(1.5rem,5.8vw,2rem);line-height:1.12}
+.hecho p{margin:10px auto 0;max-width:30rem;font-size:16px;text-wrap:pretty}
+.hecho .btn{margin-top:20px}
+
+.seccion{padding:72px 0}
+.seccion h2{font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.08}
+.seccion h2 .az{display:block}
+.centro{text-align:center}
+.centro h2{margin:0 auto;max-width:18em}
+.intro{max-width:36rem;margin:16px auto 0;text-wrap:pretty}
+
+
+
+.faq{max-width:640px;margin:28px auto 0;border-top:1px solid var(--linea);text-align:left}
+.faq details{border-bottom:1px solid var(--linea)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 0;cursor:pointer;list-style:none;font:600 17px/1.35 var(--sans);color:var(--tinta)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;border:solid var(--tinta3);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-3px);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(225deg) translateY(-2px)}
+.faq summary:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.faq details p{padding:0 0 18px;font-size:16px;text-wrap:pretty}
+
+.cierre{background:var(--azul-fondo);border-top:1px solid var(--azul-linea)}
+.yo{display:inline-flex;align-items:center;gap:12px;margin-top:22px;text-align:left}
+.yo img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.yo b{display:block;color:var(--tinta);font-weight:600}
+.yo span{font-size:14.5px;color:var(--tinta3)}
+.cierre .btn{margin-top:24px}
+
+.pie{border-top:1px solid var(--linea);padding:28px 0 calc(36px + env(safe-area-inset-bottom));font-size:14px;color:var(--tinta3)}
+.pie .col{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.pie nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.pie a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:2px}
+
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (min-width:700px){
+  .portada{padding:64px 0 80px}
+  .sub{font-size:19px}
+  .test{padding:28px 32px 24px}
+  .fila-2{grid-template-columns:1fr 1fr}
+  .seccion{padding:104px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="tope"><span class="logo"><img src="/form/assets/logo.3d739433.webp" width="30" height="30" alt="">DigitalBiel</span></header>
+<main>
+  <section class="portada" aria-labelledby="t-hero" id="pedir">
+    <div class="col">
+      <div class="cabeza">
+        <h1 id="t-hero"><span>Menos trabajo repetitivo</span> <span class="az">en vuestra inmobiliaria.</span></h1>
+        <p class="sub">Me decís en qué perdéis más horas y os monto una automatización para eso, <b>el primer mes gratis</b>.<br>Si no os ahorra tiempo, la quitamos y ya está.</p>
+      </div>
+
+      <div class="test" data-test>
+        <div class="barra">
+          <button class="atras" type="button" data-atras hidden>Atrás</button>
+          <div class="trozos" aria-hidden="true" data-trozos></div>
+          <p class="cuenta" data-cuenta></p>
+        </div>
+
+        <div class="paso" data-paso="horas">
+          <h2>¿En qué perdéis más horas?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="portales">Contestando los contactos de Idealista y Fotocasa</button>
+            <button class="op" type="button" data-v="seguimiento">Volviendo a escribir a propietarios y compradores</button>
+            <button class="op" type="button" data-v="visitas">Cuadrando y confirmando visitas</button>
+            <button class="op" type="button" data-v="alquileres">Con el papeleo de alquileres y comunidades</button>
+            <button class="op" type="button" data-v="todo">Un poco de todo</button>
+          </div>
+          <p class="pista">Toca una respuesta para seguir</p>
+        </div>
+        <div class="paso" data-paso="equipo" hidden>
+          <h2>¿Cuántos sois en la inmobiliaria?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="uno">Uno o dos</button>
+            <button class="op" type="button" data-v="de3a5">De 3 a 5</button>
+            <button class="op" type="button" data-v="de6a10">De 6 a 10</button>
+            <button class="op" type="button" data-v="mas10">Más de 10</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="programa" hidden>
+          <h2>¿Dónde tenéis los inmuebles y los contactos?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="programa">En un programa inmobiliario, como Inmovilla o Witei</button>
+            <button class="op" type="button" data-v="excel">En Excel o Google Sheets</button>
+            <button class="op" type="button" data-v="correo">Repartidos entre el correo, el WhatsApp y los portales</button>
+            <button class="op" type="button" data-v="papel">En papel o en la cabeza</button>
+          </div>
+          <p class="pista">Da igual cuál sea. Trabajo con lo que ya usáis</p>
+        </div>
+        <div class="paso" data-paso="visita" hidden>
+          <h2>¿Cuándo me paso por vuestra oficina?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="estasemana">Esta semana</button>
+            <button class="op" type="button" data-v="proxima">La semana que viene</button>
+          </div>
+          <form class="otro" data-otro novalidate>
+            <label for="f-dia">O pon el día y la hora que os va bien</label>
+            <div class="otro-fila">
+              <input id="f-dia" name="dia" type="text" maxlength="80" autocomplete="off" placeholder="El martes a las 10">
+              <button class="btn" type="submit">Seguir</button>
+            </div>
+            <p class="err" role="alert" hidden></p>
+          </form>
+        </div>
+        <div class="paso" data-paso="datos" hidden>
+          <h2>¿A quién le escribo para quedar?</h2>
+          <form class="form" data-form novalidate>
+            <div class="fila-2">
+              <div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" required placeholder="Tu nombre"></div>
+              <div class="campo"><label for="f-negocio">Inmobiliaria</label><input id="f-negocio" name="negocio" type="text" autocomplete="organization" maxlength="100" required placeholder="Nombre de la inmobiliaria"></div>
+            </div>
+            <div class="fila-2">
+              <div class="campo"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="600 000 000"></div>
+              <div class="campo"><label for="f-email">Email <small>(opcional)</small></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="190" placeholder="Tu email"></div>
+            </div>
+            <label class="consent" data-consent><input type="checkbox" name="consentimiento" required><span class="caja" aria-hidden="true"></span><span>Acepto la política de privacidad.</span></label>
+            <p class="err" role="alert" hidden></p>
+            <button class="btn" type="submit">Quiero que te pases</button>
+            <p class="legal-f">Responsable: Biel Torner. Uso tus datos solo para quedar contigo y preparar la visita a la inmobiliaria. No se los paso a nadie. <a href="https://digitalbiel.com/politica-privacidad/" target="_blank" rel="noopener">Política de privacidad</a></p>
+            <input class="trampa" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </form>
+        </div>
+
+        <div class="hecho" tabindex="-1" data-hecho hidden>
+          <h2>Recibido<span data-quien></span>. <span data-h-t>Te escribo hoy.</span></h2>
+          <p data-h-p>Te escribo por WhatsApp para cerrar el día. Me paso por vuestra oficina, vemos en qué perdéis más horas y os digo qué automatización montaría primero.</p>
+          <a class="btn" href="https://wa.me/34684408856" target="_blank" rel="noopener" data-whatsapp>Escribirme ya por WhatsApp</a>
+        </div>
+      </div>
+      <p class="debajo" data-debajo>Cuatro preguntas sobre vuestra inmobiliaria. Menos de un minuto.</p>
+    </div>
+  </section>
+
+
+  <section class="seccion" aria-labelledby="t-faq">
+    <div class="col centro">
+      <h2 id="t-faq">Lo que suelen preguntarme</h2>
+      <div class="faq">
+        <details><summary>¿Qué pasa cuando acaba el mes gratis?</summary><p>Si no os ahorra tiempo, la quitamos y no pagáis nada. Si os va bien, lo hablamos en persona.</p></details>
+        <details><summary>¿Tenemos que dejar Inmovilla, Witei o el programa que usemos?</summary><p>No. La automatización trabaja con lo que ya os llega, los correos de los portales, el WhatsApp o el Excel, y se conecta con vuestro programa cuando este lo permite. En la visita miramos qué tenéis.</p></details>
+        <details><summary>¿Idealista y Fotocasa siguen igual?</summary><p>Sí. Los anuncios no se tocan. La automatización trabaja con los contactos que os llegan de ellos.</p></details>
+        <details><summary>¿Los mensajes a compradores y propietarios salen sin que los veamos?</summary><p>Al principio no. Los primeros los revisáis vosotros antes de que se envíen, y cuando os fiáis, salen solos.</p></details>
+        <details><summary>¿Quién la monta?</summary><p>Yo, Biel Torner. Soy de Sant Cugat y me paso por vuestra inmobiliaria para verlo con vosotros.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion cierre centro" aria-labelledby="t-cierre">
+    <div class="col">
+      <h2 id="t-cierre">¿Me paso por vuestra oficina?</h2>
+      <p class="intro">Cuatro preguntas y os escribo para quedar.<br>Os digo qué automatización montaría primero.</p>
+      <div class="yo"><img src="/form/assets/biel.4bac78d0.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><div><b>Biel Torner</b><span>Automatizo el trabajo repetitivo de inmobiliarias, en Sant Cugat</span></div></div>
+      <div><a class="btn" href="#pedir" data-cta="cierre">Contestar las 4 preguntas</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="col">
+    <p>DigitalBiel. Para borrar tus datos, escribe a <!--email_off-->info@digitalbiel.com<!--/email_off-->.</p>
+    <nav aria-label="Legal"><a href="https://digitalbiel.com/aviso-legal/" target="_blank" rel="noopener">Aviso legal</a><a href="https://digitalbiel.com/politica-privacidad/" target="_blank" rel="noopener">Privacidad</a></nav>
+  </div>
+</footer>
+
+<script>window.dbApi = (function () {
+  var DIRECTO = "https://digitalbiel.com/form/api/", RELEVO = "https://script.google.com/macros/s/PENDIENTE-de-crear/exec";
+  var modo = null;
+  try { modo = sessionStorage.getItem("db-api"); } catch (e) {}
+  function apuntar(m) { modo = m; try { sessionStorage.setItem("db-api", m); } catch (e) {} }
+  function relevo(ruta, op) {
+    var cuerpo = op.body != null ? String(op.body) : null;
+    return fetch(RELEVO, { method: "POST", body: JSON.stringify({ ruta: ruta, cuerpo: cuerpo }), signal: op.signal, cache: "no-store", credentials: "omit" })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (d) { return new Response(d.body, { status: d.status, headers: { "Content-Type": "application/json" } }); });
+  }
+  function directo(ruta, op, ms) {
+    var o = {}, k;
+    for (k in op) o[k] = op[k];
+    o.credentials = "omit"; o.mode = "cors";
+    var corte = new AbortController(), reloj = setTimeout(function () { corte.abort(); }, ms);
+    if (op.signal) op.signal.addEventListener("abort", function () { corte.abort(); });
+    o.signal = corte.signal;
+    return fetch(DIRECTO + ruta, o).then(function (r) { clearTimeout(reloj); return r; }, function (e) { clearTimeout(reloj); throw e; });
+  }
+  return function (ruta, op) {
+    op = op || {};
+    if (modo === "relevo") return relevo(ruta, op);
+    var envio = (op.method || "GET") === "POST";
+    // Un envío con el camino ya comprobado no se repite por el relevo (el reto es de un solo uso)
+    if (modo === "directo" && envio) return directo(ruta, op, 60000);
+    return directo(ruta, op, 5000).then(function (r) { apuntar("directo"); return r; }, function (e) {
+      if (op.signal && op.signal.aborted) throw e;
+      apuntar("relevo");
+      return relevo(ruta, op);
+    });
+  };
+})();</script><script>
+  function telBueno(tel) {
+    var n = tel.replace(/[\s().-]/g, "");
+    if (!/^\+?\d{9,15}$/.test(n)) return false;
+    var d = n.charAt(0) === "+" ? n.slice(1) : n.slice(0, 2) === "00" ? n.slice(2) : /^[6789]\d{8}$/.test(n) ? "34" + n : "";
+    if (!d) return false;
+    if (d.slice(0, 2) === "34" && !/^34[6789]\d{8}$/.test(d)) return false;
+    var nac = d.slice(0, 2) === "34" ? d.slice(2) : d;
+    return !/(\d)\1{6}/.test(nac) && !/^(123456789|987654321|012345678)/.test(nac);
+  }
+  
+(function () {
+  var ANALITICA = "https://digitalbiel.com/ingest/e/";
+  var CLAVE = "phc_mjShhZyEtD4ggebEsF9RuURZobbNoDjP6vsD7MjMpc6H";
+  var CONSENTIMIENTO = "Acepto la política de privacidad.";
+  var ORDEN = ["horas", "equipo", "programa", "visita", "datos"];
+  
+  var q = new URLSearchParams(location.search);
+  var o = (q.get("o") || q.get("utm_source") || "").toLowerCase();
+  var ref = document.referrer || "";
+  var canal = /^(mail|correo|email)$/.test(o) || /mail\.google\.com|outlook/.test(ref) ? "mail"
+    : /^(li|linkedin)$/.test(o) || /linkedin\.com|lnkd\.in/.test(ref) ? "li"
+    : /^(ig|instagram)$/.test(o) || /instagram\.com/.test(ref) ? "ig" : "mail";
+  var id = null;
+  try { id = localStorage.getItem("fr_id"); } catch (e) {}
+  if (!id) { id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now(); try { localStorage.setItem("fr_id", id); } catch (e) {} }
+  function evento(nombre, extra) {
+    var props = { $process_person_profile: false, $current_url: location.href, $host: location.host, $pathname: location.pathname, $referrer: ref || "$direct", canal: canal, pagina: "inmobiliarias" };
+    for (var k in extra) props[k] = extra[k];
+    var cuerpo = JSON.stringify({ api_key: CLAVE, event: nombre, distinct_id: id, properties: props, timestamp: new Date().toISOString() });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(ANALITICA, cuerpo)) return; } catch (e) {}
+    try { fetch(ANALITICA, { method: "POST", body: cuerpo, keepalive: true, mode: "no-cors" }); } catch (e) {}
+  }
+  addEventListener("load", function () { setTimeout(function () { evento("$pageview", {}); }, 0); });
+
+  var test = document.querySelector("[data-test]");
+  var pasos = {}, resp = {}, actual = 0;
+  ORDEN.forEach(function (k) { pasos[k] = test.querySelector("[data-paso=" + k + "]"); });
+  var trozosEl = test.querySelector("[data-trozos]"), cuenta = test.querySelector("[data-cuenta]"), atras = test.querySelector("[data-atras]");
+  for (var i = 0; i < ORDEN.length; i++) trozosEl.appendChild(document.createElement("i"));
+  function barra(n) {
+    var t = trozosEl.children;
+    for (var i = 0; i < t.length; i++) t[i].classList.toggle("on", i <= n);
+    cuenta.textContent = (n + 1) + " de " + ORDEN.length;
+    atras.hidden = n === 0;
+  }
+  barra(0);
+  function ir(n, enfocar) {
+    ORDEN.forEach(function (k) { pasos[k].hidden = true; });
+    actual = n;
+    var p = pasos[ORDEN[n]];
+    p.hidden = false;
+    barra(n);
+    if (enfocar) {
+      var foco = p.querySelector("[aria-pressed=true]") || p.querySelector(".op, input");
+      if (foco) foco.focus({ preventScroll: true });
+    }
+    var caja = test.getBoundingClientRect();
+    if (caja.top < 0 || caja.top > innerHeight * .4) test.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+  ORDEN.slice(0, -1).forEach(function (k) {
+    pasos[k].querySelectorAll(".op").forEach(function (b) {
+      b.addEventListener("click", function () {
+        pasos[k].querySelectorAll(".op").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        resp[k] = b.getAttribute("data-v");
+        var n = ORDEN.indexOf(k);
+        evento("form_paso", { paso: n + 1, pregunta: k, respuesta: resp[k], camino: "inmo" });
+        if (n === 0) empezar().catch(function () {});
+        setTimeout(function () { ir(n + 1, true); }, 220);
+      });
+    });
+  });
+  var otro = test.querySelector("[data-otro]"), dia = otro.elements.dia, errDia = otro.querySelector(".err");
+  pasos.visita.querySelectorAll(".op").forEach(function (b) { b.addEventListener("click", function () { delete resp.dia; dia.value = ""; }); });
+  dia.addEventListener("input", function () { dia.removeAttribute("aria-invalid"); errDia.hidden = true; });
+  otro.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = dia.value.trim();
+    if (v.length < 3) {
+      errDia.textContent = "Escribe el día y la hora, o elige una de las dos semanas.";
+      errDia.hidden = false;
+      dia.setAttribute("aria-invalid", "true");
+      return dia.focus();
+    }
+    pasos.visita.querySelectorAll(".op").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+    resp.visita = "otro";
+    resp.dia = v.slice(0, 80);
+    evento("form_paso", { paso: 4, pregunta: "visita", respuesta: "otro", camino: "inmo" });
+    ir(ORDEN.indexOf("datos"), true);
+  });
+  atras.addEventListener("click", function () { if (actual > 0) ir(actual - 1, true); });
+  document.querySelectorAll("[data-cta]").forEach(function (a) {
+    a.addEventListener("click", function () { evento("cta_click", { donde: a.getAttribute("data-cta") }); });
+  });
+
+  var reto = null, resolviendo = null;
+  function ceros(buf) {
+    var a = new Uint8Array(buf), n = 0;
+    for (var i = 0; i < a.length; i++) { if (a[i] === 0) { n += 8; continue; } n += Math.clz32(a[i]) - 24; break; }
+    return n;
+  }
+  function resolver() {
+    return dbApi("reto", { credentials: "same-origin", cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw r.status;
+      return r.json();
+    }).then(function (d) {
+      var cod = new TextEncoder(), n = 0, pedido = Date.now();
+      function lote() {
+        var hs = [];
+        for (var k = 0; k < 256; k++) hs.push(crypto.subtle.digest("SHA-256", cod.encode(d.sal + ":" + (n + k))));
+        return Promise.all(hs).then(function (res) {
+          for (var k = 0; k < res.length; k++) if (ceros(res[k]) >= d.bits) return { reto: d.reto, nonce: String(n + k), t: pedido };
+          n += 256;
+          if (n > 4000000) throw "reto";
+          return lote();
+        });
+      }
+      return lote();
+    });
+  }
+  function empezar() {
+    if (reto) return Promise.resolve(reto);
+    if (!resolviendo) resolviendo = resolver().then(function (r) { reto = r; return r; }).catch(function (e) { resolviendo = null; throw e; });
+    return resolviendo;
+  }
+
+  var form = test.querySelector("[data-form]");
+  var err = form.querySelector(".err"), boton = form.querySelector("button[type=submit]");
+  var BOTON = boton.textContent, enviando = false;
+  function aviso(texto, campo) {
+    err.textContent = texto;
+    err.hidden = false;
+    if (campo) {
+      campo.setAttribute("aria-invalid", "true");
+      (campo.matches("label") ? campo.querySelector("input") : campo).focus();
+    }
+  }
+  var quita = function (e) {
+    var c = e.target.closest("label.consent");
+    if (c) c.removeAttribute("aria-invalid");
+    e.target.removeAttribute("aria-invalid");
+    err.hidden = true;
+  };
+  form.addEventListener("input", quita);
+  form.addEventListener("change", quita);
+  form.addEventListener("focusin", function () { empezar().catch(function () {}); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (enviando) return;
+    var nombre = form.elements.nombre.value.trim(), negocio = form.elements.negocio.value.trim(), tel = form.elements.telefono.value.trim(), correo = form.elements.email.value.trim();
+    if (!nombre) return aviso("Escribe tu nombre.", form.elements.nombre);
+    if (!negocio) return aviso("Escribe el nombre de la inmobiliaria.", form.elements.negocio);
+    if (!telBueno(tel)) return aviso("Revisa el teléfono, pon uno en el que te pueda escribir.", form.elements.telefono);
+    if (correo && !/^[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}$/.test(correo)) return aviso("Revisa el email, o déjalo en blanco.", form.elements.email);
+    if (!form.elements.consentimiento.checked) return aviso("Marca la casilla para poder enviarlo.", form.querySelector("[data-consent]"));
+    for (var i = 0; i < ORDEN.length - 1; i++) if (!resp[ORDEN[i]]) return ir(i, true);
+    var datos = { nombre: nombre, telefono: tel, email: correo, negocio: negocio, canal: canal, consentimiento: true,
+      consentimiento_texto: CONSENTIMIENTO, website: form.elements.website.value, camino: "inmo" };
+    ORDEN.slice(0, -1).forEach(function (k) { datos[k] = resp[k]; });
+    if (resp.visita === "otro") datos.dia = resp.dia;
+
+    enviando = true;
+    err.hidden = true;
+    boton.setAttribute("aria-busy", "true");
+    boton.textContent = "Enviando…";
+    var reintentos = 0;
+    var enviar = function () {
+      var corte = new AbortController();
+      var reloj = setTimeout(function () { corte.abort(); }, 15000);
+      return empezar().then(function (r) {
+        var falta = 1700 - (Date.now() - r.t);
+        return falta > 0 ? new Promise(function (ok) { setTimeout(function () { ok(r); }, falta); }) : r;
+      }).then(function (r) {
+        reto = null; resolviendo = null;
+        datos.reto = r.reto; datos.nonce = r.nonce;
+        return dbApi("alta", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos), signal: corte.signal });
+      }).then(function (r) {
+        clearTimeout(reloj);
+        if (r.status === 400) return r.json().then(function (d) { throw (d && d.error) || 400; });
+        if (!r.ok) throw r.status;
+        return r.json();
+      }, function (x) { clearTimeout(reloj); throw x; });
+    };
+    var fallo = function (x) {
+      if (["rapido", "caducado", "repetido", "reto"].indexOf(x) !== -1 && reintentos < 2) {
+        reintentos++;
+        return new Promise(function (ok) { setTimeout(ok, 1600); }).then(enviar).then(listo, fallo);
+      }
+      enviando = false;
+      boton.removeAttribute("aria-busy");
+      boton.textContent = BOTON;
+      if (x === 422) return aviso("Revisa tu nombre, la inmobiliaria y el teléfono.", form.elements.nombre);
+      aviso(x === 429 ? "Ahora mismo entra mucha gente a la vez. Pulsa otra vez en un minuto." : "No ha llegado a enviarse. Pulsa otra vez el botón.");
+    };
+    var listo = function (r) {
+      if (!r || r.ok !== true) return fallo(500);
+      var hecho = test.querySelector("[data-hecho]");
+      hecho.querySelector("[data-quien]").textContent = ", " + nombre.split(" ")[0];
+      if (resp.visita === "otro") {
+        hecho.querySelector("[data-h-t]").textContent = "Te lo confirmo hoy.";
+        hecho.querySelector("[data-h-p]").textContent = "Te escribo por WhatsApp para confirmar el día que me has dicho. Me paso por vuestra oficina, vemos en qué perdéis más horas y os digo qué automatización montaría primero.";
+      }
+      ORDEN.forEach(function (k) { pasos[k].hidden = true; });
+      test.querySelector(".barra").hidden = true;
+      document.querySelector("[data-debajo]").hidden = true;
+      hecho.hidden = false;
+      hecho.focus({ preventScroll: true });
+      test.scrollIntoView({ block: "start", behavior: "smooth" });
+      evento("form_enviado", { camino: "inmo", horas: resp.horas, visita: resp.visita });
+    };
+    enviar().then(listo, fallo);
+  });
+  test.querySelector("[data-whatsapp]").addEventListener("click", function () { evento("form_whatsapp", {}); });
+
+})();
+</script>
+</body>
+</html>
