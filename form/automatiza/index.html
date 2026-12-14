@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tPANvhSt8XzBAh8NmBIuoxFvZAOgZCBrZPNORXOE1eM=' 'sha256-mlrTOs3u38WCUj7jMouz7bTpKATJz8zyckGd8CbOw80=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM='; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-+FrgjxOnOQ2EcKuFQm1uVJFCbSgNZRkBy87BWgKCWzE=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM='; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pide tu llamada con Biel Torner</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -609,7 +609,7 @@ h1 span{display:block}
 </footer>
 
 <script>window.dbApi = (function () {
-  var DIRECTO = "https://digitalbiel.com/form/api/", RELEVO = "https://script.google.com/macros/s/PENDIENTE-de-crear/exec";
+  var DIRECTO = "https://digitalbiel.com/form/api/", RELEVO = "https://script.google.com/macros/s/AKfycbwb5N69iKuO3k9Y7bpqNh6StVhRXEUqhXp1USlVMZtvYzeBhc_hWWLz7njyYATyT7JQ/exec";
   var modo = null;
   try { modo = sessionStorage.getItem("db-api"); } catch (e) {}
   function apuntar(m) { modo = m; try { sessionStorage.setItem("db-api", m); } catch (e) {} }
@@ -681,6 +681,22 @@ h1 span{display:block}
     cuaderno: ["Te paso el Cuaderno de Claude Code.", "Aquí tienes tu cuaderno.", ""],
     video: ["Te paso el vídeo del Método MAPA.", "Aquí tienes el vídeo del Método MAPA.", ""]
   };
+  var PORTADA = {
+    apify: ["El prompt para sacar", "clientes con Apify.", "Rellena el formulario de abajo y te sale el prompt aquí mismo, listo para copiar.", "Ver mi prompt"],
+    copiaweb: ["El prompt para copiar", "cualquier web.", "Rellena el formulario de abajo y te sale el prompt aquí mismo, listo para copiar.", "Ver mi prompt"],
+    lanzarweb: ["20 prompts para", "lanzar tu web.", "Rellena el formulario de abajo y te salen los 20 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
+    crearweb: ["10 prompts para", "crear tu web con IA.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
+    chatgpt: ["10 prompts para que", "ChatGPT te recomiende.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
+    rapida: ["10 prompts para que", "tu web cargue rápido.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
+    tareas: ["10 prompts para que la IA", "haga tus tareas.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
+    automatiza: ["10 prompts para", "automatizar tu negocio.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
+    seguridad: ["10 prompts para dejar", "tu web segura.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
+    claude: ["Cómo hago una web", "con Claude Code.", "Rellena el formulario de abajo y te sale el vídeo aquí mismo.", "Ver el vídeo"],
+    skills: ["15 skills para", "Claude Code.", "Rellena el formulario de abajo y te sale el pack aquí mismo, para descargar.", "Ver el pack"],
+    serie: ["La serie entera de", "Claude Code desde 0.", "Rellena el formulario de abajo y te sale la serie aquí mismo.", "Ver la serie"],
+    catalogo: ["46 ediciones para", "tus vídeos con IA.", "Rellena el formulario de abajo y te sale el catálogo aquí mismo, listo para copiar.", "Ver el catálogo"],
+    cuaderno: ["El Cuaderno de", "Claude Code.", "Rellena el formulario de abajo y te mando el cuaderno a tu correo.", "Mandarme el cuaderno"]
+  };  // 11/12/2026, Biel: en los reels de "10 cosas", una pregunta opcional antes de los datos: cuál de las 10 quiere que se la monte.
   var MONTA = {"chatgpt": ["Abre el robots.txt a GPTBot, ClaudeBot y PerplexityBot", "Revisa el firewall de Cloudflare o de tu hosting", "Que el contenido esté en el HTML y no dependa de JavaScript", "Da de alta tu web en Bing Webmaster Tools", "Activa IndexNow", "Añade el esquema LocalBusiness con nombre, dirección, teléfono y redes", "Pon un llms.txt en la raíz con un resumen de quién eres y tus páginas clave", "Preguntas clave contestadas en la primera frase, con su esquema FAQPage", "Una página sobre mí con tu nombre real, a qué te dedicas y dónde trabajas", "El mismo nombre, dirección y teléfono en tu web, en Google y en los directorios"], "rapida": ["Imágenes en AVIF o WebP, a varios tamaños con srcset", "Precarga la imagen principal con fetchpriority high", "Carga diferida en todo lo que no se ve al entrar", "Pon ancho y alto en cada imagen", "Las fuentes en tu propio servidor, solo los pesos que uses y con font-display swap", "El CSS crítico dentro del HTML y el resto después", "El JavaScript con defer y fuera el que no uses", "Fuera los scripts de terceros que no aportan nada", "Caché larga en las cabeceras y sírvela desde un CDN", "Mídelo en PageSpeed en móvil, no en escritorio"], "tareas": ["Las facturas que te llegan a Gmail se guardan solas en Drive", "La IA lee cada factura en PDF y la apunta en un Excel", "Le haces una foto a un ticket y la IA lo apunta en tu hoja de gastos", "Rellenas cuatro datos en un formulario y sale el presupuesto en PDF con tu logo", "Cada presupuesto aceptado crea solo la tarea en tu gestor de tareas", "Los papeles de cada cliente nuevo se ordenan solos en su carpeta de Drive", "Te llega un aviso cuando una factura tuya lleva 30 días sin cobrar", "La IA transcribe tus reuniones y te deja un resumen con las tareas de cada uno", "Cada lunes te llega al móvil un informe con las ventas de la semana", "A fin de mes, las facturas se juntan en una carpeta y a tu gestoría le llega un correo con todo"], "automatiza": ["Un webhook del formulario de tu web a un bot de Telegram", "Cada contacto nuevo, directo a Google Sheets con Apps Script", "Un agente de IA en la API de WhatsApp Business", "Recordatorios de citas por WhatsApp, 24 horas antes", "Seguimiento a los 3 días si el presupuesto no tiene respuesta", "Petición de reseña al día siguiente del servicio", "Reactivación del cliente que lleva dos meses sin volver", "La IA lee tu Gmail y le pone etiqueta a cada correo", "Borradores de respuestas hechos con IA en Gmail", "Un informe cada lunes en el móvil"], "seguridad": ["Certificado SSL y redirección 301 de http a https, con HSTS activado", "Cabeceras de seguridad: Content Security Policy y X-Frame-Options", "Rate limiting y honeypot en el formulario", "Valida y sanea todo lo que entra por el formulario, en el servidor", "Las API keys, en variables de entorno y nunca en el código", "Quita los comentarios del código antes de hacer el deploy", "Dependencias y plugins siempre actualizados", "Backups automáticos diarios, guardados fuera de tu servidor", "Monitorización de caída y de cambios, con aviso al móvil", "Busca “site:” seguido de tu dominio en Google"]};
   var slug = location.pathname.replace(/^\/(form\/?)?|\/$/g, "");
   var recurso = Object.prototype.hasOwnProperty.call(RECURSOS, slug) ? slug : null;
@@ -688,7 +704,13 @@ h1 span{display:block}
   if (recurso === "video") { fijo = "mapa"; var tw = document.querySelector("[data-tambien-web]"); if (tw) tw.hidden = true; }
   if (recurso && Object.prototype.hasOwnProperty.call(MONTA, recurso)) { var sn = document.querySelector("[data-sin-negocio]"); if (sn) sn.hidden = false; }
   var montaOn = !!recurso && Object.prototype.hasOwnProperty.call(MONTA, recurso);
-  var BOTON_REC = recurso === "video" ? "Ver el vídeo" : "Ver mi recurso";
+  var BOTON_REC = recurso === "video" ? "Ver el vídeo" : recurso && PORTADA[recurso] ? PORTADA[recurso][3] : "Ver mi recurso";
+  if (recurso && PORTADA[recurso]) {
+    var pt = PORTADA[recurso], h1s = document.querySelectorAll("#t-hero span");
+    h1s[0].textContent = pt[0]; h1s[1].textContent = pt[1];
+    document.querySelector(".portada .sub").textContent = pt[2];
+    var bd = document.querySelector(".banda"); if (bd) bd.hidden = true;
+  }
 
   var q = new URLSearchParams(location.search);
   var o = (q.get("o") || q.get("src") || q.get("utm_source") || "").toLowerCase();
@@ -714,7 +736,7 @@ h1 span{display:block}
   var test = document.querySelector("[data-test]");
   if (recurso) {
     test.querySelector("[data-regalo-t]").textContent = RECURSOS[recurso][0];
-    test.querySelector("[data-regalo]").hidden = false;
+    test.querySelector("[data-regalo]").hidden = !!PORTADA[recurso];   // con portada propia, la caja repetiría lo mismo
     test.querySelector("[data-datos-t]").textContent = "Último paso";
     test.querySelector("[data-form] button[type=submit]").textContent = BOTON_REC;
   }
