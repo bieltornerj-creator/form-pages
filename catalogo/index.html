@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-+FrgjxOnOQ2EcKuFQm1uVJFCbSgNZRkBy87BWgKCWzE=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM='; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-9V+sh90ptJ4140tt/OITJoij+i4/UxpDfxtchN2aLGI=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM='; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pide tu llamada con Biel Torner</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -711,6 +711,7 @@ h1 span{display:block}
     document.querySelector(".portada .sub").textContent = pt[2];
     var bd = document.querySelector(".banda"); if (bd) bd.hidden = true;
   }
+  if (recurso && recurso !== "video") CAMINOS = { mapa: ["preocupa", "factura"], web: ["tieneweb"], auto: ["procesos"], nada: ["aprende"] };
 
   var q = new URLSearchParams(location.search);
   var o = (q.get("o") || q.get("src") || q.get("utm_source") || "").toLowerCase();
@@ -885,7 +886,7 @@ h1 span{display:block}
       : parte ? "Déjame tus datos, elige hora y te enseño cuál encaja con tu negocio."
       : "Está pensado para negocios con más volumen de clientes. Cuando llegues ahí, vuelve a hacer el test y lo vemos.";
     if (si || parte) { boton.textContent = BOTON = recurso ? BOTON_REC : "Ver horas libres"; }
-    else if (recurso) { boton.textContent = BOTON = BOTON_REC; datosT.hidden = false; datosT.textContent = recurso === "video" ? "El vídeo te lo paso igual:" : "Tu recurso te lo paso igual:"; datosT.className = "form-t"; }
+    else if (recurso) { boton.textContent = BOTON = BOTON_REC; datosT.hidden = false; datosT.textContent = recurso === "video" ? "El vídeo te lo paso igual:" : "Te lo paso igual:"; datosT.className = "form-t"; }
     else {
       f.hidden = true;
       if (!vv.querySelector("iframe")) video(vv, "https://www.youtube-nocookie.com/embed/7Bp5oje2Pj0?rel=0&playsinline=1", "Cómo conseguir más clientes con IA en automático (Método MAPA)");
