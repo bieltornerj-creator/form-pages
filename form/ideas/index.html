@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-q7otvuH3X6lmSmWpc19sKPlZ05RP9SpjgGdLZdF5e38=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-FojSJTUNfxZHOVz8Y86jA0ZSKWYl3pPwJBORO8BM0uQ=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pide tu llamada con Biel Torner</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -194,6 +194,11 @@ h1 span{display:block}
 .rec-lista-n{font-weight:700;color:var(--azul-osc)}
 .rec-lista b{display:block;font-weight:600;color:var(--tinta)}
 .rec-lista-d{display:block;margin-top:2px;color:var(--tinta2);font-size:15px}
+.ias li{padding-bottom:16px}
+.ias-yo{display:inline-block;margin-left:8px;font-size:13px;font-weight:600;color:var(--azul-osc)}
+.ias-abrir{display:inline-block;margin-top:8px;padding:8px 14px;border:1px solid var(--linea);border-radius:8px;font-size:15px;font-weight:600;color:var(--azul-osc);text-decoration:none}
+@media (hover:hover){.ias-abrir:hover{border-color:var(--azul-cl)}}
+.ias-abrir:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 .rec-punto .rec-txt{max-height:none;margin-top:8px;padding:0;border:0;background:none;color:var(--tinta2)}
 
 .rec .rec-punto-por{margin-top:8px;text-align:left;font-size:15px;line-height:1.5;color:var(--tinta2)}
@@ -686,6 +691,7 @@ h1 span{display:block}
     chatgpt: ["Te paso los 10 prompts para que ChatGPT recomiende tu negocio.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
     ia: ["Te paso la lista para que ChatGPT y las demás IA recomienden tu negocio.", "Aquí tienes la lista.", "Copiar la lista"],
     presupuesto: ["Te paso los 10 prompts para que te acepten los presupuestos.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
+    cadaia: ["Te paso la lista de las 10 IA con el enlace de cada una.", "Aquí tienes las 10 IA.", ""],
     ideas: ["Te paso los 10 prompts para sacar dos semanas de contenido de tus clientes.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
     visitas: ["Te paso los 10 prompts para que tu web traiga clientes.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
     rapida: ["Te paso los 10 prompts para que tu web cargue rápido.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
@@ -706,6 +712,7 @@ h1 span{display:block}
     crearweb: ["10 prompts para", "crear tu web con IA.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
     chatgpt: ["10 prompts para que", "ChatGPT te recomiende.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
     presupuesto: ["10 prompts para que te", "acepten los presupuestos.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
+    cadaia: ["Para qué sirve", "cada IA.", "Rellena el formulario de abajo y te salen las 10 IA aquí mismo, con el enlace de cada una.", "Ver la lista"],
     ia: ["La lista para que ChatGPT", "recomiende tu negocio.", "Rellena el formulario de abajo y te sale la lista aquí mismo, con cada paso listo para copiar.", "Ver mi lista"],
     ideas: ["10 prompts para sacar", "contenido de tus clientes.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
     visitas: ["10 prompts para que", "tu web traiga clientes.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
@@ -1444,6 +1451,30 @@ h1 span{display:block}
     return true;
   }
   
+  function ias(caja, d) {
+    var U = /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[A-Za-z0-9\/_-]*)?$/;
+    if (!Array.isArray(d.ias) || d.ias.length < 1 || d.ias.length > 20 ||
+      !d.ias.every(function (x) { return x && corto(x.t, 40) && corto(x.d, 200) && U.test(x.u || ""); })) return false;
+    var ol = nodo("ol", "rec-lista ias");
+    d.ias.forEach(function (x, i) {
+      var li = nodo("li");
+      li.appendChild(nodo("span", "rec-lista-n", String(i + 1)));
+      var s = nodo("span");
+      var b = nodo("b", "", x.t);
+      if (x.yo) b.appendChild(nodo("span", "ias-yo", "La que uso yo"));
+      s.appendChild(b);
+      s.appendChild(nodo("span", "rec-lista-d", x.d));
+      var a = nodo("a", "ias-abrir", "Abrir " + x.t);
+      a.href = x.u; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.addEventListener("click", function () { evento("cadaia_abrir", { ia: x.t }); });
+      s.appendChild(a);
+      li.appendChild(s);
+      ol.appendChild(li);
+    });
+    caja.appendChild(ol);
+    return true;
+  }
+  
   function listado(caja, l) {
     if (!l || !corto(l.t, 80) || (l.d !== undefined && !corto(l.d, 300)) || !Array.isArray(l.items) || l.items.length < 1 || l.items.length > 20 ||
       !l.items.every(function (x) { return x && corto(x.t, 120) && (x.d === undefined || corto(x.d, 200)); })) return;
@@ -1620,6 +1651,7 @@ h1 span{display:block}
     if (d.tipo === "prompt" && txt && pasosRec(caja, d)) {}
     else if (d.tipo === "prompt" && txt) copiable(caja, d.texto, RECURSOS[recurso][2]);
     else if (d.tipo === "lanzar" && lanzar(caja, d)) {}
+    else if (d.tipo === "ias" && ias(caja, d)) {}
     else if (d.tipo === "catalogo" && catalogo(caja, d)) {}
     else if (d.tipo === "cuaderno" && cuadernoRec(caja, d)) {}
     else if (d.tipo === "descarga" && txt && /^\/form\/recursos\/[A-Za-z0-9._-]+\.zip$/.test(d.archivo || "") && pasosRec(caja, d)) {}
