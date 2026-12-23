@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-9V+sh90ptJ4140tt/OITJoij+i4/UxpDfxtchN2aLGI=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM='; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-q7otvuH3X6lmSmWpc19sKPlZ05RP9SpjgGdLZdF5e38=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pide tu llamada con Biel Torner</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -155,6 +155,16 @@ h1 span{display:block}
 .regalo p{font-size:15px;line-height:1.45}
 .regalo b{display:block;color:var(--tinta);font-weight:600;font-size:16px}
 .rec{text-align:left;margin-top:16px}
+
+.rec-caja{padding-top:8px}
+.rec-caja .rec{margin-top:0}
+.rec-aviso{margin:10px 0 0;text-align:center;font-size:15.5px}
+.rec-aviso a{color:var(--azul-osc);font-weight:600;text-underline-offset:3px}
+.monte{margin:2px 0 14px;text-align:center}
+.monte h2{margin:0;font-size:clamp(1.45rem,5.6vw,1.9rem);line-height:1.15}
+.monte p{margin-top:8px;font-size:16px;color:var(--tinta2);text-wrap:pretty}
+.monte-err{margin-top:12px;text-align:center}
+.fila-1{grid-template-columns:1fr!important}
 .rec h3{font-size:clamp(1.25rem,4.6vw,1.5rem);line-height:1.15;text-align:center}
 .rec p{text-align:center}
 .rec-txt{margin-top:14px;max-height:260px;overflow:auto;padding:14px;border:1px solid var(--linea);border-radius:10px;background:var(--gris);color:var(--tinta);font:400 14px/1.55 var(--sans);white-space:pre-wrap;word-break:break-word}
@@ -348,7 +358,9 @@ h1 span{display:block}
         <p class="sub">Uso la IA para que te lleguen más clientes<span data-tambien-web> y para quitarte el trabajo que repites cada semana</span>.</p>
       </div>
 
-      <div class="test" data-test>
+      <div class="test rec-caja" data-rec-arriba hidden><div class="rec" data-rec-dentro></div></div>
+      <div class="test" data-test id="monte">
+        <div class="monte" data-monte hidden><h2>¿Quieres que te lo monte yo?</h2><p>Contesta unas preguntas rápidas y te digo si lo puedo hacer en tu negocio. Si encaja, eliges hora para una llamada conmigo.</p></div>
         <div class="regalo" data-regalo hidden><p><b data-regalo-t></b>Contesta unas preguntas rápidas y te lo enseño aquí mismo, al momento.</p></div>
         <div class="barra">
           <button class="atras" type="button" data-atras hidden>Atrás</button>
@@ -507,17 +519,19 @@ h1 span{display:block}
               <div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" required placeholder="Tu nombre"></div>
               <div class="campo"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="600 000 000"></div>
             </div>
-            <div class="fila-2">
-              <div class="campo"><label for="f-negocio">Negocio <small>(si tienes)</small></label><input id="f-negocio" name="negocio" type="text" autocomplete="organization" maxlength="100" placeholder="Nombre del negocio"></div>
+            <div class="fila-2" data-fila-email>
+              <div class="campo" data-campo-negocio><label for="f-negocio">Negocio <small>(si tienes)</small></label><input id="f-negocio" name="negocio" type="text" autocomplete="organization" maxlength="100" placeholder="Nombre del negocio"></div>
               <div class="campo"><label for="f-email">Email <small>(opcional)</small></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="190" placeholder="Tu email"></div>
             </div>
             <label class="consent" data-consent><input type="checkbox" name="consentimiento" required><span class="caja" aria-hidden="true"></span><span>Acepto la política de privacidad.</span></label>
             <p class="err" role="alert" hidden></p>
             <button class="btn" type="submit">Ver horas libres</button>
-            <p class="legal-f">Responsable: Biel Torner. Uso tus datos solo para darte lo que pides y preparar la llamada. No se los paso a nadie. <a href="https://digitalbiel.com/politica-privacidad/" target="_blank" rel="noopener">Política de privacidad</a></p>
+            <p class="legal-f">Responsable: Biel Torner. Uso tus datos solo para darte lo que pides y preparar la llamada. No se los paso a nadie.<span data-legal-grabo hidden> Para mejorar esta página se graba cómo se usa, sin lo que escribes en los campos.</span> <a href="https://digitalbiel.com/politica-privacidad/" target="_blank" rel="noopener">Política de privacidad</a></p>
             <input class="trampa" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           </form>
         </div>
+
+        <div class="monte-err" data-monte-err hidden><p class="err" role="alert"></p><button class="btn" type="button" data-monte-otra>Enviar otra vez</button></div>
 
         <div class="hecho" tabindex="-1" data-hecho hidden>
           <div class="rec" data-rec hidden></div>
@@ -670,6 +684,10 @@ h1 span{display:block}
     lanzarweb: ["Te paso los 20 prompts para revisar tu web antes de lanzarla.", "Aquí tienes los 20 prompts.", "Copiar los 20 prompts"],
     crearweb: ["Te paso los 10 prompts para crear tu web con IA.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
     chatgpt: ["Te paso los 10 prompts para que ChatGPT recomiende tu negocio.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
+    ia: ["Te paso la lista para que ChatGPT y las demás IA recomienden tu negocio.", "Aquí tienes la lista.", "Copiar la lista"],
+    presupuesto: ["Te paso los 10 prompts para que te acepten los presupuestos.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
+    ideas: ["Te paso los 10 prompts para sacar dos semanas de contenido de tus clientes.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
+    visitas: ["Te paso los 10 prompts para que tu web traiga clientes.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
     rapida: ["Te paso los 10 prompts para que tu web cargue rápido.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
     tareas: ["Te paso los 10 prompts para que la IA te haga las tareas de oficina.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
     automatiza: ["Te paso los 10 prompts para automatizar tu negocio.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
@@ -687,6 +705,10 @@ h1 span{display:block}
     lanzarweb: ["20 prompts para", "lanzar tu web.", "Rellena el formulario de abajo y te salen los 20 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
     crearweb: ["10 prompts para", "crear tu web con IA.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
     chatgpt: ["10 prompts para que", "ChatGPT te recomiende.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
+    presupuesto: ["10 prompts para que te", "acepten los presupuestos.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
+    ia: ["La lista para que ChatGPT", "recomiende tu negocio.", "Rellena el formulario de abajo y te sale la lista aquí mismo, con cada paso listo para copiar.", "Ver mi lista"],
+    ideas: ["10 prompts para sacar", "contenido de tus clientes.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
+    visitas: ["10 prompts para que", "tu web traiga clientes.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
     rapida: ["10 prompts para que", "tu web cargue rápido.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
     tareas: ["10 prompts para que la IA", "haga tus tareas.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
     automatiza: ["10 prompts para", "automatizar tu negocio.", "Rellena el formulario de abajo y te salen los 10 prompts aquí mismo, listos para copiar.", "Ver mis prompts"],
@@ -697,13 +719,15 @@ h1 span{display:block}
     catalogo: ["46 ediciones para", "tus vídeos con IA.", "Rellena el formulario de abajo y te sale el catálogo aquí mismo, listo para copiar.", "Ver el catálogo"],
     cuaderno: ["El Cuaderno de", "Claude Code.", "Rellena el formulario de abajo y te mando el cuaderno a tu correo.", "Mandarme el cuaderno"]
   };  // 11/12/2026, Biel: en los reels de "10 cosas", una pregunta opcional antes de los datos: cuál de las 10 quiere que se la monte.
-  var MONTA = {"chatgpt": ["Abre el robots.txt a GPTBot, ClaudeBot y PerplexityBot", "Revisa el firewall de Cloudflare o de tu hosting", "Que el contenido esté en el HTML y no dependa de JavaScript", "Da de alta tu web en Bing Webmaster Tools", "Activa IndexNow", "Añade el esquema LocalBusiness con nombre, dirección, teléfono y redes", "Pon un llms.txt en la raíz con un resumen de quién eres y tus páginas clave", "Preguntas clave contestadas en la primera frase, con su esquema FAQPage", "Una página sobre mí con tu nombre real, a qué te dedicas y dónde trabajas", "El mismo nombre, dirección y teléfono en tu web, en Google y en los directorios"], "rapida": ["Imágenes en AVIF o WebP, a varios tamaños con srcset", "Precarga la imagen principal con fetchpriority high", "Carga diferida en todo lo que no se ve al entrar", "Pon ancho y alto en cada imagen", "Las fuentes en tu propio servidor, solo los pesos que uses y con font-display swap", "El CSS crítico dentro del HTML y el resto después", "El JavaScript con defer y fuera el que no uses", "Fuera los scripts de terceros que no aportan nada", "Caché larga en las cabeceras y sírvela desde un CDN", "Mídelo en PageSpeed en móvil, no en escritorio"], "tareas": ["Las facturas que te llegan a Gmail se guardan solas en Drive", "La IA lee cada factura en PDF y la apunta en un Excel", "Le haces una foto a un ticket y la IA lo apunta en tu hoja de gastos", "Rellenas cuatro datos en un formulario y sale el presupuesto en PDF con tu logo", "Cada presupuesto aceptado crea solo la tarea en tu gestor de tareas", "Los papeles de cada cliente nuevo se ordenan solos en su carpeta de Drive", "Te llega un aviso cuando una factura tuya lleva 30 días sin cobrar", "La IA transcribe tus reuniones y te deja un resumen con las tareas de cada uno", "Cada lunes te llega al móvil un informe con las ventas de la semana", "A fin de mes, las facturas se juntan en una carpeta y a tu gestoría le llega un correo con todo"], "automatiza": ["Un webhook del formulario de tu web a un bot de Telegram", "Cada contacto nuevo, directo a Google Sheets con Apps Script", "Un agente de IA en la API de WhatsApp Business", "Recordatorios de citas por WhatsApp, 24 horas antes", "Seguimiento a los 3 días si el presupuesto no tiene respuesta", "Petición de reseña al día siguiente del servicio", "Reactivación del cliente que lleva dos meses sin volver", "La IA lee tu Gmail y le pone etiqueta a cada correo", "Borradores de respuestas hechos con IA en Gmail", "Un informe cada lunes en el móvil"], "seguridad": ["Certificado SSL y redirección 301 de http a https, con HSTS activado", "Cabeceras de seguridad: Content Security Policy y X-Frame-Options", "Rate limiting y honeypot en el formulario", "Valida y sanea todo lo que entra por el formulario, en el servidor", "Las API keys, en variables de entorno y nunca en el código", "Quita los comentarios del código antes de hacer el deploy", "Dependencias y plugins siempre actualizados", "Backups automáticos diarios, guardados fuera de tu servidor", "Monitorización de caída y de cambios, con aviso al móvil", "Busca “site:” seguido de tu dominio en Google"]};
+  var MONTA = {"chatgpt": ["Abre el robots.txt a GPTBot, ClaudeBot y PerplexityBot", "Revisa el firewall de Cloudflare o de tu hosting", "Que el contenido esté en el HTML y no dependa de JavaScript", "Da de alta tu web en Bing Webmaster Tools", "Activa IndexNow", "Añade el esquema LocalBusiness con nombre, dirección, teléfono y redes", "Pon un llms.txt en la raíz con un resumen de quién eres y tus páginas clave", "Preguntas clave contestadas en la primera frase, con su esquema FAQPage", "Una página sobre mí con tu nombre real, a qué te dedicas y dónde trabajas", "El mismo nombre, dirección y teléfono en tu web, en Google y en los directorios"], "rapida": ["Imágenes en AVIF o WebP, a varios tamaños con srcset", "Precarga la imagen principal con fetchpriority high", "Carga diferida en todo lo que no se ve al entrar", "Pon ancho y alto en cada imagen", "Las fuentes en tu propio servidor, solo los pesos que uses y con font-display swap", "El CSS crítico dentro del HTML y el resto después", "El JavaScript con defer y fuera el que no uses", "Fuera los scripts de terceros que no aportan nada", "Caché larga en las cabeceras y sírvela desde un CDN", "Mídelo en PageSpeed en móvil, no en escritorio"], "visitas": ["Una frase arriba del todo que diga qué haces y para quién", "Un titular que hable del problema del cliente, no de ti", "Un solo botón principal y que se vea sin bajar", "Preguntas frecuentes con las dudas reales de tus clientes", "Tus reseñas de Google a la vista", "Un formulario de captación que valida el lead", "Que en el móvil se entienda todo sin tener que bajar", "Una página para cada servicio, no todo junto", "Los textos con las palabras que busca tu cliente en Google", "Lo que te diferencia de tu competencia, dicho bien claro"], "ideas": ["Las 10 preguntas que más te repiten tus clientes", "Lo mismo, sacado de tus chats de WhatsApp", "Las preguntas que frenan la compra, separadas", "Un guion de reel de 30 segundos por pregunta", "Cinco ganchos distintos para cada guion", "Un post de texto por pregunta", "Un carrusel de 5 diapositivas por pregunta", "El calendario de las dos semanas", "Las dudas que hacen que no te compren, respondidas", "De un guion, cuatro contenidos"], "ia": ["Que tu portada diga qué haces y en qué ciudad, con esas palabras", "Una página por cada servicio, con la ciudad", "Tu nombre, dirección y teléfono, iguales en todas partes", "La ficha de tu negocio escondida en el código de la web", "Pide reseñas que digan qué haces y dónde", "Contesta todas tus reseñas nombrando el servicio", "Tu ficha de Google, completa al cien por cien", "Date de alta en los directorios que leen las IA", "Sal en la prensa y en las webs de tu ciudad", "Que otros negocios te nombren en su web"], "presupuesto": ["Rehaz tu presupuesto entero con las 5 cosas", "Tres opciones en vez de un solo precio", "Qué incluye y qué no, con palabras que entienda", "Las fechas: cuándo empiezas y cuándo lo entregas", "Hasta cuándo vale el precio", "El siguiente paso, bien claro", "Pásalo a un PDF listo para enviar", "El mensaje para mandarlo", "El seguimiento si en 3 días no contesta", "Recupera los presupuestos que se quedaron en ya te diré algo"], "tareas": ["Las facturas que te llegan a Gmail se guardan solas en Drive", "La IA lee cada factura en PDF y la apunta en un Excel", "Le haces una foto a un ticket y la IA lo apunta en tu hoja de gastos", "Rellenas cuatro datos en un formulario y sale el presupuesto en PDF con tu logo", "Cada presupuesto aceptado crea solo la tarea en tu gestor de tareas", "Los papeles de cada cliente nuevo se ordenan solos en su carpeta de Drive", "Te llega un aviso cuando una factura tuya lleva 30 días sin cobrar", "La IA transcribe tus reuniones y te deja un resumen con las tareas de cada uno", "Cada lunes te llega al móvil un informe con las ventas de la semana", "A fin de mes, las facturas se juntan en una carpeta y a tu gestoría le llega un correo con todo"], "automatiza": ["Un webhook del formulario de tu web a un bot de Telegram", "Cada contacto nuevo, directo a Google Sheets con Apps Script", "Un agente de IA en la API de WhatsApp Business", "Recordatorios de citas por WhatsApp, 24 horas antes", "Seguimiento a los 3 días si el presupuesto no tiene respuesta", "Petición de reseña al día siguiente del servicio", "Reactivación del cliente que lleva dos meses sin volver", "La IA lee tu Gmail y le pone etiqueta a cada correo", "Borradores de respuestas hechos con IA en Gmail", "Un informe cada lunes en el móvil"], "seguridad": ["Certificado SSL y redirección 301 de http a https, con HSTS activado", "Cabeceras de seguridad: Content Security Policy y X-Frame-Options", "Rate limiting y honeypot en el formulario", "Valida y sanea todo lo que entra por el formulario, en el servidor", "Las API keys, en variables de entorno y nunca en el código", "Quita los comentarios del código antes de hacer el deploy", "Dependencias y plugins siempre actualizados", "Backups automáticos diarios, guardados fuera de tu servidor", "Monitorización de caída y de cambios, con aviso al móvil", "Busca “site:” seguido de tu dominio en Google"]};
   var slug = location.pathname.replace(/^\/(form\/?)?|\/$/g, "");
   var recurso = Object.prototype.hasOwnProperty.call(RECURSOS, slug) ? slug : null;
   var fijo = Object.prototype.hasOwnProperty.call(CAMINOS, slug) ? slug : null;
   if (recurso === "video") { fijo = "mapa"; var tw = document.querySelector("[data-tambien-web]"); if (tw) tw.hidden = true; }
   if (recurso && Object.prototype.hasOwnProperty.call(MONTA, recurso)) { var sn = document.querySelector("[data-sin-negocio]"); if (sn) sn.hidden = false; }
   var montaOn = !!recurso && Object.prototype.hasOwnProperty.call(MONTA, recurso);
+  var nuevo = !!recurso && recurso !== "video";
+  var vale = null, nombreHecho = "", completando = false;
   var BOTON_REC = recurso === "video" ? "Ver el vídeo" : recurso && PORTADA[recurso] ? PORTADA[recurso][3] : "Ver mi recurso";
   if (recurso && PORTADA[recurso]) {
     var pt = PORTADA[recurso], h1s = document.querySelectorAll("#t-hero span");
@@ -724,9 +748,26 @@ h1 span{display:block}
   var id = null;
   try { id = localStorage.getItem("fr_id"); } catch (e) {}
   if (!id) { id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now(); try { localStorage.setItem("fr_id", id); } catch (e) {} }
-
+  var ph = null;
+  if (nuevo) {
+    try {
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify reset get_distinct_id get_session_id get_session_replay_url set_config startSessionRecording stopSessionRecording sessionRecordingStarted opt_in_capturing opt_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      window.posthog.init(CLAVE, {
+        api_host: "https://digitalbiel.com/ingest", ui_host: "https://eu.posthog.com",
+        persistence: "memory", person_profiles: "identified_only", bootstrap: { distinctID: id },
+        autocapture: false, capture_pageview: false, capture_pageleave: false, disable_surveys: true,
+        session_recording: { maskAllInputs: true, recordCrossOriginIframes: false }
+      });
+      ph = window.posthog;
+    } catch (e) { ph = null; }
+  }
+  function sesionPh() {
+    try { var p = ph && window.posthog, s = p && p.__loaded && p.get_session_id(); return typeof s === "string" && /^[0-9A-Za-z-]{16,64}$/.test(s) ? s : ""; } catch (e) { return ""; }
+  }
   function evento(nombre, extra) {
     var props = { $process_person_profile: false, $current_url: location.href, $host: location.host, $pathname: location.pathname, $referrer: ref || "$direct", canal: canal, pagina: "form", recurso: recurso || "ninguno" };
+    var ses = sesionPh();
+    if (ses) props.$session_id = ses;
     for (var k in extra) props[k] = extra[k];
     var cuerpo = JSON.stringify({ api_key: CLAVE, event: nombre, distinct_id: id, properties: props, timestamp: new Date().toISOString() });
     try { if (navigator.sendBeacon && navigator.sendBeacon(ANALITICA, cuerpo)) return; } catch (e) {}
@@ -741,6 +782,15 @@ h1 span{display:block}
     test.querySelector("[data-datos-t]").textContent = "Último paso";
     test.querySelector("[data-form] button[type=submit]").textContent = BOTON_REC;
   }
+  if (nuevo) {
+    test.querySelector("[data-datos-t]").textContent = "Rellena tus datos y te salen al momento";
+    test.querySelector("[data-campo-negocio]").hidden = true;
+    test.querySelector("[data-fila-email]").classList.add("fila-1");
+    test.querySelector("#f-email").required = true;
+    test.querySelector("label[for=f-email] small").textContent = "";
+    document.querySelector("[data-legal-grabo]").hidden = false;
+    document.querySelector(".debajo").textContent = "Tardas 20 segundos y te salen aquí mismo.";
+  }
   if (recurso === "cuaderno") {
     CONSENTIMIENTO = "Acepto la política de privacidad y recibir por email el cuaderno y mis próximos vídeos.";
     test.querySelector("label[for=f-email] small").textContent = "(te mando el cuaderno aquí)";
@@ -754,13 +804,14 @@ h1 span{display:block}
   var trozosEl = test.querySelector("[data-trozos]"), cuenta = test.querySelector("[data-cuenta]"), atras = test.querySelector("[data-atras]");
   function ponerCamino(c) {
     resp.camino = c;
-    ORDEN = ["sector"].concat(fijo ? [] : ["camino"], CAMINOS[c], montaOn ? ["monta"] : [], ["datos"]);
+    ORDEN = ["sector"].concat(fijo ? [] : ["camino"], CAMINOS[c], montaOn ? ["monta"] : [], nuevo ? [] : ["datos"]);
     trozosEl.textContent = "";
     for (var i = 0; i < ORDEN.length; i++) trozosEl.appendChild(document.createElement("i"));
   }
   ponerCamino(fijo || "mapa");
   if (!fijo) delete resp.camino;
   pasos[ORDEN[0]].hidden = false;
+  if (nuevo) { pasos[ORDEN[0]].hidden = true; pasos.datos.hidden = false; test.querySelector(".barra").hidden = true; }
   function barra(n) {
     var trozos = trozosEl.children;
     for (var i = 0; i < trozos.length; i++) trozos[i].classList.toggle("on", i <= n);
@@ -770,6 +821,7 @@ h1 span{display:block}
   barra(0);
 
   function ir(n, enfocar) {
+    if (nuevo && vale && n >= ORDEN.length) return completar();
     PREG.concat(["monta", "datos"]).forEach(function (k) { pasos[k].hidden = true; });
     actual = n;
     var p = pasos[ORDEN[n]];
@@ -796,7 +848,7 @@ h1 span{display:block}
         if (k === "sector") { pasos.sector.querySelector("[data-sector-otro]").hidden = true; delete resp.sector_otro; }
         if (k === "sector" && b.getAttribute("data-v") === "sinnegocio") {
           resp.sector = "sinnegocio"; resp.camino = "nada";
-          ORDEN = ["sector", "aprende", "datos"];
+          ORDEN = nuevo ? ["sector", "aprende"] : ["sector", "aprende", "datos"];
           trozosEl.textContent = "";
           for (var j = 0; j < ORDEN.length; j++) trozosEl.appendChild(document.createElement("i"));
           evento("form_paso", { paso: 1, pregunta: "sector", respuesta: "sinnegocio", camino: "nada" });
@@ -974,16 +1026,21 @@ h1 span{display:block}
     if (!nombre) return avisoForm("falta_nombre", "Escribe tu nombre.", form.elements.nombre);
     if (!telBueno(tel)) return avisoForm("telefono_mal", "Revisa el teléfono, pon uno en el que te pueda escribir.", form.elements.telefono);
     if (recurso === "cuaderno" && !correo) return avisoForm("falta_email", "Escribe tu email: el cuaderno te llega ahí.", form.elements.email);
-    if (correo && !/^[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}$/.test(correo)) return avisoForm("email_mal", recurso === "cuaderno" ? "Revisa el email." : "Revisa el email, o déjalo en blanco.", form.elements.email);
+    if (nuevo && !correo) return avisoForm("falta_email", "Escribe tu email.", form.elements.email);
+    if (correo && !/^[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}$/.test(correo)) return avisoForm("email_mal", nuevo ? "Revisa el email." : "Revisa el email, o déjalo en blanco.", form.elements.email);
     correoEnviado = correo;
     if (!form.elements.consentimiento.checked) return avisoForm("sin_casilla", "Marca la casilla para poder enviarlo.", form.querySelector("[data-consent]"));
-    if (!resp.camino) return ir(ORDEN.indexOf("camino"), true);
-    for (var i = 0; i < ORDEN.length - 1; i++) if (ORDEN[i] !== "camino" && !resp[ORDEN[i]]) return ir(i, true);
-    var datos = { nombre: nombre, telefono: tel, email: correo, negocio: form.elements.negocio.value.trim(), sector: resp.sector, sector_otro: resp.sector_otro || "", canal: canal,
+    if (!nuevo && !resp.camino) return ir(ORDEN.indexOf("camino"), true);
+    if (!nuevo) for (var i = 0; i < ORDEN.length - 1; i++) if (ORDEN[i] !== "camino" && !resp[ORDEN[i]]) return ir(i, true);
+    var datos = nuevo ? { nombre: nombre, telefono: tel, email: correo, canal: canal, consentimiento: true, consentimiento_texto: CONSENTIMIENTO,
+      website: form.elements.website.value, recurso: recurso } : { nombre: nombre, telefono: tel, email: correo, negocio: form.elements.negocio.value.trim(), sector: resp.sector, sector_otro: resp.sector_otro || "", canal: canal,
       consentimiento: true, consentimiento_texto: CONSENTIMIENTO, website: form.elements.website.value, camino: resp.camino };
-    CAMINOS[resp.camino].forEach(function (k) { datos[k] = resp[k]; });
-    if (recurso) datos.recurso = recurso;
-    if (montaOn && resp.camino !== "nada" && resp.monta && resp.monta.length) datos.monta = resp.monta;
+    if (nuevo) { var ses = sesionPh(); if (ses) datos.sesion = ses; }
+    else {
+      CAMINOS[resp.camino].forEach(function (k) { datos[k] = resp[k]; });
+      if (recurso) datos.recurso = recurso;
+      if (montaOn && resp.camino !== "nada" && resp.monta && resp.monta.length) datos.monta = resp.monta;
+    }
 
     enviando = true;
     err.hidden = true;
@@ -1019,13 +1076,37 @@ h1 span{display:block}
       evento("form_error", { motivo: String(x && x.name ? x.name : x).slice(0, 60), paso: "enviar", camino: resp.camino || "" });
       if (x === "422:nombre") return aviso("Revisa tu nombre.", form.elements.nombre);
       if (x === "422:telefono") return aviso("Revisa el teléfono, pon uno en el que te pueda escribir.", form.elements.telefono);
-      if (x === "422:email") return aviso("Revisa el email, o déjalo en blanco.", form.elements.email);
+      if (x === "422:email") return aviso(nuevo ? "Revisa el email." : "Revisa el email, o déjalo en blanco.", form.elements.email);
       if (x === "422:consentimiento") return aviso("Marca la casilla para poder enviarlo.", form.querySelector("[data-consent]"));
       if (x === 422 || String(x).indexOf("422:") === 0) return aviso("Revisa tu nombre y tu teléfono.", form.elements.nombre);
       aviso(x === 429 ? "Ahora mismo entra mucha gente a la vez. Pulsa otra vez en un minuto." : "No ha llegado a enviarse. Pulsa otra vez el botón.");
     };
     var listo = function (r) {
       if (!r || r.ok !== true) return fallo(500);
+      if (nuevo) {
+        if (typeof r.vale !== "string" || !r.recurso) return fallo(500);
+        var arriba = document.querySelector("[data-rec-arriba]"), dentro = arriba.querySelector("[data-rec-dentro]");
+        if (!pintarRecurso(dentro, r.recurso)) return fallo(500);
+        vale = r.vale; nombreHecho = nombre.split(" ")[0];
+        var h3 = dentro.querySelector("h3"), av = nodo("p", "rec-aviso"), ancla = nodo("a", "", "¿Quieres que te lo monte yo? Mira abajo");
+        ancla.href = "#monte";
+        ancla.addEventListener("click", function () { evento("cta_click", { donde: "rec_monte" }); });
+        av.appendChild(ancla);
+        if (h3 && h3.nextSibling) dentro.insertBefore(av, h3.nextSibling); else dentro.appendChild(av);
+        arriba.hidden = false;
+        test.querySelector("[data-regalo]").hidden = true;
+        document.querySelector(".portada .sub").hidden = true;
+        document.querySelector(".debajo").hidden = true;
+        pasos.datos.hidden = true;
+        test.querySelector("[data-monte]").hidden = false;
+        test.querySelector(".barra").hidden = false;
+        ponerCamino(fijo || "mapa"); if (!fijo) delete resp.camino;
+        actual = 0; pasos[ORDEN[0]].hidden = false; barra(0);
+        enviando = false; boton.removeAttribute("aria-busy"); boton.textContent = BOTON;
+        evento("form_enviado", { paso: "datos" });
+        arriba.scrollIntoView({ block: "start", behavior: "auto" });
+        return;
+      }
       var hecho = test.querySelector("[data-hecho]");
       hecho.querySelector("[data-quien]").textContent = ", " + nombre.split(" ")[0];
       var sirve = r.encaja !== false || !!r.parte;
@@ -1065,6 +1146,64 @@ h1 span{display:block}
     };
     enviar().then(listo, fallo);
   });
+
+  
+  var monteErr = test.querySelector("[data-monte-err]");
+  function completar() {
+    if (completando || !vale) return;
+    completando = true;
+    PREG.concat(["monta", "datos"]).forEach(function (k) { pasos[k].hidden = true; });
+    monteErr.hidden = true;
+    cuenta.textContent = "Enviando…";
+    var datos = { vale: vale, sector: resp.sector, camino: resp.camino };
+    if (resp.sector === "otro") datos.sector_otro = resp.sector_otro || "";
+    CAMINOS[resp.camino].forEach(function (k) { datos[k] = resp[k]; });
+    if (montaOn && resp.camino !== "nada" && resp.monta && resp.monta.length) datos.monta = resp.monta;
+    dbApi("completar", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { s: r.status, d: d }; }); })
+      .then(function (x) {
+        completando = false;
+        if (x.s === 200 && x.d && x.d.ok) return finMonte(x.d);
+        if (x.s === 409) return finMonte({ ok: true, yaEstaba: true });
+        throw x.s;
+      })
+      .catch(function (e) {
+        completando = false;
+        evento("form_error", { motivo: "completar:" + String(e).slice(0, 40), paso: "completar", camino: resp.camino || "" });
+        monteErr.querySelector(".err").textContent = e === 429 ? "Ahora mismo entra mucha gente a la vez. Pulsa otra vez en un minuto." : "No ha llegado a enviarse. Pulsa otra vez.";
+        monteErr.querySelector(".err").hidden = false;
+        monteErr.hidden = false;
+      });
+  }
+  test.querySelector("[data-monte-otra]").addEventListener("click", completar);
+  function finMonte(r) {
+    var hecho = test.querySelector("[data-hecho]"), n = nombreHecho;
+    var llama = !r.yaEstaba && (r.encaja !== false || !!r.parte);
+    test.querySelector("[data-monte]").hidden = true;
+    test.querySelector(".barra").hidden = true;
+    monteErr.hidden = true;
+    var t = hecho.querySelector("[data-hecho-t]");
+    if (!llama) {
+      hecho.querySelectorAll("[data-con-agenda], [data-sin-agenda], [data-whatsapp]").forEach(function (x) { x.hidden = true; });
+      t.textContent = r.yaEstaba ? "Ya me lo habías mandado, " + n + "." : "Gracias, " + n + ". Los prompts de arriba son tuyos.";
+    } else {
+      var conAg = !!(AGENDA || r.agenda);
+      t.textContent = (r.parte ? "Podemos empezar por una parte, " : "Te lo puedo montar, ") + n + ". " + (conAg ? "Elige hora." : "Te escribo hoy.");
+      hecho.querySelectorAll(conAg ? "[data-sin-agenda]" : "[data-con-agenda]").forEach(function (x) { x.hidden = true; });
+      if (r.agenda && typeof r.agenda.vale === "string") agendaPropia(hecho, r.agenda, n);
+      else if (AGENDA) googleAgenda(hecho);
+      hecho.querySelectorAll("[data-whatsapp]").forEach(function (a) {
+        a.href = "https://wa.me/34684408856?text=" + encodeURIComponent("Hola Biel, soy " + n + ". Me he llevado tus prompts y quiero que me lo montes.");
+        a.addEventListener("click", function () { evento("form_whatsapp", {}); });
+      });
+    }
+    hecho.hidden = false;
+    var props = { camino: resp.camino, encaja: r.encaja !== false, parte: r.parte || "", paso: "completar" };
+    CAMINOS[resp.camino].forEach(function (k) { props[k] = resp[k]; });
+    evento("form_completado", props);
+    test.scrollIntoView({ block: "start", behavior: "auto" });
+    hecho.focus({ preventScroll: true });
+  }
 
   
   function googleAgenda(hecho) {
