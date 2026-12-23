@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-1YMUwUhTHFg4KbNJv0FqkSzzx7QxJxnHYaalU1SZyow=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-+m33ShN57Kzczr1EtfHQJqTyX7DksIvd3sLmhqQncYo=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pide tu llamada con Biel Torner</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -110,10 +110,7 @@ h1 span{display:block}
 .btn:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
 .btn[aria-busy=true]{cursor:progress;background:var(--azul-osc)}
 .form .btn{width:100%}
-.legal-f{font-size:13.5px;line-height:1.45;color:var(--tinta3);text-align:center}
-.legal-f a{color:var(--tinta2);text-underline-offset:2px}
 .trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.debajo{max-width:600px;margin:14px auto 0;font-size:14.5px;color:var(--tinta2);text-align:center}
 
 
 .hecho{text-align:center}
@@ -534,7 +531,6 @@ h1 span{display:block}
             <label class="consent" data-consent><input type="checkbox" name="consentimiento" required><span class="caja" aria-hidden="true"></span><span>Acepto la política de privacidad.</span></label>
             <p class="err" role="alert" hidden></p>
             <button class="btn" type="submit">Ver horas libres</button>
-            <p class="legal-f">Responsable: Biel Torner. Uso tus datos solo para darte lo que pides y preparar la llamada. No se los paso a nadie.<span data-legal-grabo hidden> Para mejorar esta página se graba cómo se usa, sin lo que escribes en los campos.</span> <a href="https://digitalbiel.com/politica-privacidad/" target="_blank" rel="noopener">Política de privacidad</a></p>
             <input class="trampa" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           </form>
         </div>
@@ -566,7 +562,6 @@ h1 span{display:block}
           <div class="mapa-video" data-mapa-video hidden><h3></h3></div>
         </div>
       </div>
-      <p class="debajo">Menos de un minuto. Casi todo es tocar una respuesta.</p>
     </div>
   </section>
 
@@ -798,8 +793,6 @@ h1 span{display:block}
     test.querySelector("[data-fila-email]").classList.add("fila-1");
     test.querySelector("#f-email").required = true;
     test.querySelector("label[for=f-email] small").textContent = "";
-    document.querySelector("[data-legal-grabo]").hidden = false;
-    document.querySelector(".debajo").textContent = "Tardas 20 segundos. Pon bien tu correo, que es donde te llega.";
   }
   if (recurso === "cuaderno") {
     CONSENTIMIENTO = "Acepto la política de privacidad y recibir por email el cuaderno y mis próximos vídeos.";
@@ -938,7 +931,7 @@ h1 span{display:block}
     f.hidden = false;
     var vv = test.querySelector("[data-v-video]");
     vv.hidden = true;
-    document.querySelector(".debajo").hidden = false;
+    
     if (!esMapa) { boton.textContent = BOTON = recurso ? BOTON_REC : "Ver horas libres"; return; }
     var si = resp.factura !== "menos10", parte = parteDe(resp);
     v.querySelector("[data-v-t]").textContent = si ? "Sí, encaja en tu empresa."
@@ -954,7 +947,7 @@ h1 span{display:block}
       if (!vv.querySelector("iframe")) video(vv, "https://www.youtube-nocookie.com/embed/7Bp5oje2Pj0?rel=0&playsinline=1", "Cómo conseguir más clientes con IA en automático (Método MAPA)");
       vv.hidden = false;
     }
-    document.querySelector(".debajo").hidden = f.hidden;
+    
     evento("mapa_veredicto", { encaja: si, parte: parte || "", factura: resp.factura });
   }
   var jordi = document.querySelector("[data-jordi]");
@@ -1110,7 +1103,7 @@ h1 span{display:block}
         if (typeof r.vale !== "string") {
           arriba.hidden = false; test.hidden = true;
           document.querySelector(".portada .sub").hidden = true;
-          document.querySelector(".debajo").hidden = true;
+          
           enviando = false; boton.removeAttribute("aria-busy"); boton.textContent = BOTON;
           arriba.scrollIntoView({ block: "start", behavior: "auto" });
           return;
@@ -1124,7 +1117,7 @@ h1 span{display:block}
         arriba.hidden = false;
         test.querySelector("[data-regalo]").hidden = true;
         document.querySelector(".portada .sub").hidden = true;
-        document.querySelector(".debajo").hidden = true;
+        
         pasos.datos.hidden = true;
         test.querySelector("[data-monte]").hidden = false;
         test.querySelector(".barra").hidden = false;
@@ -1164,7 +1157,7 @@ h1 span{display:block}
       pasos.datos.hidden = true;
 
       test.querySelector(".barra").hidden = true;
-      document.querySelector(".debajo").hidden = true;
+      
       hecho.hidden = false;
       var props = { camino: resp.camino, encaja: r.encaja !== false, parte: r.parte || "" };
       CAMINOS[resp.camino].forEach(function (k) { props[k] = resp[k]; });
