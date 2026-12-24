@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-+m33ShN57Kzczr1EtfHQJqTyX7DksIvd3sLmhqQncYo=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-hjb+RkH6DqGKae2mueUAASL/8rKOjCJ9khz3qY5Zyfk=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pide tu llamada con Biel Torner</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -155,7 +155,7 @@ h1 span{display:block}
 
 .rec-caja{padding-top:8px}
 .rec-caja .rec{margin-top:0}
-.rec-aviso{margin:10px 0 0;text-align:center;font-size:15.5px}
+.rec-aviso{margin:10px 0 0;text-align:center;font-size:15.5px;white-space:pre-line}
 .rec-aviso a{color:var(--azul-osc);font-weight:600;text-underline-offset:3px}
 .monte{margin:2px 0 14px;text-align:center}
 .monte h2{margin:0;font-size:clamp(1.45rem,5.6vw,1.9rem);line-height:1.15}
@@ -365,7 +365,7 @@ h1 span{display:block}
 
       <div class="test rec-caja" data-rec-arriba hidden><div class="rec" data-rec-dentro></div></div>
       <div class="test" data-test id="monte">
-        <div class="monte" data-monte hidden><h2>¿Quieres que te lo monte yo?</h2><p>Contesta unas preguntas rápidas y te digo si lo puedo hacer en tu negocio. Si encaja, eliges hora para una llamada conmigo.</p></div>
+        <div class="monte" data-monte hidden><h2>¿Prefieres que te lo haga yo?</h2><p>Responde este formulario.</p></div>
         <div class="regalo" data-regalo hidden><p><b data-regalo-t></b>Contesta unas preguntas rápidas y te lo mando a tu correo.</p></div>
         <div class="barra">
           <button class="atras" type="button" data-atras hidden>Atrás</button>
@@ -1094,10 +1094,10 @@ h1 span{display:block}
         var arriba = document.querySelector("[data-rec-arriba]"), dentro = arriba.querySelector("[data-rec-dentro]");
         var correo = form.elements.email.value.trim();
         dentro.textContent = "";
-        dentro.appendChild(nodo("h3", "", r.repetido ? "Ya te lo mandé" : "Te lo he mandado a tu correo"));
-        dentro.appendChild(nodo("p", "rec-aviso", r.repetido ? "Con este correo o este teléfono ya me lo pediste, y te lo mandé entonces. Busca un correo de Biel Torner, también en spam o en promociones."
+        dentro.appendChild(nodo("h3", "", r.repetido ? "Ya te lo había mandado" : "Ya lo tienes en tu correo"));
+        dentro.appendChild(nodo("p", "rec-aviso", r.repetido ? "Me lo pediste antes con este correo o este teléfono.\nBusca un correo de Biel Torner, también en spam o en promociones."
           : r.enviado === false ? "Ha fallado el envío, pero tengo tus datos y te lo mando yo en cuanto lo vea."
-          : "Lo tienes en " + correo + ". Si en un par de minutos no lo ves, busca en spam o en promociones."));
+          : "Te lo he mandado a " + correo + ".\nSi no lo ves, mira en spam o en promociones."));
         dentro.hidden = false;
         evento(r.repetido ? "recurso_repetido" : "recurso_entregado", { por: "correo" });
         if (typeof r.vale !== "string") {
@@ -1109,11 +1109,6 @@ h1 span{display:block}
           return;
         }
         vale = r.vale; nombreHecho = nombre.split(" ")[0];
-        var h3 = dentro.querySelector("h3"), av = nodo("p", "rec-aviso"), ancla = nodo("a", "", "¿Quieres que te lo monte yo? Mira abajo");
-        ancla.href = "#monte";
-        ancla.addEventListener("click", function () { evento("cta_click", { donde: "rec_monte" }); });
-        av.appendChild(ancla);
-        dentro.appendChild(av);   // debajo de la frase del correo
         arriba.hidden = false;
         test.querySelector("[data-regalo]").hidden = true;
         document.querySelector(".portada .sub").hidden = true;
