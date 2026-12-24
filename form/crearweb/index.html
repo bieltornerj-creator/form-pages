@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-hjb+RkH6DqGKae2mueUAASL/8rKOjCJ9khz3qY5Zyfk=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-F2lDGKekizrwqlHkwuWnpWrd5Wck8mfGtbH3WflBY5U=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pide tu llamada con Biel Torner</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -447,12 +447,37 @@ h1 span{display:block}
             <button class="op" type="button" data-v="nada">Sí, pero no me trae clientes</button>
           </div>
         </div>
+        <div class="paso" data-paso="para" hidden>
+          <h2>¿Para quién es la web?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="negocio">Para mi negocio</button>
+            <button class="op" type="button" data-v="cliente">Para un cliente, hago webs</button>
+            <button class="op" type="button" data-v="sinnegocio">Aún no tengo negocio</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="punto" hidden>
+          <h2>¿En qué punto está tu web?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="notengo">Aún no la tengo</button>
+            <button class="op" type="button" data-v="haciendo">La estoy haciendo yo</button>
+            <button class="op" type="button" data-v="publicada">Ya está publicada, pero no me trae clientes</button>
+            <button class="op" type="button" data-v="vieja">Está vieja</button>
+          </div>
+        </div>
         <div class="paso" data-paso="quiere" hidden>
           <h2>¿Qué quieres que haga tu web?</h2>
           <div class="ops">
             <button class="op" type="button" data-v="google">Que me encuentren en Google y en las IA</button>
             <button class="op" type="button" data-v="citas">Que me pidan cita o presupuesto solos</button>
             <button class="op" type="button" data-v="las2">Las dos cosas</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="cuando" hidden>
+          <h2>¿Cuándo la quieres lista?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="mes">Este mes</button>
+            <button class="op" type="button" data-v="dosmeses">En uno o dos meses</button>
+            <button class="op" type="button" data-v="nose">Aún no lo sé</button>
           </div>
         </div>
         <div class="paso" data-paso="tambien" hidden>
@@ -679,7 +704,7 @@ h1 span{display:block}
     auto: ["procesos", "tiempo", "urgencia", "decide"],
     nada: ["aprende"]
   };
-  var PREG = ["sector", "camino", "preocupa", "contactos", "captais", "factura", "tieneweb", "quiere", "tambien", "urgencia", "decide", "procesos", "tiempo", "aprende"];
+  var PREG = ["sector", "camino", "preocupa", "contactos", "captais", "factura", "tieneweb", "quiere", "tambien", "urgencia", "decide", "procesos", "tiempo", "aprende", "para", "punto", "cuando"];
   var ORDEN = ["sector", "camino"].concat(CAMINOS.mapa, ["datos"]);
   var RECURSOS = {
     apify: ["Te paso el prompt para sacar clientes con Apify.", "Aquí tienes el prompt de Apify.", "Copiar el prompt"],
@@ -741,6 +766,7 @@ h1 span{display:block}
     var bd = document.querySelector(".banda"); if (bd) bd.hidden = true;
   }
   if (recurso && recurso !== "video") CAMINOS = { mapa: ["preocupa", "factura"], web: ["tieneweb"], auto: ["procesos"], nada: ["aprende"] };
+  if (recurso === "lanzarweb") { CAMINOS.lanza = ["para", "punto", "quiere", "cuando"]; fijo = "lanza"; }
 
   var q = new URLSearchParams(location.search);
   var o = (q.get("o") || q.get("src") || q.get("utm_source") || "").toLowerCase();
@@ -807,14 +833,14 @@ h1 span{display:block}
   var trozosEl = test.querySelector("[data-trozos]"), cuenta = test.querySelector("[data-cuenta]"), atras = test.querySelector("[data-atras]");
   function ponerCamino(c) {
     resp.camino = c;
-    ORDEN = ["sector"].concat(fijo ? [] : ["camino"], CAMINOS[c], montaOn ? ["monta"] : [], nuevo ? [] : ["datos"]);
+    ORDEN = (c === "lanza" ? [] : ["sector"]).concat(fijo ? [] : ["camino"], CAMINOS[c], montaOn ? ["monta"] : [], nuevo ? [] : ["datos"]);
     trozosEl.textContent = "";
     for (var i = 0; i < ORDEN.length; i++) trozosEl.appendChild(document.createElement("i"));
   }
   ponerCamino(fijo || "mapa");
   if (!fijo) delete resp.camino;
   pasos[ORDEN[0]].hidden = false;
-  if (nuevo) { pasos[ORDEN[0]].hidden = true; pasos.datos.hidden = false; test.querySelector(".barra").hidden = true; }
+  if (nuevo) { pasos[ORDEN[0]].hidden = true; pasos.sector.hidden = true; pasos.datos.hidden = false; test.querySelector(".barra").hidden = true; }
   function barra(n) {
     var trozos = trozosEl.children;
     for (var i = 0; i < trozos.length; i++) trozos[i].classList.toggle("on", i <= n);
@@ -862,6 +888,10 @@ h1 span{display:block}
         if (k === "sector" && resp.camino === "nada") { ponerCamino(fijo || "mapa"); if (!fijo) delete resp.camino; }
         if (k === "camino") ponerCamino(b.getAttribute("data-v"));
         else resp[k] = b.getAttribute("data-v");
+        if (k === "para") {
+          ponerCamino("lanza");
+          if (resp.para !== "negocio") { ORDEN = ["para"]; trozosEl.textContent = ""; trozosEl.appendChild(document.createElement("i")); }
+        }
         var n = ORDEN.indexOf(k);
         evento("form_paso", { paso: n + 1, pregunta: k, respuesta: resp[k], camino: resp.camino || "" });
         if (n === 0) empezar().catch(function () {});
@@ -1094,7 +1124,7 @@ h1 span{display:block}
         var arriba = document.querySelector("[data-rec-arriba]"), dentro = arriba.querySelector("[data-rec-dentro]");
         var correo = form.elements.email.value.trim();
         dentro.textContent = "";
-        dentro.appendChild(nodo("h3", "", r.repetido ? "Ya te lo había mandado" : "Ya lo tienes en tu correo"));
+        dentro.appendChild(nodo("h3", "", r.repetido ? "Ya te lo había mandado" : r.enviado === false ? "Tengo tus datos" : "Ya lo tienes en tu correo"));
         dentro.appendChild(nodo("p", "rec-aviso", r.repetido ? "Me lo pediste antes con este correo o este teléfono.\nBusca un correo de Biel Torner, también en spam o en promociones."
           : r.enviado === false ? "Ha fallado el envío, pero tengo tus datos y te lo mando yo en cuanto lo vea."
           : "Te lo he mandado a " + correo + ".\nSi no lo ves, mira en spam o en promociones."));
@@ -1171,7 +1201,8 @@ h1 span{display:block}
     PREG.concat(["monta", "datos"]).forEach(function (k) { pasos[k].hidden = true; });
     monteErr.hidden = true;
     cuenta.textContent = "Enviando…";
-    var datos = { vale: vale, sector: resp.sector, camino: resp.camino };
+    var datos = { vale: vale, camino: resp.camino };
+    if (resp.camino !== "lanza") datos.sector = resp.sector;
     if (resp.sector === "otro") datos.sector_otro = resp.sector_otro || "";
     CAMINOS[resp.camino].forEach(function (k) { datos[k] = resp[k]; });
     if (montaOn && resp.camino !== "nada" && resp.monta && resp.monta.length) datos.monta = resp.monta;
@@ -1201,10 +1232,10 @@ h1 span{display:block}
     var t = hecho.querySelector("[data-hecho-t]");
     if (!llama) {
       hecho.querySelectorAll("[data-con-agenda], [data-sin-agenda], [data-whatsapp]").forEach(function (x) { x.hidden = true; });
-      t.textContent = r.yaEstaba ? "Ya me lo habías mandado, " + n + "." : "Gracias, " + n + ". Los prompts de arriba son tuyos.";
+      t.textContent = r.yaEstaba ? "Ya me lo habías mandado, " + n + "." : "Gracias, " + n + ". Los prompts ya los tienes en tu correo.";
     } else {
       var conAg = !!(AGENDA || r.agenda);
-      t.textContent = (r.parte ? "Podemos empezar por una parte, " : "Te lo puedo montar, ") + n + ". " + (conAg ? "Elige hora." : "Te escribo hoy.");
+      t.textContent = (r.parte ? "Podemos empezar por una parte, " : resp.camino === "lanza" ? "Te lo puedo hacer yo, " : "Te lo puedo montar, ") + n + ". " + (conAg ? "Elige hora." : "Te escribo hoy.");
       hecho.querySelectorAll(conAg ? "[data-sin-agenda]" : "[data-con-agenda]").forEach(function (x) { x.hidden = true; });
       if (r.agenda && typeof r.agenda.vale === "string") agendaPropia(hecho, r.agenda, n);
       else if (AGENDA) googleAgenda(hecho);
