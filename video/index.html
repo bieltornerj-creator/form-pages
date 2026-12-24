@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-F2lDGKekizrwqlHkwuWnpWrd5Wck8mfGtbH3WflBY5U=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-XYY+BAI5/vCdWw2jXfknqdzd6iwbKQ3Sa/7wRd8nfEI=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pide tu llamada con Biel Torner</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -766,7 +766,17 @@ h1 span{display:block}
     var bd = document.querySelector(".banda"); if (bd) bd.hidden = true;
   }
   if (recurso && recurso !== "video") CAMINOS = { mapa: ["preocupa", "factura"], web: ["tieneweb"], auto: ["procesos"], nada: ["aprende"] };
-  if (recurso === "lanzarweb") { CAMINOS.lanza = ["para", "punto", "quiere", "cuando"]; fijo = "lanza"; }
+  if (recurso === "lanzarweb") {
+    CAMINOS.lanza = ["para", "punto", "quiere", "cuando"]; fijo = "lanza";
+    var como = document.querySelector(".seccion.como"); if (como) como.hidden = true;
+    var ci = document.querySelector(".seccion.cierre");
+    if (ci) {
+      ci.querySelector("h2").textContent = "¿Prefieres que te lo haga yo?";
+      ci.querySelector(".intro p").textContent = "Primero te mando los prompts.\nDespués, cuatro preguntas y, si encaja, eliges hora conmigo.";
+      ci.querySelector(".intro p").style.whiteSpace = "pre-line";
+      ci.querySelector("[data-cta=cierre]").textContent = "Empezar";
+    }
+  }
 
   var q = new URLSearchParams(location.search);
   var o = (q.get("o") || q.get("src") || q.get("utm_source") || "").toLowerCase();
@@ -1130,6 +1140,7 @@ h1 span{display:block}
           : "Te lo he mandado a " + correo + ".\nSi no lo ves, mira en spam o en promociones."));
         dentro.hidden = false;
         evento(r.repetido ? "recurso_repetido" : "recurso_entregado", { por: "correo" });
+        if (recurso === "lanzarweb") { var cie = document.querySelector(".seccion.cierre"); if (cie) cie.hidden = true; }
         if (typeof r.vale !== "string") {
           arriba.hidden = false; test.hidden = true;
           document.querySelector(".portada .sub").hidden = true;
