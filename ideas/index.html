@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-vMJaMnEaxGzAFmGkGxGR+A5SsMZwWxYTLDIYFxZ1yLM=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-NV+h73bUeYhJ/jxp4hslZnb++SZck5b9vjYUwkCprpc=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DigitalBiel</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -614,9 +614,13 @@ h1 span{display:block}
               <div class="campo"><label for="f-tel">Teléfono</label><div class="tel"><div class="tel-pais"><select id="f-pais" name="pais" aria-label="País del teléfono" data-pais><option value="ES" selected>España +34</option></select></div><input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="600 000 000"></div></div>
             </div>
             <div class="fila-2" data-fila-email>
-              <div class="campo" data-campo-negocio><label for="f-negocio">Negocio <small>(si tienes)</small></label><input id="f-negocio" name="negocio" type="text" autocomplete="organization" maxlength="100" placeholder="Nombre del negocio"></div>
+              <div class="campo" data-campo-negocio><label for="f-negocio">Nombre de tu negocio</label><input id="f-negocio" name="negocio" type="text" autocomplete="organization" maxlength="100" placeholder="Nombre del negocio"></div>
               <div class="campo"><label for="f-email">Email <small></small></label><input id="f-email" name="email" type="email" required inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="190" placeholder="Tu email"></div>
             </div>
+            <div class="fila-2" data-fila-dedica hidden>
+              <div class="campo" data-campo-dedica><label for="f-dedica">¿A qué se dedica tu negocio?</label><input id="f-dedica" name="dedica" type="text" maxlength="120" placeholder="Por ejemplo, reformas"></div>
+            </div>
+            <label class="consent" data-casilla-sinnegocio hidden><input type="checkbox" name="sinnegocio"><span class="caja" aria-hidden="true"></span><span>Aún no tengo negocio</span></label>
             <label class="consent" data-consent><input type="checkbox" name="consentimiento" required><span class="caja" aria-hidden="true"></span><span>Acepto la política de privacidad.</span></label>
             <p class="err" role="alert" hidden></p>
             <button class="btn" type="submit">Ver horas libres</button>
@@ -767,6 +771,25 @@ h1 span{display:block}
     for (var i = 0; i < NOMBRE_TROZOS.length; i++) if (junto.indexOf(NOMBRE_TROZOS[i]) >= 0) return false;
     for (var j = 0; j < palabras.length; j++) if (NOMBRE_PALABRAS.indexOf(palabras[j]) >= 0 || nombreRaro(palabras[j])) return false;
     return true;
+  }
+  function textoBueno(texto, minimo) {
+    var s = String(texto || "").trim();
+    if (s.length < minimo || /@|https?:|www\./i.test(s)) return false;
+    var letras;
+    try { letras = s.match(new RegExp("\\p{L}", "gu")) || []; } catch (e) { letras = s.match(/[a-zà-ÿñ]/gi) || []; }
+    if (letras.length < 2) return false;
+    var t = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (!t) return true;
+    var palabras = t.split(" ").filter(function (w) { return /[a-z]/.test(w); }), junto = palabras.join("");
+    if (!palabras.length) return false;
+    for (var i = 0; i < NOMBRE_TROZOS.length; i++) if (junto.indexOf(NOMBRE_TROZOS[i]) >= 0) return false;
+    for (var j = 0; j < palabras.length; j++) if (NOMBRE_PALABRAS.indexOf(palabras[j]) >= 0) return false;
+    return !t.replace(/[^a-z]+/g, " ").trim().split(" ").every(function (w) { return w.length > 3 && negocioRaro(w); });
+  }
+  function negocioRaro(w) {
+    if (/[^aeiouy]{6,}/.test(w) || /^(.{2,3})\1+$/.test(w) || (w.length >= 5 && !/[aeiouy]/.test(w))) return true;
+    if (/(.)\1\1/.test(w) || /(..)\1\1/.test(w)) return true;
+    return /asdf|sdfg|dfgh|fghj|ghjk|hjkl|qwer|wert|erty|rtyu|zxcv|xcvb|cvbn|vbnm/.test(w);
   }
   var PAISES = [["ES","España",34],["DE","Alemania",49],["AD","Andorra",376],["AR","Argentina",54],["BO","Bolivia",591],["BR","Brasil",55],["CL","Chile",56],["CO","Colombia",57],["CR","Costa Rica",506],["CU","Cuba",53],["EC","Ecuador",593],["US","EE. UU.",1],["SV","El Salvador",503],["FR","Francia",33],["GT","Guatemala",502],["HN","Honduras",504],["IT","Italia",39],["MX","México",52],["NI","Nicaragua",505],["PA","Panamá",507],["PY","Paraguay",595],["PE","Perú",51],["PT","Portugal",351],["PR","Puerto Rico",1],["DO","R. Dominicana",1],["GB","Reino Unido",44],["UY","Uruguay",598],["VE","Venezuela",58]];
   var ZONAS = {"Europe/Madrid":"ES","Africa/Ceuta":"ES","Atlantic/Canary":"ES","Europe/Berlin":"DE","Europe/Andorra":"AD","America/La_Paz":"BO","America/Sao_Paulo":"BR","America/Santiago":"CL","America/Punta_Arenas":"CL","America/Bogota":"CO","America/Costa_Rica":"CR","America/Havana":"CU","America/Guayaquil":"EC","America/New_York":"US","America/Chicago":"US","America/Denver":"US","America/Los_Angeles":"US","America/Phoenix":"US","America/El_Salvador":"SV","Europe/Paris":"FR","America/Guatemala":"GT","America/Tegucigalpa":"HN","Europe/Rome":"IT","America/Mexico_City":"MX","America/Cancun":"MX","America/Merida":"MX","America/Monterrey":"MX","America/Matamoros":"MX","America/Chihuahua":"MX","America/Ciudad_Juarez":"MX","America/Mazatlan":"MX","America/Bahia_Banderas":"MX","America/Hermosillo":"MX","America/Tijuana":"MX","America/Managua":"NI","America/Panama":"PA","America/Asuncion":"PY","America/Lima":"PE","Europe/Lisbon":"PT","Atlantic/Madeira":"PT","America/Puerto_Rico":"PR","America/Santo_Domingo":"DO","Europe/London":"GB","America/Montevideo":"UY","America/Caracas":"VE"};
@@ -945,8 +968,13 @@ h1 span{display:block}
   }
   if (nuevo) {
     test.querySelector("[data-datos-t]").textContent = "Rellena tus datos y te lo mando a tu correo";
-    test.querySelector("[data-campo-negocio]").hidden = true;
+    test.querySelector("label[for=f-negocio]").textContent = "Nombre de tu negocio";
+    test.querySelector("#f-negocio").placeholder = "Cómo se llama";
+    var filaDedica = test.querySelector("[data-fila-dedica]");
+    filaDedica.insertBefore(test.querySelector("[data-campo-negocio]"), filaDedica.firstChild);
+    filaDedica.hidden = false;
     test.querySelector("[data-fila-email]").classList.add("fila-1");
+    test.querySelector("[data-casilla-sinnegocio]").hidden = false;
     test.querySelector("#f-email").required = true;
     test.querySelector("label[for=f-email] small").textContent = "";
   }
@@ -1219,7 +1247,12 @@ h1 span{display:block}
     err.hidden = true;
   };
   montarPaises(form.querySelector("[data-pais]"), form.elements.telefono);
+  form.elements.sinnegocio.addEventListener("change", function () {
+    var sin = form.elements.sinnegocio.checked;
+    [form.elements.negocio, form.elements.dedica].forEach(function (c) { c.disabled = sin; if (sin) { c.value = ""; c.removeAttribute("aria-invalid"); } });
+  });
   var CORREO_RE = /^[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}$/;
+  var MAL_FIJO = "Ese es un fijo. Pon tu móvil, que es donde te escribo por WhatsApp.";
   var MAL_TEL = "Ese teléfono no existe. Pon el tuyo, que es donde te escribo.";
   var MAL_CORREO = "Ese correo no existe. Pon el tuyo, que es donde te llega.";
   function revisarCampo(campo, cuerpo, malo, motivo) {
@@ -1228,6 +1261,7 @@ h1 span{display:block}
         if (!d || enviando) return;
         var v = cuerpo.telefono !== undefined ? d.telefono : d.email;
         if (v === true || v === undefined) return;
+        if (v === "fijo") { err.textContent = MAL_FIJO; err.hidden = false; campo.setAttribute("aria-invalid", "true"); return; }
         var sug = v && typeof v.sugerencia === "string" ? v.sugerencia : "";
         evento("form_error", { motivo: motivo, paso: "casilla", camino: resp.camino || "" });
         err.textContent = sug ? "¿Querías poner " + sug + "? Revisa el correo, que es donde te llega." : malo;
@@ -1263,6 +1297,15 @@ h1 span{display:block}
     if (recurso === "cuaderno" && !correo) return avisoForm("falta_email", "Escribe tu email: el cuaderno te llega ahí.", form.elements.email);
     if (!correo) return avisoForm("falta_email", "Escribe tu email.", form.elements.email);
     if (!CORREO_RE.test(correo)) return avisoForm("email_mal", MAL_CORREO, form.elements.email);
+    var sinNegocio = nuevo && form.elements.sinnegocio.checked, suNegocio = form.elements.negocio.value.trim(), dedica = form.elements.dedica.value.trim();
+    if (nuevo && !sinNegocio) {
+      if (!suNegocio) return avisoForm("falta_negocio", "Escribe cómo se llama tu negocio. Si aún no tienes, marca la casilla de abajo.", form.elements.negocio);
+      if (!textoBueno(suNegocio, 2)) return avisoForm("negocio_mal", "Revisa el nombre de tu negocio.", form.elements.negocio);
+      if (!dedica) return avisoForm("falta_dedica", "Escribe a qué se dedica tu negocio.", form.elements.dedica);
+      if (!textoBueno(dedica, 3)) return avisoForm("dedica_mal", "Cuéntame a qué se dedica tu negocio.", form.elements.dedica);
+    }
+    if (!nuevo && resp.sector !== "sinnegocio" && !textoBueno(suNegocio, 2))
+      return avisoForm(suNegocio ? "negocio_mal" : "falta_negocio", suNegocio ? "Revisa el nombre de tu negocio." : "Escribe cómo se llama tu negocio.", form.elements.negocio);
     correoEnviado = correo;
     if (!form.elements.consentimiento.checked) return avisoForm("sin_casilla", "Marca la casilla para poder enviarlo.", form.querySelector("[data-consent]"));
     if (!nuevo && !resp.camino) return ir(ORDEN.indexOf("camino"), true);
@@ -1270,7 +1313,11 @@ h1 span{display:block}
     var datos = nuevo ? { nombre: nombre, telefono: tel, email: correo, canal: canal, consentimiento: true, consentimiento_texto: CONSENTIMIENTO,
       website: form.elements.website.value, recurso: recurso } : { nombre: nombre, telefono: tel, email: correo, negocio: form.elements.negocio.value.trim(), sector: resp.sector, sector_otro: resp.sector_otro || "", canal: canal,
       consentimiento: true, consentimiento_texto: CONSENTIMIENTO, website: form.elements.website.value, camino: resp.camino };
-    if (nuevo) { var ses = sesionPh(); if (ses) datos.sesion = ses; }
+    if (nuevo) {
+      var ses = sesionPh(); if (ses) datos.sesion = ses;
+      if (sinNegocio) datos.sinnegocio = true; else { datos.negocio = suNegocio; datos.dedica = dedica; }
+      ["#f-lanegocio", "#f-adnegocio"].forEach(function (q) { var c = test.querySelector(q); if (c && !c.value) c.value = dedica; });
+    }
     else {
       CAMINOS[resp.camino].forEach(function (k) { datos[k] = resp[k]; });
       if (recurso) datos.recurso = recurso;
@@ -1311,11 +1358,14 @@ h1 span{display:block}
       evento("form_error", { motivo: String(x && x.name ? x.name : x).slice(0, 60), paso: "enviar", camino: resp.camino || "" });
       if (x === "422:nombre") return aviso("Revisa tu nombre.", form.elements.nombre);
       if (x === "422:telefono") return aviso(MAL_TEL, form.elements.telefono);
+      if (x === "422:fijo") return aviso(MAL_FIJO, form.elements.telefono);
       if (x === "422:email") return aviso(MAL_CORREO, form.elements.email);
       if (String(x).indexOf("422:correo") === 0) {
         var sug = String(x).split("|")[1];
         return aviso(sug ? "¿Querías poner " + sug + "? Revisa el correo, que es donde te llega." : MAL_CORREO, form.elements.email);
       }
+      if (x === "422:negocio") return aviso("Revisa el nombre de tu negocio.", form.elements.negocio);
+      if (x === "422:dedica") return aviso("Cuéntame a qué se dedica tu negocio.", form.elements.dedica);
       if (x === "422:consentimiento") return aviso("Marca la casilla para poder enviarlo.", form.querySelector("[data-consent]"));
       if (x === 422 || String(x).indexOf("422:") === 0) return aviso("Revisa tu nombre y tu teléfono.", form.elements.nombre);
       aviso(x === 429 ? "Ahora mismo entra mucha gente a la vez. Pulsa otra vez en un minuto." : "No ha llegado a enviarse. Pulsa otra vez el botón.");
