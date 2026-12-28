@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-cXNzDcE92/ofQqAY4hFLiiaUKAk+8bhVkR92ADmDK3E=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-vMJaMnEaxGzAFmGkGxGR+A5SsMZwWxYTLDIYFxZ1yLM=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DigitalBiel</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -461,6 +461,17 @@ h1 span{display:block}
             <button class="op" type="button" data-v="sinnegocio">Aún no tengo negocio</button>
           </div>
         </div>
+        <div class="paso" data-paso="laquien" hidden>
+          <h2>¿A quién vendes?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="empresas">A empresas</button>
+            <button class="op" type="button" data-v="particulares">A particulares</button>
+          </div>
+          <div class="otro-sector" data-lanegocio hidden>
+            <div class="campo"><label for="f-lanegocio">¿Qué tipo de negocio tienes?</label><input id="f-lanegocio" type="text" maxlength="80" placeholder="Por ejemplo, clínica de fisioterapia"></div>
+            <button class="btn" type="button" data-lanegocio-seguir>Seguir</button>
+          </div>
+        </div>
         <div class="paso" data-paso="punto" hidden>
           <h2>¿En qué punto está tu web?</h2>
           <div class="ops">
@@ -805,7 +816,7 @@ h1 span{display:block}
     auto: ["procesos", "tiempo", "urgencia", "decide"],
     nada: ["aprende"]
   };
-  var PREG = ["sector", "camino", "preocupa", "contactos", "captais", "factura", "tieneweb", "quiere", "tambien", "urgencia", "decide", "procesos", "tiempo", "aprende", "para", "punto", "cuando", "adquien", "adfactura", "adantes", "adinvierte", "adquiere"];
+  var PREG = ["sector", "camino", "preocupa", "contactos", "captais", "factura", "tieneweb", "quiere", "tambien", "urgencia", "decide", "procesos", "tiempo", "aprende", "para", "laquien", "punto", "cuando", "adquien", "adfactura", "adantes", "adinvierte", "adquiere"];
   var ORDEN = ["sector", "camino"].concat(CAMINOS.mapa, ["datos"]);
   var RECURSOS = {
     apify: ["Te paso el prompt para sacar clientes con Apify.", "Aquí tienes el prompt de Apify.", "Copiar el prompt"],
@@ -870,7 +881,7 @@ h1 span{display:block}
   }
   if (recurso && recurso !== "video") CAMINOS = { mapa: ["preocupa", "factura"], web: ["tieneweb"], auto: ["procesos"], nada: ["aprende"] };
   if (recurso === "lanzarweb") {
-    CAMINOS.lanza = ["para", "punto", "quiere", "cuando"]; fijo = "lanza";
+    CAMINOS.lanza = ["para", "laquien", "punto", "quiere", "cuando"]; fijo = "lanza";
     var como = document.querySelector(".seccion.como"); if (como) como.hidden = true;
     var ci = document.querySelector(".seccion.cierre");
     if (ci) {
@@ -998,6 +1009,12 @@ h1 span{display:block}
           setTimeout(function () { ir(1, true); }, 220);
           return;
         }
+        if (k === "laquien") {
+          resp.laquien = b.getAttribute("data-v");
+          pasos.laquien.querySelector("[data-lanegocio]").hidden = false;
+          pasos.laquien.querySelector("#f-lanegocio").focus();
+          return;
+        }
         if (k === "sector" && b.getAttribute("data-v") === "otro") {
           pasos.sector.querySelector("[data-sector-otro]").hidden = false;
           pasos.sector.querySelector("#f-sector-otro").focus();
@@ -1040,6 +1057,18 @@ h1 span{display:block}
   });
   pasos.sector.querySelector("#f-sector-otro").addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); pasos.sector.querySelector("[data-sector-seguir]").click(); }
+  });
+  pasos.laquien.querySelector("[data-lanegocio-seguir]").addEventListener("click", function () {
+    var campo = pasos.laquien.querySelector("#f-lanegocio"), texto = campo.value.trim();
+    if (texto.length < 2) { campo.setAttribute("aria-invalid", "true"); campo.focus(); return; }
+    campo.removeAttribute("aria-invalid");
+    resp.lanegocio = texto.slice(0, 80);
+    var n = ORDEN.indexOf("laquien");
+    evento("form_paso", { paso: n + 1, pregunta: "laquien", respuesta: resp.laquien, camino: "lanza" });
+    ir(n + 1, true);
+  });
+  pasos.laquien.querySelector("#f-lanegocio").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); pasos.laquien.querySelector("[data-lanegocio-seguir]").click(); }
   });
   pasos.adquien.querySelector("[data-adnegocio-seguir]").addEventListener("click", function () {
     var campo = pasos.adquien.querySelector("#f-adnegocio"), texto = campo.value.trim();
@@ -1379,6 +1408,7 @@ h1 span{display:block}
     if (resp.camino !== "lanza" && resp.camino !== "ads") datos.sector = resp.sector;
     if (resp.sector === "otro") datos.sector_otro = resp.sector_otro || "";
     if (resp.camino === "ads" && resp.adquien !== "ninguno" && resp.adnegocio) datos.negocio = resp.adnegocio;
+    if (resp.camino === "lanza" && resp.para === "negocio" && resp.lanegocio) datos.negocio = resp.lanegocio;
     CAMINOS[resp.camino].forEach(function (k) { datos[k] = resp[k]; });
     if (montaOn && resp.camino !== "nada" && resp.monta && resp.monta.length) datos.monta = resp.monta;
     dbApi("completar", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })
