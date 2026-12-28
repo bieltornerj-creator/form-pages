@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-gYjRTmbASmzauXBr6QFYA+lbQQNPlSXNA3MpgfsVJkQ=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-4//LH9AOle6VcjNOkwJIzQxwM+9CfCaBRvHZL/biKis=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pide tu llamada con Biel Torner</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -94,6 +94,11 @@ h1 span{display:block}
 .campo input::placeholder{color:#8A91A8}
 .campo input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px rgba(43,92,255,.14)}
 .campo input[aria-invalid=true]{border-color:var(--error)}
+.tel{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr);gap:8px}
+.tel-pais{position:relative}
+.tel-pais::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--tinta3);border-bottom:1.5px solid var(--tinta3);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.campo select{width:100%;height:50px;padding:0 30px 0 12px;border:1px solid #CDD4E4;border-radius:10px;background:#fff;color:var(--tinta);font:400 16px/1 var(--sans);-webkit-appearance:none;appearance:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease}
+.campo select:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px rgba(43,92,255,.14)}
 .consent{position:relative;display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer;font-size:15px;line-height:1.45;color:var(--tinta2)}
 .consent input{position:absolute;left:0;top:0;width:24px;height:24px;margin:0;opacity:0;cursor:pointer}
 .caja{flex:none;position:relative;width:22px;height:22px;margin-top:1px;border:1.5px solid #9AA2B8;border-radius:6px;background:#fff;transition:background-color .12s ease,border-color .12s ease}
@@ -344,6 +349,7 @@ h1 span{display:block}
   .sub{font-size:19px}
   .test{padding:28px 32px 24px}
   .fila-2{grid-template-columns:1fr 1fr}
+  .fila-2:has(.tel){grid-template-columns:1fr}
   .seccion{padding:104px 0}
 }
 @media (prefers-reduced-motion:reduce){
@@ -601,7 +607,7 @@ h1 span{display:block}
           <form class="form" data-form novalidate>
             <div class="fila-2">
               <div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" required placeholder="Tu nombre"></div>
-              <div class="campo"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="600 000 000"></div>
+              <div class="campo"><label for="f-tel">Teléfono</label><div class="tel"><div class="tel-pais"><select id="f-pais" name="pais" aria-label="País del teléfono" data-pais><option value="ES" selected>España +34</option></select></div><input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="600 000 000"></div></div>
             </div>
             <div class="fila-2" data-fila-email>
               <div class="campo" data-campo-negocio><label for="f-negocio">Negocio <small>(si tienes)</small></label><input id="f-negocio" name="negocio" type="text" autocomplete="organization" maxlength="100" placeholder="Nombre del negocio"></div>
@@ -736,7 +742,33 @@ h1 span{display:block}
       return relevo(ruta, op);
     });
   };
-})();</script><script>
+})();</script><script>  var PAISES = [["ES","España",34],["DE","Alemania",49],["AD","Andorra",376],["AR","Argentina",54],["BO","Bolivia",591],["BR","Brasil",55],["CL","Chile",56],["CO","Colombia",57],["CR","Costa Rica",506],["CU","Cuba",53],["EC","Ecuador",593],["US","EE. UU.",1],["SV","El Salvador",503],["FR","Francia",33],["GT","Guatemala",502],["HN","Honduras",504],["IT","Italia",39],["MX","México",52],["NI","Nicaragua",505],["PA","Panamá",507],["PY","Paraguay",595],["PE","Perú",51],["PT","Portugal",351],["PR","Puerto Rico",1],["DO","R. Dominicana",1],["GB","Reino Unido",44],["UY","Uruguay",598],["VE","Venezuela",58]];
+  var ZONAS = {"Europe/Madrid":"ES","Africa/Ceuta":"ES","Atlantic/Canary":"ES","Europe/Berlin":"DE","Europe/Andorra":"AD","America/La_Paz":"BO","America/Sao_Paulo":"BR","America/Santiago":"CL","America/Punta_Arenas":"CL","America/Bogota":"CO","America/Costa_Rica":"CR","America/Havana":"CU","America/Guayaquil":"EC","America/New_York":"US","America/Chicago":"US","America/Denver":"US","America/Los_Angeles":"US","America/Phoenix":"US","America/El_Salvador":"SV","Europe/Paris":"FR","America/Guatemala":"GT","America/Tegucigalpa":"HN","Europe/Rome":"IT","America/Mexico_City":"MX","America/Cancun":"MX","America/Merida":"MX","America/Monterrey":"MX","America/Matamoros":"MX","America/Chihuahua":"MX","America/Ciudad_Juarez":"MX","America/Mazatlan":"MX","America/Bahia_Banderas":"MX","America/Hermosillo":"MX","America/Tijuana":"MX","America/Managua":"NI","America/Panama":"PA","America/Asuncion":"PY","America/Lima":"PE","Europe/Lisbon":"PT","Atlantic/Madeira":"PT","America/Puerto_Rico":"PR","America/Santo_Domingo":"DO","Europe/London":"GB","America/Montevideo":"UY","America/Caracas":"VE"};
+  function zonaPais() {
+    try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; if (ZONAS[z]) return ZONAS[z]; if (z.indexOf("America/Argentina/") === 0 || z === "America/Buenos_Aires") return "AR"; } catch (e) {}
+    return "ES";
+  }
+  function prefijoDe(c) { for (var i = 0; i < PAISES.length; i++) if (PAISES[i][0] === c) return String(PAISES[i][2]); return ""; }
+  function montarPaises(sel, tel) {
+    if (!sel || !tel) return;
+    var elegido = zonaPais(), html = "";
+    PAISES.forEach(function (p) { html += '<option value="' + p[0] + '"' + (p[0] === elegido ? " selected" : "") + ">" + p[1] + " +" + p[2] + "</option>"; });
+    sel.innerHTML = html + '<option value="">Otro país</option>';
+    function ejemplo() { tel.placeholder = sel.value === "ES" ? "600 000 000" : sel.value ? "Tu número" : "+ prefijo y número"; }
+    sel.addEventListener("change", ejemplo);
+    ejemplo();
+  }
+  function telCompleto(tel, pais) {
+    var n = String(tel || "").replace(/[\s().\/-]/g, "");
+    if (n.charAt(0) === "+") return n;
+    if (n.slice(0, 2) === "00") return "+" + n.slice(2);
+    var p = prefijoDe(pais);
+    if (!p || !/^\d+$/.test(n)) return "";
+    if (n.length >= 11 && n.indexOf(p) === 0) return "+" + n;   // ya traía el prefijo sin el +
+    n = n.replace(/^0+/, "");                                    // el 0 de delante (Uruguay, Ecuador...) sobra con prefijo
+    if (p === "54" && /^\d{10}$/.test(n)) n = "9" + n;            // los móviles de Argentina llevan un 9 tras el +54
+    return "+" + p + n;
+  }
   function telBueno(tel) {
     var n = tel.replace(/[\s().-]/g, "");
     if (!/^\+?\d{9,15}$/.test(n)) return false;
@@ -1120,6 +1152,7 @@ h1 span{display:block}
     e.target.removeAttribute("aria-invalid");
     err.hidden = true;
   };
+  montarPaises(form.querySelector("[data-pais]"), form.elements.telefono);
   form.addEventListener("input", quita);
   form.addEventListener("change", quita);
   form.addEventListener("focusin", function () { empezar().catch(function () {}); });
@@ -1127,8 +1160,9 @@ h1 span{display:block}
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (enviando) return;
-    var nombre = form.elements.nombre.value.trim(), tel = form.elements.telefono.value.trim(), correo = form.elements.email.value.trim();
+    var nombre = form.elements.nombre.value.trim(), tel = telCompleto(form.elements.telefono.value.trim(), form.elements.pais.value), correo = form.elements.email.value.trim();
     if (!nombre) return avisoForm("falta_nombre", "Escribe tu nombre.", form.elements.nombre);
+    if (!tel && !form.elements.pais.value) return avisoForm("telefono_mal", "Pon el prefijo de tu país delante del número, con el +.", form.elements.telefono);
     if (!telBueno(tel)) return avisoForm("telefono_mal", "Revisa el teléfono, pon uno en el que te pueda escribir.", form.elements.telefono);
     if (recurso === "cuaderno" && !correo) return avisoForm("falta_email", "Escribe tu email: el cuaderno te llega ahí.", form.elements.email);
     if (nuevo && !correo) return avisoForm("falta_email", "Escribe tu email.", form.elements.email);
