@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-CLAXGpwcxyfevf0gDv7Dm0JCG6cwPS6ZB/o6LXPbkNw=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-SOZODVxcD7w/HniEqmHFB3TJK1m6lyzxXfQcW5/P6rY=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Automatizaciones para inmobiliarias de Sant Cugat</title>
 <meta name="description" content="Me decís en qué perdéis más horas y os monto una automatización para eso, el primer mes gratis. Biel Torner, de Sant Cugat.">
@@ -538,7 +538,7 @@ h1 span{display:block;white-space:nowrap}
     if (enviando) return;
     var nombre = form.elements.nombre.value.trim(), negocio = form.elements.negocio.value.trim(), tel = telCompleto(form.elements.telefono.value.trim(), form.elements.pais.value), correo = form.elements.email.value.trim();
     if (!nombre) return aviso("Escribe tu nombre.", form.elements.nombre);
-    if (!nombreBueno(nombre)) return aviso("Pon tu nombre de verdad, que es como te voy a llamar.", form.elements.nombre);
+    if (!nombreBueno(nombre)) return aviso("Revisa tu nombre.", form.elements.nombre);
     if (!negocio) return aviso("Escribe el nombre de la inmobiliaria.", form.elements.negocio);
     if (!tel && !form.elements.pais.value) return aviso("Pon el prefijo de tu país delante del número, con el +.", form.elements.telefono);
     if (!telBueno(tel)) return aviso(MAL_TEL, form.elements.telefono);
