@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-4//LH9AOle6VcjNOkwJIzQxwM+9CfCaBRvHZL/biKis=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-gsDTWUZ4WNu0XC6hMbQZ8XdYO1bwTttp4jkpCy2Lm5s=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pide tu llamada con Biel Torner</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -510,23 +510,16 @@ h1 span{display:block}
             <button class="op" type="button" data-v="direccion">Sí, lo consulto con dirección o junta</button>
           </div>
         </div>
-        <div class="paso" data-paso="adtipo" hidden>
-          <h2>¿Qué tipo de negocio tienes?</h2>
-          <div class="ops">
-            <button class="op" type="button" data-v="tienda">Tienda o comercio</button>
-            <button class="op" type="button" data-v="hosteleria">Restaurante, bar u hostelería</button>
-            <button class="op" type="button" data-v="salud">Clínica, estética o salud</button>
-            <button class="op" type="button" data-v="servicios">Servicios profesionales</button>
-            <button class="op" type="button" data-v="obras">Construcción, reformas o instalaciones</button>
-            <button class="op" type="button" data-v="otro">Otro tipo de negocio</button>
-          </div>
-        </div>
         <div class="paso" data-paso="adquien" hidden>
           <h2>¿A quién vendes?</h2>
           <div class="ops">
-            <button class="op" type="button" data-v="particulares">A particulares</button>
             <button class="op" type="button" data-v="empresas">A empresas</button>
-            <button class="op" type="button" data-v="ambos">A los dos</button>
+            <button class="op" type="button" data-v="particulares">A particulares</button>
+            <button class="op" type="button" data-v="ninguno">Todavía no tengo negocio</button>
+          </div>
+          <div class="otro-sector" data-adnegocio hidden>
+            <div class="campo"><label for="f-adnegocio">¿Qué tipo de negocio tienes?</label><input id="f-adnegocio" type="text" maxlength="80" placeholder="Por ejemplo, clínica de fisioterapia"></div>
+            <button class="btn" type="button" data-adnegocio-seguir>Seguir</button>
           </div>
         </div>
         <div class="paso" data-paso="adfactura" hidden>
@@ -559,8 +552,8 @@ h1 span{display:block}
           <h2>¿Qué te gustaría?</h2>
           <div class="ops">
             <button class="op" type="button" data-v="yo">Hacerlo yo con la guía</button>
-            <button class="op" type="button" data-v="montes">Que me lo montes tú</button>
-            <button class="op" type="button" data-v="web">Una web que convierta lo que traen los anuncios</button>
+            <button class="op" type="button" data-v="reunion">Agendar una reunión contigo</button>
+            <button class="op" type="button" data-v="web">Solo una web que convierta lo que traen los anuncios</button>
             <button class="op" type="button" data-v="las2">Anuncios y web</button>
           </div>
         </div>
@@ -611,7 +604,7 @@ h1 span{display:block}
             </div>
             <div class="fila-2" data-fila-email>
               <div class="campo" data-campo-negocio><label for="f-negocio">Negocio <small>(si tienes)</small></label><input id="f-negocio" name="negocio" type="text" autocomplete="organization" maxlength="100" placeholder="Nombre del negocio"></div>
-              <div class="campo"><label for="f-email">Email <small>(opcional)</small></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="190" placeholder="Tu email"></div>
+              <div class="campo"><label for="f-email">Email <small></small></label><input id="f-email" name="email" type="email" required inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="190" placeholder="Tu email"></div>
             </div>
             <label class="consent" data-consent><input type="checkbox" name="consentimiento" required><span class="caja" aria-hidden="true"></span><span>Acepto la política de privacidad.</span></label>
             <p class="err" role="alert" hidden></p>
@@ -742,7 +735,29 @@ h1 span{display:block}
       return relevo(ruta, op);
     });
   };
-})();</script><script>  var PAISES = [["ES","España",34],["DE","Alemania",49],["AD","Andorra",376],["AR","Argentina",54],["BO","Bolivia",591],["BR","Brasil",55],["CL","Chile",56],["CO","Colombia",57],["CR","Costa Rica",506],["CU","Cuba",53],["EC","Ecuador",593],["US","EE. UU.",1],["SV","El Salvador",503],["FR","Francia",33],["GT","Guatemala",502],["HN","Honduras",504],["IT","Italia",39],["MX","México",52],["NI","Nicaragua",505],["PA","Panamá",507],["PY","Paraguay",595],["PE","Perú",51],["PT","Portugal",351],["PR","Puerto Rico",1],["DO","R. Dominicana",1],["GB","Reino Unido",44],["UY","Uruguay",598],["VE","Venezuela",58]];
+})();</script><script>  var NOMBRE_TROZOS = ["puta", "mierda", "gilipoll", "hijoputa", "hijodeputa", "tumadre", "tumama", "tuputa", "mamametoca", "follar", "polla", "verga", "chinga", "pendej", "cabron", "maricon", "subnormal", "culero", "fuck", "shit", "bitch", "mecago", "malparid", "gonorrea", "huevon", "pajero", "conchetumare", "conchatumadre", "pelotud", "boludo"];
+  var NOMBRE_PALABRAS = ["puto", "gordo", "gorda", "gordito", "gordita", "culo", "pene", "caca", "pedo", "idiota", "imbecil", "tonto", "tonta", "bobo", "boba", "mongolo", "mongola", "retrasado", "retrasada", "zorra", "perra", "perro", "cerdo", "cerda", "marica", "huevos", "cojones", "nabo", "chocho", "cono", "teta", "tetas", "nazi", "hitler", "anonimo", "anonima", "nadie", "ninguno", "ninguna", "nombre", "asdf", "qwerty", "xxx", "nose", "pinga", "weon", "feo", "fea", "enano", "enana", "mono", "rata", "basura", "payaso", "payasa", "sexo", "porno", "pito", "chupamela", "mamon", "mamona", "burro", "burra", "ctm", "hdp"];
+  function nombreRaro(w) {
+    var x = w.replace(/sch/g, "s");
+    if (/[^aeiouy]{4,}/.test(x)) return true;                  // 4 consonantes seguidas: wedwqdw, werfgg, sksksis
+    if (w.length >= 3 && !/[aeiouy]/.test(w)) return true;
+    if (/(.)\1\1/.test(w) || /(..)\1\1/.test(w)) return true;   // aaaa, jajaja
+    return /asdf|sdfg|dfgh|fghj|ghjk|hjkl|qwer|wert|erty|rtyu|zxcv|xcvb|cvbn|vbnm/.test(w);
+  }
+  function nombreBueno(nombre) {
+    var s = String(nombre || "");
+    if (/@|https?:|www\./i.test(s)) return false;
+    var letras;
+    try { letras = s.match(new RegExp("\\p{L}", "gu")) || []; } catch (e) { letras = s.match(/[a-zà-ÿñ]/gi) || []; }
+    if (letras.length < 2) return false;
+    var t = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]+/g, " ").trim();
+    if (!t) return true;                                         // nombre en otro alfabeto
+    var palabras = t.split(" "), junto = palabras.join("");
+    for (var i = 0; i < NOMBRE_TROZOS.length; i++) if (junto.indexOf(NOMBRE_TROZOS[i]) >= 0) return false;
+    for (var j = 0; j < palabras.length; j++) if (NOMBRE_PALABRAS.indexOf(palabras[j]) >= 0 || nombreRaro(palabras[j])) return false;
+    return true;
+  }
+  var PAISES = [["ES","España",34],["DE","Alemania",49],["AD","Andorra",376],["AR","Argentina",54],["BO","Bolivia",591],["BR","Brasil",55],["CL","Chile",56],["CO","Colombia",57],["CR","Costa Rica",506],["CU","Cuba",53],["EC","Ecuador",593],["US","EE. UU.",1],["SV","El Salvador",503],["FR","Francia",33],["GT","Guatemala",502],["HN","Honduras",504],["IT","Italia",39],["MX","México",52],["NI","Nicaragua",505],["PA","Panamá",507],["PY","Paraguay",595],["PE","Perú",51],["PT","Portugal",351],["PR","Puerto Rico",1],["DO","R. Dominicana",1],["GB","Reino Unido",44],["UY","Uruguay",598],["VE","Venezuela",58]];
   var ZONAS = {"Europe/Madrid":"ES","Africa/Ceuta":"ES","Atlantic/Canary":"ES","Europe/Berlin":"DE","Europe/Andorra":"AD","America/La_Paz":"BO","America/Sao_Paulo":"BR","America/Santiago":"CL","America/Punta_Arenas":"CL","America/Bogota":"CO","America/Costa_Rica":"CR","America/Havana":"CU","America/Guayaquil":"EC","America/New_York":"US","America/Chicago":"US","America/Denver":"US","America/Los_Angeles":"US","America/Phoenix":"US","America/El_Salvador":"SV","Europe/Paris":"FR","America/Guatemala":"GT","America/Tegucigalpa":"HN","Europe/Rome":"IT","America/Mexico_City":"MX","America/Cancun":"MX","America/Merida":"MX","America/Monterrey":"MX","America/Matamoros":"MX","America/Chihuahua":"MX","America/Ciudad_Juarez":"MX","America/Mazatlan":"MX","America/Bahia_Banderas":"MX","America/Hermosillo":"MX","America/Tijuana":"MX","America/Managua":"NI","America/Panama":"PA","America/Asuncion":"PY","America/Lima":"PE","Europe/Lisbon":"PT","Atlantic/Madeira":"PT","America/Puerto_Rico":"PR","America/Santo_Domingo":"DO","Europe/London":"GB","America/Montevideo":"UY","America/Caracas":"VE"};
   function zonaPais() {
     try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; if (ZONAS[z]) return ZONAS[z]; if (z.indexOf("America/Argentina/") === 0 || z === "America/Buenos_Aires") return "AR"; } catch (e) {}
@@ -790,7 +805,7 @@ h1 span{display:block}
     auto: ["procesos", "tiempo", "urgencia", "decide"],
     nada: ["aprende"]
   };
-  var PREG = ["sector", "camino", "preocupa", "contactos", "captais", "factura", "tieneweb", "quiere", "tambien", "urgencia", "decide", "procesos", "tiempo", "aprende", "para", "punto", "cuando", "adtipo", "adquien", "adfactura", "adantes", "adinvierte", "adquiere"];
+  var PREG = ["sector", "camino", "preocupa", "contactos", "captais", "factura", "tieneweb", "quiere", "tambien", "urgencia", "decide", "procesos", "tiempo", "aprende", "para", "punto", "cuando", "adquien", "adfactura", "adantes", "adinvierte", "adquiere"];
   var ORDEN = ["sector", "camino"].concat(CAMINOS.mapa, ["datos"]);
   var RECURSOS = {
     apify: ["Te paso el prompt para sacar clientes con Apify.", "Aquí tienes el prompt de Apify.", "Copiar el prompt"],
@@ -866,10 +881,10 @@ h1 span{display:block}
     }
   }
   if (recurso === "anuncio") {
-    CAMINOS.ads = ["adtipo", "adquien", "adfactura", "adantes", "adinvierte", "adquiere"]; fijo = "ads";
+    CAMINOS.ads = ["adquien", "adfactura", "adantes", "adinvierte", "adquiere"]; fijo = "ads";
     var comoA = document.querySelector(".seccion.como"); if (comoA) comoA.hidden = true;
     var mo = document.querySelector("[data-monte]");
-    if (mo) { mo.querySelector("h2").textContent = "¿Te ayudo con tus anuncios?"; mo.querySelector("p").textContent = "Contesta estas seis preguntas."; }
+    if (mo) { mo.querySelector("h2").textContent = "¿Te ayudo con tus anuncios?"; mo.querySelector("p").textContent = "Contesta estas preguntas, es menos de un minuto."; }
   }
 
   var q = new URLSearchParams(location.search);
@@ -973,6 +988,16 @@ h1 span{display:block}
       b.addEventListener("click", function () {
         pasos[k].querySelectorAll(".op").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
         b.setAttribute("aria-pressed", "true");
+        if (k === "adquien") {
+          var cajaN = pasos.adquien.querySelector("[data-adnegocio]");
+          resp.adquien = b.getAttribute("data-v");
+          if (resp.adquien !== "ninguno") { cajaN.hidden = false; pasos.adquien.querySelector("#f-adnegocio").focus(); return; }
+          cajaN.hidden = true; delete resp.adnegocio;
+          CAMINOS.ads = ["adquien", "adantes", "adinvierte", "adquiere"]; ponerCamino("ads");
+          evento("form_paso", { paso: 1, pregunta: "adquien", respuesta: "ninguno", camino: "ads" });
+          setTimeout(function () { ir(1, true); }, 220);
+          return;
+        }
         if (k === "sector" && b.getAttribute("data-v") === "otro") {
           pasos.sector.querySelector("[data-sector-otro]").hidden = false;
           pasos.sector.querySelector("#f-sector-otro").focus();
@@ -1015,6 +1040,18 @@ h1 span{display:block}
   });
   pasos.sector.querySelector("#f-sector-otro").addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); pasos.sector.querySelector("[data-sector-seguir]").click(); }
+  });
+  pasos.adquien.querySelector("[data-adnegocio-seguir]").addEventListener("click", function () {
+    var campo = pasos.adquien.querySelector("#f-adnegocio"), texto = campo.value.trim();
+    if (texto.length < 2) { campo.setAttribute("aria-invalid", "true"); campo.focus(); return; }
+    campo.removeAttribute("aria-invalid");
+    resp.adnegocio = texto.slice(0, 80);
+    CAMINOS.ads = ["adquien", "adfactura", "adantes", "adinvierte", "adquiere"]; ponerCamino("ads");
+    evento("form_paso", { paso: 1, pregunta: "adquien", respuesta: resp.adquien, camino: "ads" });
+    ir(1, true);
+  });
+  pasos.adquien.querySelector("#f-adnegocio").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); pasos.adquien.querySelector("[data-adnegocio-seguir]").click(); }
   });
   atras.addEventListener("click", function () { if (actual > 0) ir(actual - 1, true); });
 
@@ -1153,6 +1190,35 @@ h1 span{display:block}
     err.hidden = true;
   };
   montarPaises(form.querySelector("[data-pais]"), form.elements.telefono);
+  var CORREO_RE = /^[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}$/;
+  var MAL_TEL = "Ese teléfono no existe. Pon el tuyo, que es donde te escribo.";
+  var MAL_CORREO = "Ese correo no existe. Pon el tuyo, que es donde te llega.";
+  function revisarCampo(campo, cuerpo, malo, motivo) {
+    dbApi("revisar", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (!d || enviando) return;
+        var v = cuerpo.telefono !== undefined ? d.telefono : d.email;
+        if (v === true || v === undefined) return;
+        var sug = v && typeof v.sugerencia === "string" ? v.sugerencia : "";
+        evento("form_error", { motivo: motivo, paso: "casilla", camino: resp.camino || "" });
+        err.textContent = sug ? "¿Querías poner " + sug + "? Revisa el correo, que es donde te llega." : malo;
+        err.hidden = false;
+        campo.setAttribute("aria-invalid", "true");
+      }).catch(function () {});
+  }
+  form.elements.telefono.addEventListener("blur", function () {
+    var v = form.elements.telefono.value.trim();
+    if (!v) return;
+    var tel = telCompleto(v, form.elements.pais.value);
+    if (!tel || !telBueno(tel)) { evento("form_error", { motivo: "telefono_mal", paso: "casilla", camino: resp.camino || "" }); err.textContent = MAL_TEL; err.hidden = false; form.elements.telefono.setAttribute("aria-invalid", "true"); return; }
+    revisarCampo(form.elements.telefono, { telefono: tel }, MAL_TEL, "telefono_no_existe");
+  });
+  form.elements.email.addEventListener("blur", function () {
+    var v = form.elements.email.value.trim();
+    if (!v) return;
+    if (!CORREO_RE.test(v)) { evento("form_error", { motivo: "email_mal", paso: "casilla", camino: resp.camino || "" }); err.textContent = MAL_CORREO; err.hidden = false; form.elements.email.setAttribute("aria-invalid", "true"); return; }
+    revisarCampo(form.elements.email, { email: v }, MAL_CORREO, "correo_no_existe");
+  });
   form.addEventListener("input", quita);
   form.addEventListener("change", quita);
   form.addEventListener("focusin", function () { empezar().catch(function () {}); });
@@ -1162,11 +1228,12 @@ h1 span{display:block}
     if (enviando) return;
     var nombre = form.elements.nombre.value.trim(), tel = telCompleto(form.elements.telefono.value.trim(), form.elements.pais.value), correo = form.elements.email.value.trim();
     if (!nombre) return avisoForm("falta_nombre", "Escribe tu nombre.", form.elements.nombre);
+    if (!nombreBueno(nombre)) return avisoForm("nombre_mal", "Pon tu nombre de verdad, que es como te voy a llamar.", form.elements.nombre);
     if (!tel && !form.elements.pais.value) return avisoForm("telefono_mal", "Pon el prefijo de tu país delante del número, con el +.", form.elements.telefono);
-    if (!telBueno(tel)) return avisoForm("telefono_mal", "Revisa el teléfono, pon uno en el que te pueda escribir.", form.elements.telefono);
+    if (!telBueno(tel)) return avisoForm("telefono_mal", MAL_TEL, form.elements.telefono);
     if (recurso === "cuaderno" && !correo) return avisoForm("falta_email", "Escribe tu email: el cuaderno te llega ahí.", form.elements.email);
-    if (nuevo && !correo) return avisoForm("falta_email", "Escribe tu email.", form.elements.email);
-    if (correo && !/^[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}$/.test(correo)) return avisoForm("email_mal", nuevo ? "Revisa el email." : "Revisa el email, o déjalo en blanco.", form.elements.email);
+    if (!correo) return avisoForm("falta_email", "Escribe tu email.", form.elements.email);
+    if (!CORREO_RE.test(correo)) return avisoForm("email_mal", MAL_CORREO, form.elements.email);
     correoEnviado = correo;
     if (!form.elements.consentimiento.checked) return avisoForm("sin_casilla", "Marca la casilla para poder enviarlo.", form.querySelector("[data-consent]"));
     if (!nuevo && !resp.camino) return ir(ORDEN.indexOf("camino"), true);
@@ -1213,12 +1280,12 @@ h1 span{display:block}
       boton.removeAttribute("aria-busy");
       boton.textContent = BOTON;
       evento("form_error", { motivo: String(x && x.name ? x.name : x).slice(0, 60), paso: "enviar", camino: resp.camino || "" });
-      if (x === "422:nombre") return aviso("Revisa tu nombre.", form.elements.nombre);
-      if (x === "422:telefono") return aviso("Revisa el teléfono, pon uno en el que te pueda escribir.", form.elements.telefono);
-      if (x === "422:email") return aviso(nuevo ? "Revisa el email." : "Revisa el email, o déjalo en blanco.", form.elements.email);
+      if (x === "422:nombre") return aviso("Pon tu nombre de verdad, que es como te voy a llamar.", form.elements.nombre);
+      if (x === "422:telefono") return aviso(MAL_TEL, form.elements.telefono);
+      if (x === "422:email") return aviso(MAL_CORREO, form.elements.email);
       if (String(x).indexOf("422:correo") === 0) {
         var sug = String(x).split("|")[1];
-        return aviso(sug ? "¿Querías poner " + sug + "? Revisa el correo, que es donde te llega." : "Ese correo no puede recibir mensajes. Revisa que esté bien escrito, que es donde te llega.", form.elements.email);
+        return aviso(sug ? "¿Querías poner " + sug + "? Revisa el correo, que es donde te llega." : MAL_CORREO, form.elements.email);
       }
       if (x === "422:consentimiento") return aviso("Marca la casilla para poder enviarlo.", form.querySelector("[data-consent]"));
       if (x === 422 || String(x).indexOf("422:") === 0) return aviso("Revisa tu nombre y tu teléfono.", form.elements.nombre);
@@ -1311,6 +1378,7 @@ h1 span{display:block}
     var datos = { vale: vale, camino: resp.camino };
     if (resp.camino !== "lanza" && resp.camino !== "ads") datos.sector = resp.sector;
     if (resp.sector === "otro") datos.sector_otro = resp.sector_otro || "";
+    if (resp.camino === "ads" && resp.adquien !== "ninguno" && resp.adnegocio) datos.negocio = resp.adnegocio;
     CAMINOS[resp.camino].forEach(function (k) { datos[k] = resp[k]; });
     if (montaOn && resp.camino !== "nada" && resp.monta && resp.monta.length) datos.monta = resp.monta;
     dbApi("completar", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-0csJx47u5IpVfrIdOxo3ai4OUbN6ihhN7L2vvNfRFlk=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-CLAXGpwcxyfevf0gDv7Dm0JCG6cwPS6ZB/o6LXPbkNw=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Automatizaciones para inmobiliarias de Sant Cugat</title>
 <meta name="description" content="Me decís en qué perdéis más horas y os monto una automatización para eso, el primer mes gratis. Biel Torner, de Sant Cugat.">
@@ -228,7 +228,7 @@ h1 span{display:block;white-space:nowrap}
             </div>
             <div class="fila-2">
               <div class="campo"><label for="f-tel">Teléfono</label><div class="tel"><div class="tel-pais"><select id="f-pais" name="pais" aria-label="País del teléfono" data-pais><option value="ES" selected>España +34</option></select></div><input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="600 000 000"></div></div>
-              <div class="campo"><label for="f-email">Email <small>(opcional)</small></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="190" placeholder="Tu email"></div>
+              <div class="campo"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="190" placeholder="Tu email"></div>
             </div>
             <label class="consent" data-consent><input type="checkbox" name="consentimiento" required><span class="caja" aria-hidden="true"></span><span>Acepto la política de privacidad.</span></label>
             <p class="err" role="alert" hidden></p>
@@ -311,7 +311,29 @@ h1 span{display:block;white-space:nowrap}
       return relevo(ruta, op);
     });
   };
-})();</script><script>  var PAISES = [["ES","España",34],["DE","Alemania",49],["AD","Andorra",376],["AR","Argentina",54],["BO","Bolivia",591],["BR","Brasil",55],["CL","Chile",56],["CO","Colombia",57],["CR","Costa Rica",506],["CU","Cuba",53],["EC","Ecuador",593],["US","EE. UU.",1],["SV","El Salvador",503],["FR","Francia",33],["GT","Guatemala",502],["HN","Honduras",504],["IT","Italia",39],["MX","México",52],["NI","Nicaragua",505],["PA","Panamá",507],["PY","Paraguay",595],["PE","Perú",51],["PT","Portugal",351],["PR","Puerto Rico",1],["DO","R. Dominicana",1],["GB","Reino Unido",44],["UY","Uruguay",598],["VE","Venezuela",58]];
+})();</script><script>  var NOMBRE_TROZOS = ["puta", "mierda", "gilipoll", "hijoputa", "hijodeputa", "tumadre", "tumama", "tuputa", "mamametoca", "follar", "polla", "verga", "chinga", "pendej", "cabron", "maricon", "subnormal", "culero", "fuck", "shit", "bitch", "mecago", "malparid", "gonorrea", "huevon", "pajero", "conchetumare", "conchatumadre", "pelotud", "boludo"];
+  var NOMBRE_PALABRAS = ["puto", "gordo", "gorda", "gordito", "gordita", "culo", "pene", "caca", "pedo", "idiota", "imbecil", "tonto", "tonta", "bobo", "boba", "mongolo", "mongola", "retrasado", "retrasada", "zorra", "perra", "perro", "cerdo", "cerda", "marica", "huevos", "cojones", "nabo", "chocho", "cono", "teta", "tetas", "nazi", "hitler", "anonimo", "anonima", "nadie", "ninguno", "ninguna", "nombre", "asdf", "qwerty", "xxx", "nose", "pinga", "weon", "feo", "fea", "enano", "enana", "mono", "rata", "basura", "payaso", "payasa", "sexo", "porno", "pito", "chupamela", "mamon", "mamona", "burro", "burra", "ctm", "hdp"];
+  function nombreRaro(w) {
+    var x = w.replace(/sch/g, "s");
+    if (/[^aeiouy]{4,}/.test(x)) return true;                  // 4 consonantes seguidas: wedwqdw, werfgg, sksksis
+    if (w.length >= 3 && !/[aeiouy]/.test(w)) return true;
+    if (/(.)\1\1/.test(w) || /(..)\1\1/.test(w)) return true;   // aaaa, jajaja
+    return /asdf|sdfg|dfgh|fghj|ghjk|hjkl|qwer|wert|erty|rtyu|zxcv|xcvb|cvbn|vbnm/.test(w);
+  }
+  function nombreBueno(nombre) {
+    var s = String(nombre || "");
+    if (/@|https?:|www\./i.test(s)) return false;
+    var letras;
+    try { letras = s.match(new RegExp("\\p{L}", "gu")) || []; } catch (e) { letras = s.match(/[a-zà-ÿñ]/gi) || []; }
+    if (letras.length < 2) return false;
+    var t = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]+/g, " ").trim();
+    if (!t) return true;                                         // nombre en otro alfabeto
+    var palabras = t.split(" "), junto = palabras.join("");
+    for (var i = 0; i < NOMBRE_TROZOS.length; i++) if (junto.indexOf(NOMBRE_TROZOS[i]) >= 0) return false;
+    for (var j = 0; j < palabras.length; j++) if (NOMBRE_PALABRAS.indexOf(palabras[j]) >= 0 || nombreRaro(palabras[j])) return false;
+    return true;
+  }
+  var PAISES = [["ES","España",34],["DE","Alemania",49],["AD","Andorra",376],["AR","Argentina",54],["BO","Bolivia",591],["BR","Brasil",55],["CL","Chile",56],["CO","Colombia",57],["CR","Costa Rica",506],["CU","Cuba",53],["EC","Ecuador",593],["US","EE. UU.",1],["SV","El Salvador",503],["FR","Francia",33],["GT","Guatemala",502],["HN","Honduras",504],["IT","Italia",39],["MX","México",52],["NI","Nicaragua",505],["PA","Panamá",507],["PY","Paraguay",595],["PE","Perú",51],["PT","Portugal",351],["PR","Puerto Rico",1],["DO","R. Dominicana",1],["GB","Reino Unido",44],["UY","Uruguay",598],["VE","Venezuela",58]];
   var ZONAS = {"Europe/Madrid":"ES","Africa/Ceuta":"ES","Atlantic/Canary":"ES","Europe/Berlin":"DE","Europe/Andorra":"AD","America/La_Paz":"BO","America/Sao_Paulo":"BR","America/Santiago":"CL","America/Punta_Arenas":"CL","America/Bogota":"CO","America/Costa_Rica":"CR","America/Havana":"CU","America/Guayaquil":"EC","America/New_York":"US","America/Chicago":"US","America/Denver":"US","America/Los_Angeles":"US","America/Phoenix":"US","America/El_Salvador":"SV","Europe/Paris":"FR","America/Guatemala":"GT","America/Tegucigalpa":"HN","Europe/Rome":"IT","America/Mexico_City":"MX","America/Cancun":"MX","America/Merida":"MX","America/Monterrey":"MX","America/Matamoros":"MX","America/Chihuahua":"MX","America/Ciudad_Juarez":"MX","America/Mazatlan":"MX","America/Bahia_Banderas":"MX","America/Hermosillo":"MX","America/Tijuana":"MX","America/Managua":"NI","America/Panama":"PA","America/Asuncion":"PY","America/Lima":"PE","Europe/Lisbon":"PT","Atlantic/Madeira":"PT","America/Puerto_Rico":"PR","America/Santo_Domingo":"DO","Europe/London":"GB","America/Montevideo":"UY","America/Caracas":"VE"};
   function zonaPais() {
     try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; if (ZONAS[z]) return ZONAS[z]; if (z.indexOf("America/Argentina/") === 0 || z === "America/Buenos_Aires") return "AR"; } catch (e) {}
@@ -482,6 +504,31 @@ h1 span{display:block;white-space:nowrap}
     err.hidden = true;
   };
   montarPaises(form.querySelector("[data-pais]"), form.elements.telefono);
+  var MAL_TEL = "Ese teléfono no existe. Pon el tuyo, que es donde os escribo.";
+  var MAL_CORREO = "Ese correo no existe. Pon el vuestro, que es donde os contesto.";
+  function revisarCampo(campo, cuerpo, malo) {
+    dbApi("revisar", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (!d || enviando) return;
+        var v = cuerpo.telefono !== undefined ? d.telefono : d.email;
+        if (v === true || v === undefined) return;
+        var sug = v && typeof v.sugerencia === "string" ? v.sugerencia : "";
+        err.textContent = sug ? "¿Querías poner " + sug + "? Revisa el correo." : malo;
+        err.hidden = false;
+        campo.setAttribute("aria-invalid", "true");
+      }).catch(function () {});
+  }
+  form.elements.telefono.addEventListener("blur", function () {
+    var v = form.elements.telefono.value.trim();
+    if (!v) return;
+    var tel = telCompleto(v, form.elements.pais.value);
+    if (!tel || !telBueno(tel)) { err.textContent = MAL_TEL; err.hidden = false; form.elements.telefono.setAttribute("aria-invalid", "true"); return; }
+    revisarCampo(form.elements.telefono, { telefono: tel }, MAL_TEL);
+  });
+  form.elements.email.addEventListener("blur", function () {
+    var v = form.elements.email.value.trim();
+    if (v) revisarCampo(form.elements.email, { email: v }, MAL_CORREO);
+  });
   form.addEventListener("input", quita);
   form.addEventListener("change", quita);
   form.addEventListener("focusin", function () { empezar().catch(function () {}); });
@@ -491,10 +538,12 @@ h1 span{display:block;white-space:nowrap}
     if (enviando) return;
     var nombre = form.elements.nombre.value.trim(), negocio = form.elements.negocio.value.trim(), tel = telCompleto(form.elements.telefono.value.trim(), form.elements.pais.value), correo = form.elements.email.value.trim();
     if (!nombre) return aviso("Escribe tu nombre.", form.elements.nombre);
+    if (!nombreBueno(nombre)) return aviso("Pon tu nombre de verdad, que es como te voy a llamar.", form.elements.nombre);
     if (!negocio) return aviso("Escribe el nombre de la inmobiliaria.", form.elements.negocio);
     if (!tel && !form.elements.pais.value) return aviso("Pon el prefijo de tu país delante del número, con el +.", form.elements.telefono);
-    if (!telBueno(tel)) return aviso("Revisa el teléfono, pon uno en el que te pueda escribir.", form.elements.telefono);
-    if (correo && !/^[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}$/.test(correo)) return aviso("Revisa el email, o déjalo en blanco.", form.elements.email);
+    if (!telBueno(tel)) return aviso(MAL_TEL, form.elements.telefono);
+    if (!correo) return aviso("Escribe tu email.", form.elements.email);
+    if (!/^[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}$/.test(correo)) return aviso(MAL_CORREO, form.elements.email);
     if (!form.elements.consentimiento.checked) return aviso("Marca la casilla para poder enviarlo.", form.querySelector("[data-consent]"));
     for (var i = 0; i < ORDEN.length - 1; i++) if (!resp[ORDEN[i]]) return ir(i, true);
     var datos = { nombre: nombre, telefono: tel, email: correo, negocio: negocio, canal: canal, consentimiento: true,
@@ -520,6 +569,7 @@ h1 span{display:block;white-space:nowrap}
       }).then(function (r) {
         clearTimeout(reloj);
         if (r.status === 400) return r.json().then(function (d) { throw (d && d.error) || 400; });
+        if (r.status === 422) return r.json().then(function (d) { throw "422:" + ((d && d.error) || "datos") + (d && typeof d.sugerencia === "string" ? "|" + d.sugerencia : ""); }, function () { throw 422; });
         if (!r.ok) throw r.status;
         return r.json();
       }, function (x) { clearTimeout(reloj); throw x; });
@@ -532,7 +582,10 @@ h1 span{display:block;white-space:nowrap}
       enviando = false;
       boton.removeAttribute("aria-busy");
       boton.textContent = BOTON;
-      if (x === 422) return aviso("Revisa tu nombre, la inmobiliaria y el teléfono.", form.elements.nombre);
+      if (x === "422:telefono") return aviso(MAL_TEL, form.elements.telefono);
+      if (x === "422:email") return aviso(MAL_CORREO, form.elements.email);
+      if (String(x).indexOf("422:correo") === 0) { var sug = String(x).split("|")[1]; return aviso(sug ? "¿Querías poner " + sug + "? Revisa el correo." : MAL_CORREO, form.elements.email); }
+      if (x === 422 || String(x).indexOf("422:") === 0) return aviso("Revisa tu nombre, la inmobiliaria y el teléfono.", form.elements.nombre);
       aviso(x === 429 ? "Ahora mismo entra mucha gente a la vez. Pulsa otra vez en un minuto." : "No ha llegado a enviarse. Pulsa otra vez el botón.");
     };
     var listo = function (r) {
