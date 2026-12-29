@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-NV+h73bUeYhJ/jxp4hslZnb++SZck5b9vjYUwkCprpc=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-PrYNjXpHWzpMxtr6zRCFC71YpdNRqyk+tIlsB2duav4=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DigitalBiel</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -360,13 +360,13 @@ h1 span{display:block}
 </head>
 <body>
 <header class="tope"><a class="logo" href="https://digitalbiel.com/" aria-label="DigitalBiel"><img src="/form/assets/logo.3d739433.webp" width="30" height="30" alt="">DigitalBiel</a></header>
-<p class="banda"><b>Abiertas las plazas de diciembre.</b> Reviso cada solicitud yo mismo.</p>
+<p class="banda"><b>Abiertas las plazas de enero.</b> Reviso cada solicitud yo mismo.</p>
 <main>
   <section class="portada" aria-labelledby="t-hero" id="pedir">
     <div class="col">
       <div class="cabeza">
         <h1 id="t-hero"><span>Más clientes,</span> <span class="az">sin perseguirlos tú.</span></h1>
-        <p class="sub">Uso la IA para que te lleguen más clientes<span data-tambien-web> y para quitarte el trabajo que repites cada semana</span>.</p>
+        <p class="sub">Te consigo reuniones con empresas por LinkedIn<span data-tambien-web> o clientes que te contactan desde anuncios en Instagram y Facebook</span>.</p>
       </div>
 
       <div class="test rec-caja" data-rec-arriba hidden><div class="rec" data-rec-dentro></div></div>
@@ -379,15 +379,20 @@ h1 span{display:block}
           <p class="cuenta" data-cuenta></p>
         </div>
 
-        <div class="paso" data-paso="sector">
+        <div class="paso" data-paso="sector" hidden>
           <h2>¿A qué se dedica tu negocio?</h2>
           <div class="ops">
-            <button class="op" type="button" data-v="industria">Industria o fabricación</button>
-            <button class="op" type="button" data-v="distribucion">Distribución o venta al por mayor</button>
-            <button class="op" type="button" data-v="construccion">Construcción, reformas o instalaciones</button>
-            <button class="op" type="button" data-v="consultoria">Consultoría o asesoría</button>
-            <button class="op" type="button" data-v="agencia">Agencia o servicios a empresas</button>
-            <button class="op" type="button" data-v="software">Software o tecnología</button>
+            <button class="op" type="button" data-v="industria" data-para="empresas">Industria o fabricación</button>
+            <button class="op" type="button" data-v="distribucion" data-para="empresas">Distribución o venta al por mayor</button>
+            <button class="op" type="button" data-v="construccion" data-para="empresas">Construcción, reformas o instalaciones</button>
+            <button class="op" type="button" data-v="consultoria" data-para="empresas">Consultoría o asesoría</button>
+            <button class="op" type="button" data-v="agencia" data-para="empresas">Agencia o servicios a empresas</button>
+            <button class="op" type="button" data-v="software" data-para="empresas">Software o tecnología</button>
+            <button class="op" type="button" data-v="reformas" data-para="particulares" hidden>Reformas, cocinas o baños</button>
+            <button class="op" type="button" data-v="clinica" data-para="particulares" hidden>Clínica, salud o estética</button>
+            <button class="op" type="button" data-v="inmobiliaria" data-para="particulares" hidden>Inmobiliaria</button>
+            <button class="op" type="button" data-v="academia" data-para="particulares" hidden>Academia o formación</button>
+            <button class="op" type="button" data-v="eventos" data-para="particulares" hidden>Bodas, eventos o viajes</button>
             <button class="op" type="button" data-v="otro">Otro</button>
             <button class="op" type="button" data-v="sinnegocio" hidden data-sin-negocio>No tengo negocio</button>
           </div>
@@ -400,9 +405,62 @@ h1 span{display:block}
         <div class="paso" data-paso="camino" hidden>
           <h2>¿Qué necesitas?</h2>
           <div class="ops">
-            <button class="op op-mapa" type="button" data-v="mapa"><span>Que me lleguen más clientes<small>Captación con IA, el Método MAPA</small></span></button>
+            <button class="op op-mapa" type="button" data-v="linkedin"><span>Reuniones con empresas<small>Te consigo reuniones con quien decide, por LinkedIn</small></span></button>
+            <button class="op op-mapa" type="button" data-v="anuncios"><span>Clientes que te escriben por WhatsApp<small>Anuncios en Instagram y Facebook que llevan a tu WhatsApp</small></span></button>
             <button class="op op-web" type="button" data-v="web"><span>Una web que me traiga clientes<small>Que te encuentren en Google y te pidan cita sin llamarte</small></span></button>
             <button class="op op-web" type="button" data-v="auto"><span>Automatizar procesos<small>Que el trabajo que repites cada semana se haga solo</small></span></button>
+          </div>
+        </div>
+        <div class="paso" data-paso="quien3" hidden>
+          <h2>¿A quién vendes?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="empresas">A empresas</button>
+            <button class="op" type="button" data-v="particulares">A particulares</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="fact20" hidden>
+          <h2>¿Cuánto factura tu negocio al mes?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="menos20">Menos de 20.000 €</button>
+            <button class="op" type="button" data-v="de20a50">De 20.000 a 50.000 €</button>
+            <button class="op" type="button" data-v="de50a150">De 50.000 a 150.000 €</button>
+            <button class="op" type="button" data-v="mas150">Más de 150.000 €</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="liticket" hidden>
+          <h2>¿Cuánto vale de media lo que vendes?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="menos1k">Menos de 1.000 €</button>
+            <button class="op" type="button" data-v="de1a10k">De 1.000 a 10.000 €</button>
+            <button class="op" type="button" data-v="mas10k">Más de 10.000 €</button>
+          </div>
+          <p class="pista">Lo que te paga un cliente de media</p>
+        </div>
+        <div class="paso" data-paso="lired" hidden>
+          <h2>¿Cuántos contactos tienes en LinkedIn?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="menos500">Menos de 500</button>
+            <button class="op" type="button" data-v="de500a2k">De 500 a 2.000</button>
+            <button class="op" type="button" data-v="mas2k">Más de 2.000</button>
+            <button class="op" type="button" data-v="nouso">No uso LinkedIn</button>
+          </div>
+        </div>
+        <div class="paso" data-paso="aninvierte" hidden>
+          <h2>¿Cuánto puedes poner al mes en anuncios?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="menos500">Menos de 500 €</button>
+            <button class="op" type="button" data-v="de500a1300">De 500 a 1.300 €</button>
+            <button class="op" type="button" data-v="mas1300">1.300 € o más</button>
+            <button class="op" type="button" data-v="nose">Aún no lo sé</button>
+          </div>
+          <p class="pista">Lo que pagas a Instagram y Facebook, aparte de mi trabajo</p>
+        </div>
+        <div class="paso" data-paso="ancontesta" hidden>
+          <h2>¿Cuánto tardas en contestar a un cliente que te escribe?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="hora">Menos de 1 hora</button>
+            <button class="op" type="button" data-v="dia">El mismo día</button>
+            <button class="op" type="button" data-v="mas">Más de un día</button>
           </div>
         </div>
         <div class="paso" data-paso="preocupa" hidden>
@@ -658,7 +716,7 @@ h1 span{display:block}
     </div>
   </section>
 
-  <section class="seccion como" aria-labelledby="t-como">
+  <section class="seccion como" aria-labelledby="t-como" hidden>
     <div class="col">
       <div class="como-cab">
         <h2 id="t-como">Así funciona <span class="az">el Método MAPA</span></h2>
@@ -703,7 +761,7 @@ h1 span{display:block}
     <div class="col">
       <h2 id="t-cierre">¿Lo vemos en tu negocio?</h2>
       <div class="intro">
-        <p>Seis preguntas y te digo al momento si se puede montar en tu empresa.<br>Si encaja, eliges hora ahí mismo.</p>
+        <p>Unas preguntas rápidas y eliges hora para hablar conmigo.<br>En la llamada te digo si encaja en tu empresa.</p>
       </div>
       <div class="yo"><img src="/form/assets/biel.4bac78d0.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><div><b>Te atiendo yo, Biel Torner</b><span>Fundador de DigitalBiel</span></div></div>
       <div><a class="btn" href="#pedir" data-cta="cierre">Ver si encaja en mi empresa</a></div>
@@ -834,13 +892,15 @@ h1 span{display:block}
   var CONSENTIMIENTO = "Acepto la política de privacidad.";
   var AGENDA = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2gEnjcmQjhsMsmXHDOpSoyB_KPQdLDgT91ObW_d20F8S0zGpajlhEu-yjluBV5zlEgY6rr68ry?gv=true";
   var CAMINOS = {
+    linkedin: ["quien3", "fact20", "liticket", "lired", "decide"],
+    anuncios: ["quien3", "fact20", "aninvierte", "ancontesta", "adantes", "decide"],
     mapa: ["preocupa", "contactos", "captais", "factura", "urgencia", "decide"],
     web: ["tieneweb", "quiere", "tambien", "urgencia", "decide"],
     auto: ["procesos", "tiempo", "urgencia", "decide"],
     nada: ["aprende"]
   };
-  var PREG = ["sector", "camino", "preocupa", "contactos", "captais", "factura", "tieneweb", "quiere", "tambien", "urgencia", "decide", "procesos", "tiempo", "aprende", "para", "laquien", "punto", "cuando", "adquien", "adfactura", "adantes", "adinvierte", "adquiere"];
-  var ORDEN = ["sector", "camino"].concat(CAMINOS.mapa, ["datos"]);
+  var PREG = ["sector", "camino", "quien3", "fact20", "liticket", "lired", "aninvierte", "ancontesta", "preocupa", "contactos", "captais", "factura", "tieneweb", "quiere", "tambien", "urgencia", "decide", "procesos", "tiempo", "aprende", "para", "laquien", "punto", "cuando", "adquien", "adfactura", "adantes", "adinvierte", "adquiere"];
+  var ORDEN = ["sector", "camino"].concat(CAMINOS.linkedin, ["datos"]);
   var RECURSOS = {
     apify: ["Te paso el prompt para sacar clientes con Apify.", "Aquí tienes el prompt de Apify.", "Copiar el prompt"],
     copiaweb: ["Te paso el prompt para que Claude copie cualquier web.", "Aquí tienes el prompt para copiar una web.", "Copiar el prompt"],
@@ -890,6 +950,7 @@ h1 span{display:block}
   var slug = location.pathname.replace(/^\/(form\/?)?|\/$/g, "");
   var recurso = Object.prototype.hasOwnProperty.call(RECURSOS, slug) ? slug : null;
   var fijo = Object.prototype.hasOwnProperty.call(CAMINOS, slug) ? slug : null;
+  if (fijo === "mapa" || fijo === "linkedin" || fijo === "anuncios") fijo = null;
   if (recurso === "video") { fijo = "mapa"; var tw = document.querySelector("[data-tambien-web]"); if (tw) tw.hidden = true; }
   if (recurso && Object.prototype.hasOwnProperty.call(MONTA, recurso)) { var sn = document.querySelector("[data-sin-negocio]"); if (sn) sn.hidden = false; }
   var montaOn = !!recurso && Object.prototype.hasOwnProperty.call(MONTA, recurso);
@@ -902,7 +963,7 @@ h1 span{display:block}
     document.querySelector(".portada .sub").textContent = pt[2];
     var bd = document.querySelector(".banda"); if (bd) bd.hidden = true;
   }
-  if (recurso && recurso !== "video") CAMINOS = { mapa: ["preocupa", "factura"], web: ["tieneweb"], auto: ["procesos"], nada: ["aprende"] };
+  if (recurso && recurso !== "video") CAMINOS = { linkedin: ["quien3", "fact20"], anuncios: ["quien3", "fact20", "aninvierte"], mapa: ["preocupa", "factura"], web: ["tieneweb"], auto: ["procesos"], nada: ["aprende"] };
   if (recurso === "lanzarweb") {
     CAMINOS.lanza = ["para", "laquien", "punto", "quiere", "cuando"]; fijo = "lanza";
     var como = document.querySelector(".seccion.como"); if (como) como.hidden = true;
@@ -991,11 +1052,14 @@ h1 span{display:block}
   var trozosEl = test.querySelector("[data-trozos]"), cuenta = test.querySelector("[data-cuenta]"), atras = test.querySelector("[data-atras]");
   function ponerCamino(c) {
     resp.camino = c;
-    ORDEN = (c === "lanza" || c === "ads" ? [] : ["sector"]).concat(fijo ? [] : ["camino"], CAMINOS[c], montaOn ? ["monta"] : [], nuevo ? [] : ["datos"]);
+    var servicio = c === "linkedin" || c === "anuncios";
+    ORDEN = servicio
+      ? ["quien3", "sector"].concat(CAMINOS[c].filter(function (k) { return k !== "quien3"; }), montaOn ? ["monta"] : [], nuevo ? [] : ["datos"])
+      : (c === "lanza" || c === "ads" ? [] : ["sector"]).concat(fijo ? [] : ["camino"], CAMINOS[c], montaOn ? ["monta"] : [], nuevo ? [] : ["datos"]);
     trozosEl.textContent = "";
     for (var i = 0; i < ORDEN.length; i++) trozosEl.appendChild(document.createElement("i"));
   }
-  ponerCamino(fijo || "mapa");
+  ponerCamino(fijo || "linkedin");
   if (!fijo) delete resp.camino;
   pasos[ORDEN[0]].hidden = false;
   if (nuevo) { pasos[ORDEN[0]].hidden = true; pasos.sector.hidden = true; pasos.datos.hidden = false; test.querySelector(".barra").hidden = true; }
@@ -1059,9 +1123,15 @@ h1 span{display:block}
           setTimeout(function () { ir(1, true); }, 220);
           return;
         }
-        if (k === "sector" && resp.camino === "nada") { ponerCamino(fijo || "mapa"); if (!fijo) delete resp.camino; }
+        if (k === "sector" && resp.camino === "nada") { ponerCamino(fijo || "linkedin"); if (!fijo) delete resp.camino; }
         if (k === "camino") ponerCamino(b.getAttribute("data-v"));
         else resp[k] = b.getAttribute("data-v");
+        if (k === "quien3") {
+          var quien = resp.quien3;
+          ponerCamino(quien === "particulares" ? "anuncios" : "linkedin"); resp.quien3 = quien;
+          pasos.sector.querySelectorAll("[data-para]").forEach(function (x) { x.hidden = x.getAttribute("data-para") !== quien; });
+          if (resp.sector && resp.sector !== "otro") { var ya = pasos.sector.querySelector('[data-v="' + resp.sector + '"]'); if (ya && ya.hidden) { delete resp.sector; ya.removeAttribute("aria-pressed"); } }
+        }
         if (k === "para") {
           ponerCamino("lanza");
           if (resp.para !== "negocio") { ORDEN = ["para"]; trozosEl.textContent = ""; trozosEl.appendChild(document.createElement("i")); }
@@ -1077,7 +1147,7 @@ h1 span{display:block}
     var campo = pasos.sector.querySelector("#f-sector-otro"), texto = campo.value.trim();
     if (texto.length < 2) { campo.setAttribute("aria-invalid", "true"); campo.focus(); return; }
     campo.removeAttribute("aria-invalid");
-    if (resp.camino === "nada") { ponerCamino(fijo || "mapa"); if (!fijo) delete resp.camino; }
+    if (resp.camino === "nada") { ponerCamino(fijo || "linkedin"); if (!fijo) delete resp.camino; }
     resp.sector = "otro"; resp.sector_otro = texto.slice(0, 80);
     evento("form_paso", { paso: 1, pregunta: "sector", respuesta: "otro", camino: resp.camino || "" });
     empezar().catch(function () {});
@@ -1399,7 +1469,7 @@ h1 span{display:block}
         pasos.datos.hidden = true;
         test.querySelector("[data-monte]").hidden = false;
         test.querySelector(".barra").hidden = false;
-        ponerCamino(fijo || "mapa"); if (!fijo) delete resp.camino;
+        ponerCamino(fijo || "linkedin"); if (!fijo) delete resp.camino;
         actual = 0; pasos[ORDEN[0]].hidden = false; barra(0);
         enviando = false; boton.removeAttribute("aria-busy"); boton.textContent = BOTON;
         evento("form_enviado", { paso: "datos" });
@@ -1408,7 +1478,7 @@ h1 span{display:block}
       }
       var hecho = test.querySelector("[data-hecho]");
       hecho.querySelector("[data-quien]").textContent = ", " + nombre.split(" ")[0];
-      var sirve = r.encaja !== false || !!r.parte;
+      var sirve = r.encaja !== false || !!r.parte || !!r.agenda; // 28/12/2026: en los dos servicios el que no encaja también elige hora (el Worker manda agenda)
       var conRec = recurso && r.recurso && pintarRecurso(hecho.querySelector("[data-rec]"), r.recurso);
       if (conRec) {
         test.querySelector("[data-regalo]").hidden = true;
