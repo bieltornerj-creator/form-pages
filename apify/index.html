@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-XxiJ7wbyys9b3W3jUgQZ6ZupRYhWD697FlPIFdIA5pE=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-WV+r7bA4GNRBchrmTY+WDPGTOrdwzng3tK8NxPKFra4=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DigitalBiel</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -379,6 +379,16 @@ h1 span{display:block}
           <p class="cuenta" data-cuenta></p>
         </div>
 
+        <div class="paso" data-paso="empresa" hidden>
+          <h2>¿Cómo se llama tu empresa y a qué se dedica?</h2>
+          <div class="otro-sector">
+            <div class="campo"><label for="f-empresa">Nombre de tu empresa</label><input id="f-empresa" type="text" autocomplete="organization" maxlength="100" placeholder="Cómo se llama"></div>
+            <div class="campo"><label for="f-empresa-dedica">¿A qué se dedica?</label><input id="f-empresa-dedica" type="text" maxlength="120" placeholder="Por ejemplo, consultoría"></div>
+            <p class="err" data-empresa-err role="alert" hidden></p>
+            <button class="btn" type="button" data-empresa-seguir>Seguir</button>
+            <button class="op" type="button" data-sin-empresa hidden>Aún no tengo empresa</button>
+          </div>
+        </div>
         <div class="paso" data-paso="sector" hidden>
           <h2>¿A qué se dedica tu negocio?</h2>
           <div class="ops">
@@ -1053,13 +1063,8 @@ h1 span{display:block}
   }
   if (nuevo) {
     test.querySelector("[data-datos-t]").textContent = "Rellena tus datos y te lo mando a tu correo";
-    test.querySelector("label[for=f-negocio]").textContent = "Nombre de tu negocio";
-    test.querySelector("#f-negocio").placeholder = "Cómo se llama";
-    var filaDedica = test.querySelector("[data-fila-dedica]");
-    filaDedica.insertBefore(test.querySelector("[data-campo-negocio]"), filaDedica.firstChild);
-    filaDedica.hidden = false;
+    test.querySelector("[data-campo-negocio]").hidden = true;
     test.querySelector("[data-fila-email]").classList.add("fila-1");
-    test.querySelector("[data-casilla-sinnegocio]").hidden = false;
     test.querySelector("#f-email").required = true;
     test.querySelector("label[for=f-email] small").textContent = "";
   }
@@ -1072,7 +1077,7 @@ h1 span{display:block}
   }
   var correoEnviado = "";
   var pasos = {}, resp = {}, actual = 0;
-  PREG.concat(["monta", "datos"]).forEach(function (k) { pasos[k] = test.querySelector("[data-paso=" + k + "]"); });
+  PREG.concat(["empresa", "monta", "datos"]).forEach(function (k) { pasos[k] = test.querySelector("[data-paso=" + k + "]"); });
   var trozosEl = test.querySelector("[data-trozos]"), cuenta = test.querySelector("[data-cuenta]"), atras = test.querySelector("[data-atras]");
   function ponerCamino(c) {
     resp.camino = c;
@@ -1080,6 +1085,12 @@ h1 span{display:block}
     ORDEN = servicio
       ? ["quien3", "sector"].concat(CAMINOS[c].filter(function (k) { return k !== "quien3"; }), montaOn ? ["monta"] : [], nuevo ? [] : ["datos"])
       : (c === "lanza" || c === "ads" || c === "lm" ? [] : ["sector"]).concat(fijo ? [] : ["camino"], CAMINOS[c], montaOn ? ["monta"] : [], nuevo ? [] : ["datos"]);
+    if (nuevo) {
+      if (resp.sinempresa && c === "lanza") ORDEN = [];
+      else if (resp.sinempresa && c === "nada") ORDEN = ["aprende"];
+      else ORDEN = ORDEN.filter(function (k) { return k !== "sector" && !(resp.sinempresa && k === "adquien"); });
+      ORDEN.unshift("empresa");
+    }
     trozosEl.textContent = "";
     for (var i = 0; i < ORDEN.length; i++) trozosEl.appendChild(document.createElement("i"));
   }
@@ -1097,7 +1108,7 @@ h1 span{display:block}
 
   function ir(n, enfocar) {
     if (nuevo && vale && n >= ORDEN.length) return completar();
-    PREG.concat(["monta", "datos"]).forEach(function (k) { pasos[k].hidden = true; });
+    PREG.concat(["empresa", "monta", "datos"]).forEach(function (k) { pasos[k].hidden = true; });
     actual = n;
     var p = pasos[ORDEN[n]];
     if (ORDEN[n] === "datos") veredicto();
@@ -1118,14 +1129,17 @@ h1 span{display:block}
         if (k === "adquien") {
           var cajaN = pasos.adquien.querySelector("[data-adnegocio]");
           resp.adquien = b.getAttribute("data-v");
-          if (resp.adquien !== "ninguno") { cajaN.hidden = false; pasos.adquien.querySelector("#f-adnegocio").focus(); return; }
-          cajaN.hidden = true; delete resp.adnegocio;
+          if (resp.adquien !== "ninguno" && !resp.dedica) { cajaN.hidden = false; pasos.adquien.querySelector("#f-adnegocio").focus(); return; }
+          cajaN.hidden = true;
+          if (resp.adquien !== "ninguno") { resp.adnegocio = resp.dedica.slice(0, 80); var na = ORDEN.indexOf("adquien"); evento("form_paso", { paso: na + 1, pregunta: "adquien", respuesta: resp.adquien, camino: resp.camino }); setTimeout(function () { ir(na + 1, true); }, 220); return; }
+          delete resp.adnegocio;
           CAMINOS[resp.camino] = LISTAS_QUIEN[resp.camino][1].slice(); ponerCamino(resp.camino);
           evento("form_paso", { paso: 1, pregunta: "adquien", respuesta: "ninguno", camino: resp.camino });
           setTimeout(function () { ir(1, true); }, 220);
           return;
         }
-        if (k === "laquien") {
+        if (k === "laquien" && resp.dedica) resp.lanegocio = resp.dedica.slice(0, 80);
+        if (k === "laquien" && !resp.dedica) {
           resp.laquien = b.getAttribute("data-v");
           pasos.laquien.querySelector("[data-lanegocio]").hidden = false;
           pasos.laquien.querySelector("#f-lanegocio").focus();
@@ -1158,7 +1172,7 @@ h1 span{display:block}
         }
         if (k === "para") {
           ponerCamino("lanza");
-          if (resp.para !== "negocio") { ORDEN = ["para"]; trozosEl.textContent = ""; trozosEl.appendChild(document.createElement("i")); }
+          if (resp.para !== "negocio") { ORDEN = nuevo ? ["empresa", "para"] : ["para"]; trozosEl.textContent = ""; trozosEl.appendChild(document.createElement("i")); }
         }
         var n = ORDEN.indexOf(k);
         evento("form_paso", { paso: n + 1, pregunta: k, respuesta: resp[k], camino: resp.camino || "" });
@@ -1176,6 +1190,47 @@ h1 span{display:block}
     evento("form_paso", { paso: 1, pregunta: "sector", respuesta: "otro", camino: resp.camino || "" });
     empezar().catch(function () {});
     ir(1, true);
+  });
+  var cajaEmp = pasos.empresa;
+  if (nuevo) {
+    cajaEmp.querySelector("[data-sin-empresa]").hidden = !(fijo === "ads" || fijo === "lm" || fijo === "lanza" || montaOn);
+    ["adquien", "para"].forEach(function (k) { var b = pasos[k].querySelector('[data-v="ninguno"], [data-v="sinnegocio"]'); if (b) b.hidden = true; });
+  }
+  function empresaHecha() {
+    var n = ORDEN.indexOf("empresa");
+    evento("form_paso", { paso: n + 1, pregunta: "empresa", respuesta: resp.sinempresa ? "sinempresa" : "empresa", camino: resp.camino || "" });
+    empezar().catch(function () {});
+    ir(n + 1, true);
+  }
+  cajaEmp.querySelector("[data-empresa-seguir]").addEventListener("click", function () {
+    var ce = cajaEmp.querySelector("#f-empresa"), cd = cajaEmp.querySelector("#f-empresa-dedica"), err = cajaEmp.querySelector("[data-empresa-err]");
+    var ve = ce.value.trim(), vd = cd.value.trim();
+    ce.removeAttribute("aria-invalid"); cd.removeAttribute("aria-invalid");
+    var mal = !textoBueno(ve, 2) ? [ce, ve ? "Revisa el nombre de tu empresa." : "Escribe cómo se llama tu empresa."]
+      : !textoBueno(vd, 3) ? [cd, vd ? "Cuéntame a qué se dedica tu empresa." : "Escribe a qué se dedica tu empresa."] : null;
+    if (mal) { mal[0].setAttribute("aria-invalid", "true"); err.textContent = mal[1]; err.hidden = false; mal[0].focus(); evento("form_error", { motivo: "empresa", paso: "empresa" }); return; }
+    err.hidden = true;
+    var antes = resp.sinempresa; delete resp.sinempresa;
+    resp.empresa = ve.slice(0, 100); resp.dedica = vd.slice(0, 120);
+    resp.sector = "otro"; resp.sector_otro = resp.dedica.slice(0, 80);
+    if (antes) {
+      var c = resp.camino;
+      if (c === "ads" || c === "lm") { CAMINOS[c] = LISTAS_QUIEN[c][0].slice(); delete resp.adquien; ponerCamino(c); }
+      else if (c === "lanza") { delete resp.para; ponerCamino("lanza"); }
+      else { ponerCamino(fijo || "linkedin"); if (!fijo) delete resp.camino; }
+    }
+    empresaHecha();
+  });
+  cajaEmp.querySelector("[data-sin-empresa]").addEventListener("click", function () {
+    resp.sinempresa = true; delete resp.empresa; delete resp.dedica; delete resp.adnegocio; delete resp.lanegocio; delete resp.sector_otro;
+    var c = resp.camino;
+    if (c === "ads" || c === "lm") { resp.adquien = "ninguno"; CAMINOS[c] = LISTAS_QUIEN[c][1].slice(); ponerCamino(c); }
+    else if (c === "lanza") { resp.para = "sinnegocio"; ponerCamino("lanza"); }
+    else { resp.sector = "sinnegocio"; ponerCamino("nada"); }
+    empresaHecha();
+  });
+  ["#f-empresa", "#f-empresa-dedica"].forEach(function (q) {
+    cajaEmp.querySelector(q).addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); cajaEmp.querySelector("[data-empresa-seguir]").click(); } });
   });
   pasos.sector.querySelector("#f-sector-otro").addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); pasos.sector.querySelector("[data-sector-seguir]").click(); }
@@ -1391,13 +1446,7 @@ h1 span{display:block}
     if (recurso === "cuaderno" && !correo) return avisoForm("falta_email", "Escribe tu email: el cuaderno te llega ahí.", form.elements.email);
     if (!correo) return avisoForm("falta_email", "Escribe tu email.", form.elements.email);
     if (!CORREO_RE.test(correo)) return avisoForm("email_mal", MAL_CORREO, form.elements.email);
-    var sinNegocio = nuevo && form.elements.sinnegocio.checked, suNegocio = form.elements.negocio.value.trim(), dedica = form.elements.dedica.value.trim();
-    if (nuevo && !sinNegocio) {
-      if (!suNegocio) return avisoForm("falta_negocio", "Escribe cómo se llama tu negocio. Si aún no tienes, marca la casilla de abajo.", form.elements.negocio);
-      if (!textoBueno(suNegocio, 2)) return avisoForm("negocio_mal", "Revisa el nombre de tu negocio.", form.elements.negocio);
-      if (!dedica) return avisoForm("falta_dedica", "Escribe a qué se dedica tu negocio.", form.elements.dedica);
-      if (!textoBueno(dedica, 3)) return avisoForm("dedica_mal", "Cuéntame a qué se dedica tu negocio.", form.elements.dedica);
-    }
+    var suNegocio = form.elements.negocio.value.trim();
     if (!nuevo && resp.sector !== "sinnegocio" && !textoBueno(suNegocio, 2))
       return avisoForm(suNegocio ? "negocio_mal" : "falta_negocio", suNegocio ? "Revisa el nombre de tu negocio." : "Escribe cómo se llama tu negocio.", form.elements.negocio);
     correoEnviado = correo;
@@ -1409,8 +1458,6 @@ h1 span{display:block}
       consentimiento: true, consentimiento_texto: CONSENTIMIENTO, website: form.elements.website.value, camino: resp.camino };
     if (nuevo) {
       var ses = sesionPh(); if (ses) datos.sesion = ses;
-      if (sinNegocio) datos.sinnegocio = true; else { datos.negocio = suNegocio; datos.dedica = dedica; }
-      ["#f-lanegocio", "#f-adnegocio"].forEach(function (q) { var c = test.querySelector(q); if (c && !c.value) c.value = dedica; });
     }
     else {
       CAMINOS[resp.camino].forEach(function (k) { datos[k] = resp[k]; });
@@ -1545,7 +1592,7 @@ h1 span{display:block}
   function completar() {
     if (completando || !vale) return;
     completando = true;
-    PREG.concat(["monta", "datos"]).forEach(function (k) { pasos[k].hidden = true; });
+    PREG.concat(["empresa", "monta", "datos"]).forEach(function (k) { pasos[k].hidden = true; });
     monteErr.hidden = true;
     cuenta.textContent = "Enviando…";
     var datos = { vale: vale, camino: resp.camino };
@@ -1554,6 +1601,7 @@ h1 span{display:block}
     if ((resp.camino === "ads" || resp.camino === "lm") && resp.adquien !== "ninguno" && resp.adnegocio) datos.negocio = resp.adnegocio;
     if (resp.camino === "lanza" && resp.para === "negocio" && resp.lanegocio) datos.negocio = resp.lanegocio;
     CAMINOS[resp.camino].forEach(function (k) { datos[k] = resp[k]; });
+    if (resp.sinempresa) datos.sinempresa = true; else if (resp.empresa) { datos.empresa = resp.empresa; datos.dedica = resp.dedica; }
     if (montaOn && resp.camino !== "nada" && resp.monta && resp.monta.length) datos.monta = resp.monta;
     dbApi("completar", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { s: r.status, d: d }; }); })
