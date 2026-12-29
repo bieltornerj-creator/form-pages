@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-PrYNjXpHWzpMxtr6zRCFC71YpdNRqyk+tIlsB2duav4=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFRJKn7W4xdkUy2Yon5BqxkeyotpYvTsf7H35/86PpE=' 'sha256-XxiJ7wbyys9b3W3jUgQZ6ZupRYhWD697FlPIFdIA5pE=' 'sha256-bIhCf/D85RqlPHrsUC2m9p4hMGcN2aUUunz0CFGNqNM=' https://digitalbiel.com/ingest/static/; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' https://digitalbiel.com; media-src https://digitalbiel.com; font-src 'self'; connect-src 'self' https://digitalbiel.com https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DigitalBiel</title>
 <meta name="description" content="Webs que traen clientes, automatizaciones que te quitan horas y salir en Google y en las IA. Responde 4 preguntas y hablamos 30 minutos.">
@@ -626,6 +626,14 @@ h1 span{display:block}
             <button class="op" type="button" data-v="consejo">Aún no lo sé, quiero que me aconsejes</button>
           </div>
         </div>
+        <div class="paso" data-paso="liquiere" hidden>
+          <h2>¿En qué te puedo ayudar?</h2>
+          <div class="ops">
+            <button class="op" type="button" data-v="reuniones">Que me consigas reuniones por LinkedIn</button>
+            <button class="op" type="button" data-v="perfil">Que me hagas el perfil y los lead magnets</button>
+            <button class="op" type="button" data-v="consejo">Aún no lo sé, quiero que me aconsejes</button>
+          </div>
+        </div>
         <div class="paso" data-paso="procesos" hidden>
           <h2>¿Qué te gustaría automatizar?</h2>
           <div class="ops">
@@ -899,7 +907,7 @@ h1 span{display:block}
     auto: ["procesos", "tiempo", "urgencia", "decide"],
     nada: ["aprende"]
   };
-  var PREG = ["sector", "camino", "quien3", "fact20", "liticket", "lired", "aninvierte", "ancontesta", "preocupa", "contactos", "captais", "factura", "tieneweb", "quiere", "tambien", "urgencia", "decide", "procesos", "tiempo", "aprende", "para", "laquien", "punto", "cuando", "adquien", "adfactura", "adantes", "adinvierte", "adquiere"];
+  var PREG = ["sector", "camino", "quien3", "fact20", "liticket", "lired", "aninvierte", "ancontesta", "preocupa", "contactos", "captais", "factura", "tieneweb", "quiere", "tambien", "urgencia", "decide", "procesos", "tiempo", "aprende", "para", "laquien", "punto", "cuando", "adquien", "adfactura", "adantes", "adinvierte", "adquiere", "liquiere"];
   var ORDEN = ["sector", "camino"].concat(CAMINOS.linkedin, ["datos"]);
   var RECURSOS = {
     apify: ["Te paso el prompt para sacar clientes con Apify.", "Aquí tienes el prompt de Apify.", "Copiar el prompt"],
@@ -911,6 +919,8 @@ h1 span{display:block}
     presupuesto: ["Te paso los 10 prompts para que te acepten los presupuestos.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
     cadaia: ["Te paso la lista de las 10 IA con el enlace de cada una.", "Aquí tienes las 10 IA.", ""],
     anuncio: ["Te paso la guía para montar tu primer anuncio en Instagram.", "Aquí tienes la guía.", ""],
+    perfil: ["Te paso la guía para revisar tu perfil de LinkedIn.", "Aquí tienes la guía.", ""],
+    lead: ["Te paso los 4 lead magnets que funcionan en LinkedIn.", "Aquí tienes la guía.", ""],
     ideas: ["Te paso los 10 prompts para sacar dos semanas de contenido de tus clientes.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
     visitas: ["Te paso los 10 prompts para que tu web traiga clientes.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
     rapida: ["Te paso los 10 prompts para que tu web cargue rápido.", "Aquí tienes los 10 prompts.", "Copiar los 10 prompts"],
@@ -933,6 +943,8 @@ h1 span{display:block}
     presupuesto: ["10 prompts para que te", "acepten los presupuestos.", "Rellena el formulario de abajo y te mando los 10 prompts a tu correo.", "Mandármelo al correo"],
     cadaia: ["Para qué sirve", "cada IA.", "Rellena el formulario de abajo y te mando las 10 IA a tu correo.", "Mandármelo al correo"],
     anuncio: ["Tu primer anuncio", "en Instagram.", "Rellena el formulario de abajo y te mando la guía paso a paso a tu correo.", "Mandármelo al correo"],
+    perfil: ["Tu perfil de LinkedIn", "en 10 minutos.", "Rellena el formulario de abajo y te mando la guía a tu correo.", "Mandármelo al correo"],
+    lead: ["4 lead magnets que", "funcionan en LinkedIn.", "Rellena el formulario de abajo y te mando la guía a tu correo.", "Mandármelo al correo"],
     ia: ["La lista para que ChatGPT", "recomiende tu negocio.", "Rellena el formulario de abajo y te mando la lista a tu correo.", "Mandármelo al correo"],
     ideas: ["10 prompts para sacar", "contenido de tus clientes.", "Rellena el formulario de abajo y te mando los 10 prompts a tu correo.", "Mandármelo al correo"],
     visitas: ["10 prompts para que", "tu web traiga clientes.", "Rellena el formulario de abajo y te mando los 10 prompts a tu correo.", "Mandármelo al correo"],
@@ -980,6 +992,18 @@ h1 span{display:block}
     var comoA = document.querySelector(".seccion.como"); if (comoA) comoA.hidden = true;
     var mo = document.querySelector("[data-monte]");
     if (mo) { mo.querySelector("h2").textContent = "¿Te ayudo con tus anuncios?"; mo.querySelector("p").textContent = "Contesta estas preguntas, es menos de un minuto."; }
+  }
+  var LISTAS_QUIEN = {
+    ads: [["adquien", "adfactura", "adantes", "adinvierte", "adquiere"], ["adquien", "adantes", "adinvierte", "adquiere"]],
+    lm: [["adquien", "fact20", "liticket", "lired", "liquiere"], ["adquien", "lired", "liquiere"]]
+  };
+  var GUIA_LI = recurso === "perfil" || recurso === "lead";
+  var GUIA = recurso === "anuncio" || GUIA_LI;
+  if (GUIA_LI) {
+    CAMINOS.lm = LISTAS_QUIEN.lm[0].slice(); fijo = "lm";
+    var comoL = document.querySelector(".seccion.como"); if (comoL) comoL.hidden = true;
+    var moL = document.querySelector("[data-monte]");
+    if (moL) { moL.querySelector("h2").textContent = "¿Te ayudo con tu LinkedIn?"; moL.querySelector("p").textContent = "Contesta estas preguntas, es menos de un minuto."; }
   }
 
   var q = new URLSearchParams(location.search);
@@ -1055,7 +1079,7 @@ h1 span{display:block}
     var servicio = c === "linkedin" || c === "anuncios";
     ORDEN = servicio
       ? ["quien3", "sector"].concat(CAMINOS[c].filter(function (k) { return k !== "quien3"; }), montaOn ? ["monta"] : [], nuevo ? [] : ["datos"])
-      : (c === "lanza" || c === "ads" ? [] : ["sector"]).concat(fijo ? [] : ["camino"], CAMINOS[c], montaOn ? ["monta"] : [], nuevo ? [] : ["datos"]);
+      : (c === "lanza" || c === "ads" || c === "lm" ? [] : ["sector"]).concat(fijo ? [] : ["camino"], CAMINOS[c], montaOn ? ["monta"] : [], nuevo ? [] : ["datos"]);
     trozosEl.textContent = "";
     for (var i = 0; i < ORDEN.length; i++) trozosEl.appendChild(document.createElement("i"));
   }
@@ -1096,8 +1120,8 @@ h1 span{display:block}
           resp.adquien = b.getAttribute("data-v");
           if (resp.adquien !== "ninguno") { cajaN.hidden = false; pasos.adquien.querySelector("#f-adnegocio").focus(); return; }
           cajaN.hidden = true; delete resp.adnegocio;
-          CAMINOS.ads = ["adquien", "adantes", "adinvierte", "adquiere"]; ponerCamino("ads");
-          evento("form_paso", { paso: 1, pregunta: "adquien", respuesta: "ninguno", camino: "ads" });
+          CAMINOS[resp.camino] = LISTAS_QUIEN[resp.camino][1].slice(); ponerCamino(resp.camino);
+          evento("form_paso", { paso: 1, pregunta: "adquien", respuesta: "ninguno", camino: resp.camino });
           setTimeout(function () { ir(1, true); }, 220);
           return;
         }
@@ -1173,8 +1197,8 @@ h1 span{display:block}
     if (texto.length < 2) { campo.setAttribute("aria-invalid", "true"); campo.focus(); return; }
     campo.removeAttribute("aria-invalid");
     resp.adnegocio = texto.slice(0, 80);
-    CAMINOS.ads = ["adquien", "adfactura", "adantes", "adinvierte", "adquiere"]; ponerCamino("ads");
-    evento("form_paso", { paso: 1, pregunta: "adquien", respuesta: resp.adquien, camino: "ads" });
+    CAMINOS[resp.camino] = LISTAS_QUIEN[resp.camino][0].slice(); ponerCamino(resp.camino);
+    evento("form_paso", { paso: 1, pregunta: "adquien", respuesta: resp.adquien, camino: resp.camino });
     ir(1, true);
   });
   pasos.adquien.querySelector("#f-adnegocio").addEventListener("keydown", function (e) {
@@ -1452,7 +1476,7 @@ h1 span{display:block}
           : "Te lo he mandado a " + correo + ".\nSi no lo ves, mira en spam o en promociones."));
         dentro.hidden = false;
         evento(r.repetido ? "recurso_repetido" : "recurso_entregado", { por: "correo" });
-        if (recurso === "lanzarweb" || recurso === "anuncio") { var cie = document.querySelector(".seccion.cierre"); if (cie) cie.hidden = true; }
+        if (recurso === "lanzarweb" || GUIA) { var cie = document.querySelector(".seccion.cierre"); if (cie) cie.hidden = true; }
         if (typeof r.vale !== "string") {
           arriba.hidden = false; test.hidden = true;
           document.querySelector(".portada .sub").hidden = true;
@@ -1525,9 +1549,9 @@ h1 span{display:block}
     monteErr.hidden = true;
     cuenta.textContent = "Enviando…";
     var datos = { vale: vale, camino: resp.camino };
-    if (resp.camino !== "lanza" && resp.camino !== "ads") datos.sector = resp.sector;
+    if (resp.camino !== "lanza" && resp.camino !== "ads" && resp.camino !== "lm") datos.sector = resp.sector;
     if (resp.sector === "otro") datos.sector_otro = resp.sector_otro || "";
-    if (resp.camino === "ads" && resp.adquien !== "ninguno" && resp.adnegocio) datos.negocio = resp.adnegocio;
+    if ((resp.camino === "ads" || resp.camino === "lm") && resp.adquien !== "ninguno" && resp.adnegocio) datos.negocio = resp.adnegocio;
     if (resp.camino === "lanza" && resp.para === "negocio" && resp.lanegocio) datos.negocio = resp.lanegocio;
     CAMINOS[resp.camino].forEach(function (k) { datos[k] = resp[k]; });
     if (montaOn && resp.camino !== "nada" && resp.monta && resp.monta.length) datos.monta = resp.monta;
@@ -1557,7 +1581,7 @@ h1 span{display:block}
     var t = hecho.querySelector("[data-hecho-t]");
     if (!llama) {
       hecho.querySelectorAll("[data-con-agenda], [data-sin-agenda], [data-whatsapp]").forEach(function (x) { x.hidden = true; });
-      t.textContent = r.yaEstaba ? "Ya me lo habías mandado, " + n + "." : "Gracias, " + n + ". " + (recurso === "anuncio" ? "La guía ya la tienes en tu correo." : "Los prompts ya los tienes en tu correo.");
+      t.textContent = r.yaEstaba ? "Ya me lo habías mandado, " + n + "." : "Gracias, " + n + ". " + (GUIA ? "La guía ya la tienes en tu correo." : "Los prompts ya los tienes en tu correo.");
     } else {
       var conAg = !!(AGENDA || r.agenda);
       t.textContent = (r.parte ? "Podemos empezar por una parte, " : resp.camino === "lanza" ? "Te lo puedo hacer yo, " : "Te lo puedo montar, ") + n + ". " + (conAg ? "Elige hora." : "Te escribo hoy.");
@@ -1565,7 +1589,7 @@ h1 span{display:block}
       if (r.agenda && typeof r.agenda.vale === "string") agendaPropia(hecho, r.agenda, n);
       else if (AGENDA) googleAgenda(hecho);
       hecho.querySelectorAll("[data-whatsapp]").forEach(function (a) {
-        a.href = "https://wa.me/34684408856?text=" + encodeURIComponent("Hola Biel, soy " + n + (recurso === "anuncio" ? ". Me he llevado tu guía de anuncios y quiero que me ayudes." : ". Me he llevado tus prompts y quiero que me lo montes."));
+        a.href = "https://wa.me/34684408856?text=" + encodeURIComponent("Hola Biel, soy " + n + (recurso === "anuncio" ? ". Me he llevado tu guía de anuncios y quiero que me ayudes." : GUIA_LI ? ". Me he llevado tu guía de LinkedIn y quiero que me ayudes." : ". Me he llevado tus prompts y quiero que me lo montes."));
         a.addEventListener("click", function () { evento("form_whatsapp", {}); });
       });
     }
